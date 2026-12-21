@@ -21,14 +21,14 @@
     "business": "Business"
   },
   "why": {
-    "eyebrow": "Why choose us",
+    "eyebrow": "Teams that make the difference",
     "titleStart": "People first,",
     "titleHighlight": "then services.",
     "text": "Behind every job is someone we have trained, vetted and supervised. Here is what that means for you.",
     "points": {
       "trained": {
         "lead": "Trained",
-        "text": "in their trade by Hope Academy, HOPE Groupe’s training organisation."
+        "text": "in their trade at the best training institutions."
       },
       "vetted": {
         "lead": "Vetted",
@@ -52,7 +52,7 @@
       },
       "training": {
         "label": "Photo: training session",
-        "caption": "Trained by Hope Academy",
+        "caption": "Trained at the best institutions",
         "alt": "Trainer leading a training session in front of trainees"
       },
       "field": {
@@ -145,7 +145,7 @@
       },
       "staff": {
         "q": "Are your staff trained?",
-        "a": "Yes. Our staff are trained through Hope Academy, a HOPE Groupe subsidiary, and vetted before working in your home."
+        "a": "Yes. Our staff have been trained at the best institutions and are vetted before working in your home."
       },
       "subscription": {
         "q": "Do you offer subscriptions?",
@@ -272,7 +272,7 @@
     "signatureTitle": "Hope Signature · Private concierge and premium services in Cotonou",
     "signatureDescription": "Private concierge, butler and housekeeper, delegation and VIP hospitality, high-end private events. Tailor-made, on confidential quote. A Hope Multiservices brand.",
     "aboutTitle": "About us · Hope Multiservices, a HOPE Groupe company",
-    "aboutDescription": "Hope Multiservices, a HOPE Groupe company in Cotonou: everyday and premium services for individuals and businesses. Staff trained by Hope Academy, vetted and insured.",
+    "aboutDescription": "Hope Multiservices, a HOPE Groupe company in Cotonou: everyday and premium services for individuals and businesses. Staff trained at the best institutions, vetted and insured.",
     "contactTitle": "Contact · Hope Multiservices, Cotonou",
     "contactDescription": "Contact Hope Multiservices: quote request, question or booking. We answer on WhatsApp, by phone or by email.",
     "businessTitle": "Business · Cleaning, concierge and rental for professionals | Hope Multiservices",
@@ -446,7 +446,7 @@
     "approach": {
       "script": "Our",
       "title": "commitment to quality",
-      "p1": "Our staff are trained by Hope Academy, HOPE Groupe’s training company. They are vetted before any service in your home, and every service is covered by a contract setting out commitments, terms and prices.",
+      "p1": "Our staff have been trained in their trade at the best institutions. They are vetted before any service in your home, and every service is covered by a contract setting out commitments, terms and prices.",
       "p2": "Hope Multiservices also works with the group’s other companies, such as Hope Tech, with whom we built the Wavigo platform. HOPE Groupe is a pan-African holding company based in Cotonou.",
       "imageAlt": "Housekeeper carefully making a bed"
     },
@@ -589,7 +589,7 @@
       }
     },
     "why": {
-      "eyebrow": "Why choose us",
+      "eyebrow": "What we guarantee your business",
       "titleStart": "A reliable partner",
       "titleHighlight": "for your premises",
       "points": {
@@ -599,7 +599,7 @@
         },
         "staff": {
           "title": "Trained, vetted staff",
-          "text": "Trained by Hope Academy and vetted before any assignment."
+          "text": "Trained at the best institutions and vetted before any assignment."
         },
         "insured": {
           "title": "Insured services",

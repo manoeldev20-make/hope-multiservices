@@ -21,14 +21,14 @@
     "privacy": "Confidentialité"
   },
   "why": {
-    "eyebrow": "Pourquoi nous choisir",
+    "eyebrow": "Des équipes qui font la différence",
     "titleStart": "Des personnes,",
     "titleHighlight": "avant des prestations.",
     "text": "Derrière chaque intervention, il y a quelqu’un que nous avons formé, vérifié et encadré. Voici ce que cela veut dire pour vous.",
     "points": {
       "trained": {
         "lead": "Formés",
-        "text": "à leur métier par Hope Academy, la structure de formation de HOPE Groupe."
+        "text": "à leur métier dans les meilleures structures de formation."
       },
       "vetted": {
         "lead": "Vérifiés",
@@ -52,7 +52,7 @@
       },
       "training": {
         "label": "Photo : session de formation",
-        "caption": "Formés par Hope Academy",
+        "caption": "Formés dans les meilleures structures",
         "alt": "Formateur animant une session de formation devant des stagiaires"
       },
       "field": {
@@ -145,7 +145,7 @@
       },
       "staff": {
         "q": "Votre personnel est-il formé ?",
-        "a": "Oui. Notre personnel est formé via Hope Academy, filiale de HOPE Groupe, et vérifié avant d'intervenir chez vous."
+        "a": "Oui. Notre personnel a été formé dans les meilleures structures et il est vérifié avant d'intervenir chez vous."
       },
       "subscription": {
         "q": "Proposez-vous des abonnements ?",
@@ -272,7 +272,7 @@
     "signatureTitle": "Hope Signature · Conciergerie privée et services premium à Cotonou",
     "signatureDescription": "Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés haut de gamme. Sur mesure, sur devis confidentiel. Une marque de Hope Multiservices.",
     "aboutTitle": "À propos · Hope Multiservices, filiale de HOPE Groupe",
-    "aboutDescription": "Hope Multiservices, filiale de HOPE Groupe à Cotonou : services du quotidien et premium pour les particuliers et les entreprises. Personnel formé par Hope Academy, vérifié et assuré.",
+    "aboutDescription": "Hope Multiservices, filiale de HOPE Groupe à Cotonou : services du quotidien et premium pour les particuliers et les entreprises. Personnel formé dans les meilleures structures, vérifié et assuré.",
     "contactTitle": "Contact · Hope Multiservices, Cotonou",
     "contactDescription": "Contactez Hope Multiservices : demande de devis, question ou réservation. Réponse sur WhatsApp, par téléphone ou par e-mail.",
     "businessTitle": "Entreprises · Entretien, conciergerie et location pour les professionnels | Hope Multiservices",
@@ -446,7 +446,7 @@
     "approach": {
       "script": "Notre",
       "title": "engagement qualité",
-      "p1": "Nos intervenants sont formés à leur métier par Hope Academy, la structure de formation de HOPE Groupe. Ils sont vérifiés avant toute intervention chez vous, et chaque prestation est encadrée par un contrat qui précise engagements, modalités et tarifs.",
+      "p1": "Nos intervenants ont été formés à leur métier dans les meilleures structures. Ils sont vérifiés avant toute intervention chez vous, et chaque prestation est encadrée par un contrat qui précise engagements, modalités et tarifs.",
       "p2": "Hope Multiservices s’appuie aussi sur les autres filiales du groupe, comme Hope Tech, avec qui nous avons développé la plateforme Wavigo. HOPE Groupe est une holding panafricaine basée à Cotonou : là où les projets prennent de la hauteur.",
       "imageAlt": "Gouvernante faisant un lit avec soin"
     },
@@ -571,7 +571,7 @@
       }
     },
     "why": {
-      "eyebrow": "Pourquoi nous choisir",
+      "eyebrow": "Ce que nous garantissons à votre entreprise",
       "titleStart": "Un partenaire fiable",
       "titleHighlight": "pour vos locaux",
       "points": {
@@ -581,7 +581,7 @@
         },
         "staff": {
           "title": "Un personnel formé et vérifié",
-          "text": "Formé par Hope Academy et vérifié avant toute intervention."
+          "text": "Formé dans les meilleures structures et vérifié avant toute intervention."
         },
         "insured": {
           "title": "Des interventions assurées",
