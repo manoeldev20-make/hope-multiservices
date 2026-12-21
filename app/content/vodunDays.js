@@ -22,7 +22,7 @@ import kaba from "~/assets/images/lieu-natitingou-kaba.webp";
 import mosquee from "~/assets/images/lieu-porto-novo-mosquee.webp";
 
 export const vodunImages = {
-  hero, stadium, drummers,
+  hero, stadium, drummers, stage, ceremony, masquerade, kpasse,
   highlights: { ceremonie: ceremony, scene: stage, "ouidah-en-fete": masquerade },
   themes: { histoire: porteNonRetour, patrimoines: kpasse, nature: ganvie, art: amazone },
   gallery: [

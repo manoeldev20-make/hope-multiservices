@@ -24,6 +24,21 @@ const kpasseLate = ["9h – 13h", "15h – 23h", null];
 const fortLate = ["10h – 12h30", "16h – 23h", null];
 const night = (time) => [null, null, time];
 
+/**
+ * Photo du spectacle de l'Arène, par jour (clé de vodunImages, app/content/vodunDays.js).
+ * Pas encore de photo propre à Sakpata (Terre sacrée) ni à Xeviosso (Feu du ciel) : photos d'ambiance en attendant.
+ */
+export const ARENA_PHOTOS = {
+  sunset: { key: "stage", position: "center 22%" }, // scène d'ouverture
+  terre: { key: "drummers", position: "center 45%" }, // en attendant une photo Sakpata
+  feu: { key: "stadium", position: "75% 40%" }, // en attendant une photo Xeviosso
+  gardiens: { key: "hero", position: "center 55%" }, // Zangbéto dans l'arène
+  ancetres: { key: "masquerade", position: "center 35%" }, // Egungun
+  ceremonie: { key: "ceremony", position: "center 30%" }, // grande cérémonie
+  apotheose: { key: "stadium", position: "75% 40%" }, // tribunes pleines
+  none: { key: "kpasse", position: "center 30%" }, // 6 janvier, sans spectacle : forêt de Kpassè ouverte jusqu'à 23h
+};
+
 /** Programme jour par jour. `arena` : spectacle à l'Arène (null le 6 janvier) ; vip : prix d'une place VIP en FCFA. */
 export const PROGRAM_DAYS = [
   {

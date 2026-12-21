@@ -8,7 +8,7 @@ import { iconFor } from "~/components/ui/icons";
 import { FaqList, scrollToId } from "~/components/ui/Page";
 import { fcfaWithEuro } from "~/config/pricing";
 import { site } from "~/config/site";
-import { DAILY_PLACES, formatHours, programLabels, PROGRAM_DAYS, PYTHON_TEMPLE_PRICE, VIP_SHOP } from "~/content/vodunProgram";
+import { ARENA_PHOTOS, DAILY_PLACES, formatHours, programLabels, PROGRAM_DAYS, VIP_SHOP } from "~/content/vodunProgram";
 import { OFFICIAL_SITE, SERVICE_STYLE, VODUN_DATES, vodunDaysContent, vodunImages, WAVIGO_VODUN } from "~/content/vodunDays";
 import { useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
@@ -437,6 +437,7 @@ function Agenda({ c }) {
   const current = PROGRAM_DAYS.find((d) => d.day === day) ?? PROGRAM_DAYS[0];
   const index = PROGRAM_DAYS.indexOf(current);
   const show = current.arena ? p.shows[current.arena.id] : null;
+  const photo = ARENA_PHOTOS[current.arena?.id ?? "none"];
   const hours = (text) => formatHours(typeof text === "string" ? text : text?.[locale], locale);
 
   return (
@@ -472,7 +473,14 @@ function Agenda({ c }) {
         {/* Spectacle du soir à l'Arène */}
         <article className="flex flex-col overflow-hidden rounded-3xl bg-vd-night text-white shadow-[0_32px_64px_-32px_rgba(10,27,68,0.6)]">
           <div className="relative h-44 sm:h-52 lg:h-auto lg:min-h-52 lg:flex-1">
-            <img src={vodunImages.stadium} alt="" loading="lazy" style={{ objectPosition: "75% 40%" }} className="absolute inset-0 size-full object-cover" />
+            <img
+              key={current.day}
+              src={vodunImages[photo.key]}
+              alt=""
+              loading="lazy"
+              style={{ objectPosition: photo.position }}
+              className="absolute inset-0 size-full object-cover motion-safe:animate-fade-up"
+            />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-vd-night via-vd-night/30 to-transparent" />
             <p className="absolute bottom-4 left-6 text-sm font-semibold text-vd-gold-light">
               {p.longDays[current.day]} · {p.dayOf(index + 1)}
@@ -579,34 +587,7 @@ function Agenda({ c }) {
         </ul>
       </div>
 
-      {/* Accès et tarifs */}
-      <div className="mt-10 rounded-3xl bg-vd-night p-6 text-white sm:p-8">
-        <h3 className="text-xl font-bold text-white">{p.access.title}</h3>
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-            <p className="font-bold text-vd-gold-light">{p.access.free}</p>
-            <p className="mt-1.5 text-sm text-white/75">{p.access.freeText}</p>
-          </div>
-          <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-            <p className="font-bold text-vd-gold-light">{p.access.python}</p>
-            <p className="mt-1.5 text-sm text-white/75">{p.access.pythonText(fcfaWithEuro(PYTHON_TEMPLE_PRICE, locale))}</p>
-          </div>
-          <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-            <p className="font-bold text-vd-gold-light">{p.access.vipTitle}</p>
-            <p className="mt-1.5 text-sm text-white/75">{p.access.vipText}</p>
-            <ul className="mt-2 grid gap-1.5 text-sm text-white/90">
-              {p.access.vipRows(fcfaWithEuro(20000, locale), fcfaWithEuro(10000, locale)).map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-            <a href={VIP_SHOP} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-vd-gold-light hover:underline">
-              boutique.vodundays.bj
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-      <p className="mt-5 text-center text-xs text-muted">
+      <p className="mt-8 text-center text-xs text-muted">
         {p.source}{" "}
         <a href={OFFICIAL_SITE} target="_blank" rel="noopener noreferrer" className="font-semibold text-vd-indigo hover:underline">
           vodundays.bj

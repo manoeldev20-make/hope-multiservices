@@ -8,21 +8,20 @@
  * Les logos sont en noir (fournis le 09/12/2026, convertis en noir sur fond transparent).
  * `tall` : logo presque carré, affiché plus haut pour garder un poids visuel équilibré.
  *
+ * Retirés le 21/12/2026 à la demande du client : FINAB, D-CLIC, Hôtel La Casa Cielo.
+ *
  * N'ajouter QUE des organisations ayant donné leur accord pour être citées.
  * Tant que la liste est vide, la section est masquée sur le site en ligne
  * (des emplacements provisoires s'affichent seulement en développement).
  */
 
 import africaInvestHouse from "~/assets/partners/africa-invest-house.png";
-import dClic from "~/assets/partners/d-clic.png";
 import elyomTech from "~/assets/partners/elyom-tech.png";
-import finab from "~/assets/partners/finab.png";
 import hopeAcademy from "~/assets/partners/hope-academy.png";
 import hopeGroupe from "~/assets/partners/hope-groupe.png";
 import hopeTech from "~/assets/partners/hope-tech.png";
 import iheTunis from "~/assets/partners/ihe-tunis.png";
 import juridoc from "~/assets/partners/juridoc.png";
-import laCasaCielo from "~/assets/partners/la-casa-cielo.png";
 import liamPartners from "~/assets/partners/liam-partners.png";
 import odara from "~/assets/partners/odara.png";
 import partenaireS from "~/assets/partners/partenaire-s.png";
@@ -45,9 +44,6 @@ export const partners = [
   { name: "IHE Tunis", logo: iheTunis, tall: true },
   { name: "Hope Tech", logo: hopeTech },
   { name: "HOPE Groupe", logo: hopeGroupe, tall: true },
-  { name: "FINAB – Festival International des Arts du Bénin", logo: finab, tall: true },
   { name: "Elyom Tech", logo: elyomTech },
-  { name: "D-CLIC", logo: dClic },
-  { name: "Hôtel La Casa Cielo", logo: laCasaCielo },
   { name: "Africa Invest House", logo: africaInvestHouse },
 ];
