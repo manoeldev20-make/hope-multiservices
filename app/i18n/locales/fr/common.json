@@ -1,0 +1,714 @@
+{
+  "headline": "Nous nous occupons de tout.",
+  "logoTagline": "Le service qui vous facilite la vie.",
+  "skipToContent": "Aller au contenu",
+  "pages": {
+    "home": "Accueil",
+    "signature": "Hope Signature",
+    "about": "À propos",
+    "contact": "Contact",
+    "business": "Entreprises",
+    "services": "Nos services",
+    "care-clean": "Hope Care & Clean",
+    "conciergerie": "Hope Conciergerie",
+    "vodun": "Vodun Days 2027",
+    "guide": "Réserver un guide",
+    "careers": "Nous rejoindre",
+    "quote": "Demander un devis",
+    "faq": "FAQ",
+    "legal": "Mentions légales",
+    "terms": "CGV",
+    "privacy": "Confidentialité"
+  },
+  "why": {
+    "eyebrow": "Pourquoi nous choisir",
+    "titleStart": "Des personnes,",
+    "titleHighlight": "avant des prestations.",
+    "text": "Derrière chaque intervention, il y a quelqu’un que nous avons formé, vérifié et encadré. Voici ce que cela veut dire pour vous.",
+    "points": {
+      "trained": {
+        "lead": "Formés",
+        "text": "à leur métier par Hope Academy, la structure de formation de HOPE Groupe."
+      },
+      "vetted": {
+        "lead": "Vérifiés",
+        "text": "avant toute intervention chez vous."
+      },
+      "contract": {
+        "lead": "Encadrés",
+        "text": "par un contrat qui précise engagements, modalités et tarifs."
+      },
+      "insured": {
+        "lead": "Assurés",
+        "text": "pour chaque intervention."
+      }
+    },
+    "groupLink": "Une filiale de HOPE Groupe",
+    "photos": {
+      "team": {
+        "label": "Photo : l’équipe en tenue Hope Multiservices",
+        "caption": "Nos intervenants, à Cotonou",
+        "alt": "Agent d’entretien en tenue de travail, prêt à intervenir"
+      },
+      "training": {
+        "label": "Photo : session de formation",
+        "caption": "Formés par Hope Academy",
+        "alt": "Formateur animant une session de formation devant des stagiaires"
+      },
+      "field": {
+        "label": "Photo : une intervention à domicile",
+        "caption": "Sur le terrain",
+        "alt": "Intervenante nettoyant une table dans un salon"
+      }
+    }
+  },
+  "how": {
+    "eyebrow": "Comment ça marche",
+    "titleStart": "Simple, du premier message",
+    "titleHighlight": "au suivi",
+    "text": "Quelques étapes suffisent pour confier votre besoin à nos équipes.",
+    "steps": {
+      "request": {
+        "title": "Votre demande",
+        "text": "Remplissez le formulaire de devis ou écrivez-nous sur WhatsApp."
+      },
+      "call": {
+        "title": "Nous échangeons",
+        "text": "Nous revenons vers vous pour préciser votre besoin et vous proposer un devis."
+      },
+      "service": {
+        "title": "L'intervention",
+        "text": "Nos équipes interviennent à la date convenue, selon ce qui est prévu au contrat."
+      },
+      "followup": {
+        "title": "Le suivi",
+        "text": "Nous restons disponibles après la prestation pour ajuster et vous accompagner."
+      }
+    }
+  },
+  "offers": {
+    "eyebrow": "En ce moment",
+    "titleStart": "Offres du",
+    "titleHighlight": "moment",
+    "text": "Profitez de nos offres en cours, pour les particuliers comme pour les entreprises.",
+    "placeholder": "Offre à venir (contenu à fournir par HOPE Groupe)",
+    "cta": "J'en profite"
+  },
+  "vodun": {
+    "dates": "Du 2 au 9 janvier 2027",
+    "place": "Ouidah",
+    "titleStart": "Hope Multiservices se lance aux",
+    "titleHighlight": "Vodun Days 2027",
+    "text": "Retrouvez-nous sur notre stand à Ouidah. Logement, véhicule ou guide local : réservez dès maintenant.",
+    "cta": "Je réserve mon séjour"
+  },
+  "business": {
+    "eyebrow": "Espace Entreprises",
+    "titleStart": "Des services pensés pour",
+    "titleHighlight": "les professionnels",
+    "text": "Bureaux, hôtels, résidences : Hope Multiservices accompagne les entreprises au quotidien.",
+    "imageAlt": "Agent d'entretien nettoyant des bureaux",
+    "points": {
+      "offices": "Entretien de bureaux, d'hôtels et de résidences",
+      "industrial": "Nettoyage industriel et après chantier, entretien et remise en état",
+      "concierge": "Conciergerie d'entreprise pour vos équipes et vos visiteurs",
+      "quote": "Une demande de devis dédiée aux entreprises, avec contrat-cadre"
+    },
+    "cta": "Demander un devis entreprise"
+  },
+  "careers": {
+    "titleStart": "Nous",
+    "titleHighlight": "recrutons",
+    "text": "Rejoignez les équipes de terrain de Hope Multiservices.",
+    "roles": {
+      "cleaning": "Agents d'entretien",
+      "homeHelp": "Aides à domicile",
+      "concierge": "Concierges",
+      "driver": "Chauffeurs"
+    },
+    "cta": "Voir les postes"
+  },
+  "faq": {
+    "eyebrow": "Questions fréquentes",
+    "titleStart": "Vous avez des",
+    "titleHighlight": "questions ?",
+    "text": "Voici les réponses aux questions que l'on nous pose le plus souvent.",
+    "cta": "Toutes les questions",
+    "items": {
+      "quote": {
+        "q": "Comment demander un devis ?",
+        "a": "Remplissez le formulaire de devis de la marque qui vous intéresse, écrivez-nous sur WhatsApp ou appelez-nous. Nous revenons vers vous pour préciser votre besoin."
+      },
+      "business": {
+        "q": "Intervenez-vous aussi pour les entreprises ?",
+        "a": "Oui. Hope Multiservices accompagne les bureaux, hôtels et résidences : entretien, nettoyage, conciergerie d'entreprise. Une demande de devis dédiée aux entreprises est disponible."
+      },
+      "staff": {
+        "q": "Votre personnel est-il formé ?",
+        "a": "Oui. Notre personnel est formé via Hope Academy, filiale de HOPE Groupe, et vérifié avant d'intervenir chez vous."
+      },
+      "subscription": {
+        "q": "Proposez-vous des abonnements ?",
+        "a": "Oui. Pour Hope Care & Clean et Hope Conciergerie, vous pouvez choisir une prestation ponctuelle ou un abonnement. Les tarifs « à partir de » sont indiqués sur la page de chaque marque."
+      }
+    }
+  },
+  "final": {
+    "titleStart": "Un besoin ?",
+    "titleHighlight": "Parlons-en.",
+    "text": "Décrivez-nous votre demande : nous revenons vers vous avec une proposition adaptée."
+  },
+  "footer": {
+    "groupLine1": "Une filiale de",
+    "brands": "Nos marques",
+    "contact": "Nous contacter",
+    "contactPage": "Formulaire de contact",
+    "rights": "Tous droits réservés.",
+    "links": {
+      "about": "À propos",
+      "business": "Entreprises",
+      "careers": "Nous rejoindre",
+      "faq": "FAQ",
+      "contact": "Contact"
+    },
+    "legal": {
+      "legal": "Mentions légales",
+      "terms": "CGV",
+      "privacy": "Politique de confidentialité"
+    },
+    "promise": "Du quotidien à l'exceptionnel, Hope Multiservices vous accompagne."
+  },
+  "nav": {
+    "main": "Navigation principale",
+    "home": "Hope Multiservices, accueil",
+    "services": "Nos services",
+    "business": "Entreprises",
+    "about": "À propos",
+    "careers": "Nous rejoindre",
+    "contact": "Contact",
+    "language": "Langue",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "call": "Appeler Hope Multiservices",
+    "vodun": "Vodun Days 2027",
+    "partner": "Partenaire"
+  },
+  "cta": {
+    "quote": "Demander un devis",
+    "whatsapp": "Écrire sur WhatsApp"
+  },
+  "brands": {
+    "care-clean": "Ménage, garde d'enfants, aide à domicile, nettoyage",
+    "conciergerie": "Intendance, démarches, logements et véhicules avec ou sans chauffeur",
+    "signature": "Conciergerie privée et services sur mesure",
+    "location": "Véhicules avec ou sans chauffeur",
+    "wavigo": "Pirogues et activités nautiques (plateforme partenaire)"
+  },
+  "campaign": {
+    "vodunDays": "Vodun Days 2027 · Réservez votre séjour"
+  },
+  "hero": {
+    "eyebrow": "Services du quotidien & premium",
+    "titleStart": "De quoi avez-vous",
+    "titleHighlight": "besoin ?",
+    "text": "Ménage, conciergerie, services premium : dites-nous ce qu’il vous faut, nous nous occupons de tout. Pour les particuliers comme pour les entreprises.",
+    "slides": {
+      "care-clean": "Agent d'entretien en tenue de travail nettoyant un bureau",
+      "signature": "Équipe Hope Signature en uniforme : bagagiste, gouvernante, majordome, concierge et chef",
+      "conciergerie": "Majordome en uniforme bleu brodé d'or préparant un service en chambre",
+      "wavigo": "Trois jeunes femmes souriantes en balade sur une pirogue"
+    },
+    "slidesLabel": "Choisir une photo",
+    "showSlide": "Afficher la photo {{name}}",
+    "pause": "Mettre le diaporama en pause",
+    "play": "Relancer le diaporama"
+  },
+  "trust": {
+    "staff": {
+      "title": "Personnel formé",
+      "sub": "et vérifié"
+    },
+    "contract": {
+      "title": "Contrat",
+      "sub": "et assurance"
+    },
+    "group": {
+      "title": "HOPE Groupe",
+      "sub": "Filiale du groupe"
+    }
+  },
+  "services": {
+    "eyebrow": "Ce que nous faisons",
+    "titleStart": "Nos",
+    "titleHighlight": "services",
+    "text": "Du quotidien à l'exceptionnel, Hope Multiservices réunit des marques spécialisées pour répondre à vos besoins, que vous soyez un particulier ou une entreprise.",
+    "more": "En savoir plus",
+    "items": {
+      "care-clean": "Ménage à domicile, garde d'enfants, cuisine et aide à domicile, nettoyage de bureaux, industriel ou après chantier.",
+      "conciergerie": "Intendance, démarches et coordination de prestations, location d'appartements, de villas et de véhicules avec ou sans chauffeur.",
+      "signature": "Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés haut de gamme."
+    },
+    "priceFrom": "À partir de",
+    "onQuote": "Sur devis personnalisé",
+    "freeQuote": "Devis gratuit",
+    "perUnit": "{{unit}}"
+  },
+  "wavigo": {
+    "eyebrow": "Expériences sur l'eau",
+    "title": "Vivez le Bénin par ses eaux, sa nature et ses mémoires.",
+    "text": "Balades en pirogue, sorties au coucher du soleil, excursions privées : avec Wavigo, réservez des expériences sur l'eau et partez à la découverte du Bénin.",
+    "destinations": "Destinations",
+    "cta": "Découvrir Wavigo",
+    "more": "En savoir plus"
+  },
+  "partners": {
+    "title": "Ils nous font confiance",
+    "placeholder": "Logo partenaire"
+  },
+  "whatsappMessage": "Bonjour Hope Multiservices, je vous écris depuis la page « {{page}} » de votre site.",
+  "meta": {
+    "homeTitle": "Hope Multiservices · Nous nous occupons de tout",
+    "homeDescription": "Ménage, conciergerie, services premium et location de véhicules à Cotonou, pour les particuliers et les entreprises. Une filiale de HOPE Groupe.",
+    "signatureTitle": "Hope Signature · Conciergerie privée et services premium à Cotonou",
+    "signatureDescription": "Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés haut de gamme. Sur mesure, sur devis confidentiel. Une marque de Hope Multiservices.",
+    "aboutTitle": "À propos · Hope Multiservices, filiale de HOPE Groupe",
+    "aboutDescription": "Hope Multiservices, filiale de HOPE Groupe à Cotonou : services du quotidien et premium pour les particuliers et les entreprises. Personnel formé par Hope Academy, vérifié et assuré.",
+    "contactTitle": "Contact · Hope Multiservices, Cotonou",
+    "contactDescription": "Contactez Hope Multiservices : demande de devis, question ou réservation. Réponse sur WhatsApp, par téléphone ou par e-mail.",
+    "businessTitle": "Entreprises · Entretien, conciergerie et location pour les professionnels | Hope Multiservices",
+    "businessDescription": "Entretien de bureaux, d’hôtels et de résidences, nettoyage industriel, conciergerie d’entreprise et location longue durée à Cotonou. Contrat-cadre, personnel formé et vérifié."
+  },
+  "whatsappPicker": {
+    "menu": "Choisissez un service pour écrire sur WhatsApp",
+    "other": "Autre demande",
+    "otherDesc": "Une question ou un besoin particulier",
+    "message": "Bonjour Hope Multiservices, je suis intéressé(e) par {{service}}. Je vous écris depuis la page « {{page}} » de votre site.",
+    "otherMessage": "Bonjour Hope Multiservices, j’ai une demande. Je vous écris depuis la page « {{page}} » de votre site."
+  },
+  "diaspora": {
+    "eyebrow": "Diaspora",
+    "titleStart": "Vous vivez à l’étranger ?",
+    "titleHighlight": "Nous veillons sur les vôtres.",
+    "text": "Vos proches, votre maison, vos démarches : confiez-les à des équipes formées et vérifiées, avec un contrat clair. Tout se règle à distance, par WhatsApp.",
+    "items": {
+      "home": {
+        "title": "Votre maison entretenue",
+        "text": "Ménage, entretien et remise en état de votre logement, en ponctuel ou en abonnement."
+      },
+      "family": {
+        "title": "Vos proches accompagnés",
+        "text": "Aide à domicile et présence auprès de vos parents ou de vos enfants."
+      },
+      "errands": {
+        "title": "Vos démarches gérées",
+        "text": "Intendance, démarches et coordination de prestations, sans avoir à vous déplacer."
+      },
+      "stay": {
+        "title": "Vos séjours préparés",
+        "text": "Accueil, véhicule avec ou sans chauffeur, conciergerie privée pour vos retours au pays."
+      }
+    },
+    "cta": "Écrire sur WhatsApp",
+    "message": "Bonjour Hope Multiservices, je vis à l’étranger et je souhaite confier un besoin à Cotonou.",
+    "steps": {
+      "eyebrow": "Comment ça se passe",
+      "items": {
+        "write": {
+          "title": "Vous nous écrivez",
+          "text": "Sur WhatsApp, en précisant votre besoin."
+        },
+        "frame": {
+          "title": "Nous fixons le cadre",
+          "text": "Un contrat clair, adapté à la prestation."
+        },
+        "act": {
+          "title": "Nos équipes interviennent",
+          "text": "Vous suivez tout à distance."
+        }
+      }
+    }
+  },
+  "signature": {
+    "hero": {
+      "eyebrow": "Hope Signature · Pôle premium",
+      "titleStart": "Le sur-mesure,",
+      "titleHighlight": "en toute discrétion.",
+      "text": "Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés haut de gamme : à Cotonou, nous prenons en charge chaque détail, pour les particuliers comme pour les institutions.",
+      "cta": "Demander un devis confidentiel",
+      "imageAlt": "Homme en smoking ajustant sa veste"
+    },
+    "intro": {
+      "eyebrow": "Sans prix affiché · Sur devis",
+      "title": "L’exigence du détail, la discrétion en plus.",
+      "p1": "Hope Signature est le pôle premium de Hope Multiservices. Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés : chaque demande est étudiée avec vous et pensée sur mesure.",
+      "p2": "Chaque prestation fait l’objet d’un devis personnalisé, établi en toute confidentialité.",
+      "brandOf": "Une marque de",
+      "group": "Filiale de HOPE Groupe",
+      "cardTitle": "Hope Signature",
+      "cardText": "Du quotidien à l’exceptionnel, Hope Multiservices vous accompagne.",
+      "imageAlt": "Service de champagne, bouteille tenue dans une serviette blanche"
+    },
+    "audiences": {
+      "eyebrow": "Pour qui",
+      "title": "Un service à votre mesure",
+      "text": "Particuliers, institutions ou organisateurs : nous adaptons chaque prestation à votre contexte, à votre agenda et à vos attentes.",
+      "byline": "par Hope Multiservices",
+      "tag": "Sur devis",
+      "imageAlt": "Table de réception dressée à la bougie",
+      "items": {
+        "private": {
+          "title": "Particuliers et familles",
+          "text": "Résidences et séjours"
+        },
+        "institutions": {
+          "title": "Ambassades et entreprises",
+          "text": "Délégations et visiteurs de marque"
+        },
+        "events": {
+          "title": "Organisateurs d’événements",
+          "text": "Réceptions et événements privés"
+        }
+      }
+    },
+    "promises": {
+      "quote": {
+        "title": "Devis confidentiel",
+        "text": "Chaque demande est étudiée au cas par cas. Le tarif vous est communiqué personnellement, jamais affiché."
+      },
+      "bespoke": {
+        "title": "Entièrement sur mesure",
+        "text": "Aucune formule imposée : la prestation est construite autour de vos besoins."
+      }
+    },
+    "services": {
+      "eyebrow": "Nos prestations",
+      "title": "Les services Hope Signature",
+      "cta": "Demander un devis",
+      "tag": "Sur devis",
+      "ask": "Écrire sur WhatsApp à propos de : {{service}}",
+      "message": "Bonjour Hope Signature, je souhaite un devis confidentiel pour : {{service}}. Je vous écris depuis la page « Hope Signature » de votre site.",
+      "items": {
+        "private": {
+          "title": "Conciergerie privée",
+          "text": "Votre quotidien et vos demandes, pris en charge.",
+          "alt": "Serveur en costume présentant un plateau à des invités"
+        },
+        "butler": {
+          "title": "Majordome et gouvernante",
+          "text": "La tenue de votre maison, avec le plus grand soin.",
+          "alt": "Mains gantées de blanc arrangeant un coussin sur un lit"
+        },
+        "vip": {
+          "title": "Délégations et VIP",
+          "text": "Un accueil soigné pour vos invités de marque.",
+          "alt": "Chauffeur en costume devant une berline noire"
+        },
+        "events": {
+          "title": "Événements privés",
+          "text": "Réceptions et moments privés, organisés dans le détail.",
+          "alt": "Table de fête dressée avec bougies dorées et fleurs blanches"
+        }
+      }
+    },
+    "final": {
+      "titleStart": "Parlons de votre projet,",
+      "titleHighlight": "en toute confidentialité.",
+      "text": "Décrivez-nous votre besoin : nous revenons vers vous avec une proposition sur mesure."
+    }
+  },
+  "quote": {
+    "message": "Bonjour Hope Multiservices, je souhaite demander un devis. Je vous écris depuis la page « {{page}} » de votre site.",
+    "messageService": "Bonjour Hope Multiservices, je souhaite demander un devis pour {{service}}. Je vous écris depuis la page « {{page}} » de votre site."
+  },
+  "about": {
+    "banner": {
+      "eyebrow": "Hope Multiservices · Filiale de HOPE Groupe",
+      "title": "À propos",
+      "text": "Du quotidien à l’exceptionnel, Hope Multiservices vous accompagne.",
+      "imageAlt": "Concierge en uniforme bleu brodé d’or derrière un comptoir d’accueil"
+    },
+    "intro": {
+      "script": "Nous sommes",
+      "title": "Hope Multiservices",
+      "p1": "Hope Multiservices est la filiale de HOPE Groupe dédiée aux services du quotidien et aux services premium, pour les particuliers comme pour les entreprises, à Cotonou.",
+      "p2": "Ménage et aide à domicile avec Hope Care & Clean, intendance et démarches avec Hope Conciergerie, services sur mesure avec Hope Signature, véhicules avec Hope Location, sorties en pirogue avec Wavigo : nos marques répondent à vos besoins, du quotidien à l’exceptionnel. Notre promesse tient en une phrase : nous nous occupons de tout.",
+      "imageAlt": "Femme faisant la vaisselle dans une cuisine lumineuse"
+    },
+    "unique": {
+      "script": "Ce qui",
+      "title": "fait notre différence",
+      "items": {
+        "staff": "Un personnel formé, vérifié et encadré",
+        "contract": "Des contrats clairs et des interventions assurées",
+        "group": "La solidité d’un groupe : HOPE Groupe et ses 8 filiales"
+      }
+    },
+    "approach": {
+      "script": "Notre",
+      "title": "engagement qualité",
+      "p1": "Nos intervenants sont formés à leur métier par Hope Academy, la structure de formation de HOPE Groupe. Ils sont vérifiés avant toute intervention chez vous, et chaque prestation est encadrée par un contrat qui précise engagements, modalités et tarifs.",
+      "p2": "Hope Multiservices s’appuie aussi sur les autres filiales du groupe, comme Hope Tech, avec qui nous avons développé la plateforme Wavigo. HOPE Groupe est une holding panafricaine basée à Cotonou : là où les projets prennent de la hauteur.",
+      "imageAlt": "Gouvernante faisant un lit avec soin"
+    },
+    "newsletter": {
+      "script": "Restez",
+      "title": "informé(e) de nos offres",
+      "text": "Recevez nos offres et nouveautés en avant-première, directement sur WhatsApp.",
+      "firstName": "Prénom",
+      "email": "E-mail (facultatif)",
+      "submit": "Je m’inscris sur WhatsApp",
+      "note": "Rien n’est enregistré sur ce site : vos informations sont seulement ajoutées au message WhatsApp que vous envoyez.",
+      "message": "Bonjour Hope Multiservices, je m’appelle {{name}} et je souhaite recevoir vos offres en avant-première.",
+      "messageEmail": "Bonjour Hope Multiservices, je m’appelle {{name}} et je souhaite recevoir vos offres en avant-première. Mon e-mail : {{email}}."
+    }
+  },
+  "contact": {
+    "hero": {
+      "title": "Contactez-nous",
+      "home": "Accueil",
+      "current": "Contact"
+    },
+    "info": {
+      "title": "Nos coordonnées",
+      "text": "Une question, un devis ou une réservation ? Notre équipe vous répond et vous oriente vers le bon service.",
+      "whatsapp": "WhatsApp",
+      "whatsappValue": "Écrire sur WhatsApp",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "hours": "Horaires",
+      "address": "Adresse",
+      "missing": "À fournir par HOPE Groupe"
+    },
+    "form": {
+      "eyebrow": "Demande de devis",
+      "title": "Parlez-nous de votre besoin",
+      "text": "Remplissez le formulaire : votre demande s’ouvre dans WhatsApp, prête à être envoyée à notre équipe.",
+      "name": "Nom et prénom",
+      "phone": "Téléphone (WhatsApp)",
+      "email": "E-mail",
+      "city": "Quartier ou ville",
+      "service": "Service souhaité",
+      "servicePlaceholder": "Choisissez un service",
+      "other": "Autre demande",
+      "frequency": "Fréquence",
+      "once": "Ponctuel",
+      "subscription": "Abonnement",
+      "date": "Date souhaitée",
+      "message": "Votre message",
+      "consent": "J’accepte que mes informations soient utilisées par Hope Multiservices pour répondre à ma demande (loi n° 2017-20 portant code du numérique).",
+      "submit": "Envoyer sur WhatsApp",
+      "note": "Rien n’est enregistré sur ce site : vos informations sont seulement ajoutées au message WhatsApp que vous envoyez.",
+      "required": "obligatoire",
+      "messageIntro": "Bonjour Hope Multiservices, voici ma demande depuis la page « Contact » de votre site :",
+      "labels": {
+        "name": "Nom",
+        "phone": "Téléphone",
+        "email": "E-mail",
+        "city": "Quartier ou ville",
+        "service": "Service",
+        "frequency": "Fréquence",
+        "date": "Date souhaitée",
+        "message": "Message"
+      }
+    },
+    "map": {
+      "eyebrow": "Où nous trouver",
+      "title": "Hope Multiservices, à Cotonou",
+      "text": "Nous intervenons à domicile et en entreprise. Pour une rencontre, prenez rendez-vous avec notre équipe.",
+      "mapTitle": "Carte : Hope Multiservices à Cotonou"
+    }
+  },
+  "b2b": {
+    "hero": {
+      "eyebrow": "Espace Entreprises",
+      "titleStart": "Des services pensés pour",
+      "titleHighlight": "les professionnels",
+      "text": "Bureaux, hôtels, résidences, sites industriels : Hope Multiservices prend en charge l’entretien de vos locaux, l’accueil de vos visiteurs et la mobilité de vos équipes, dans le cadre d’un contrat-cadre.",
+      "cta": "Demander un devis entreprise",
+      "imageAlt": "Laveur de vitres sur la façade en verre d’un immeuble de bureaux",
+      "trust": {
+        "contract": "Contrat-cadre",
+        "staff": "Personnel formé et vérifié",
+        "insured": "Interventions assurées"
+      }
+    },
+    "offers": {
+      "eyebrow": "Nos offres",
+      "titleStart": "Trois offres pour",
+      "titleHighlight": "votre entreprise",
+      "text": "Choisissez une offre ou combinez-les : nous construisons avec vous une prestation adaptée à vos locaux et à votre activité.",
+      "cta": "Demander un devis",
+      "items": {
+        "cleaning": {
+          "title": "Entretien des locaux",
+          "points": [
+            "Nettoyage de bureaux",
+            "Entretien d’hôtels et de résidences",
+            "Nettoyage industriel",
+            "Nettoyage après chantier, remise en état"
+          ],
+          "alt": "Agent d’entretien devant l’entrée d’un immeuble de bureaux"
+        },
+        "concierge": {
+          "title": "Conciergerie d’entreprise",
+          "points": [
+            "Intendance et assistance pour vos équipes",
+            "Gestion des démarches et des demandes",
+            "Organisation et coordination de prestations",
+            "Accueil de vos visiteurs"
+          ],
+          "alt": "Espace d’accueil d’un bureau moderne"
+        },
+        "fleet": {
+          "title": "Location longue durée",
+          "points": [
+            "Véhicules et engins roulants",
+            "Avec ou sans chauffeur",
+            "Courte et longue durée"
+          ],
+          "alt": "Homme d’affaires marchant à côté d’une berline noire"
+        }
+      }
+    },
+    "why": {
+      "eyebrow": "Pourquoi nous choisir",
+      "titleStart": "Un partenaire fiable",
+      "titleHighlight": "pour vos locaux",
+      "points": {
+        "contract": {
+          "title": "Un contrat-cadre",
+          "text": "Engagements, fréquences, modalités et tarifs sont définis par écrit."
+        },
+        "staff": {
+          "title": "Un personnel formé et vérifié",
+          "text": "Formé par Hope Academy et vérifié avant toute intervention."
+        },
+        "insured": {
+          "title": "Des interventions assurées",
+          "text": "Chaque intervention est couverte par une assurance."
+        },
+        "frequency": {
+          "title": "Une fréquence adaptée",
+          "text": "Ponctuelle ou régulière, selon le rythme de votre activité."
+        },
+        "group": {
+          "title": "La caution d’un groupe",
+          "text": "Une filiale de HOPE Groupe, holding panafricaine basée à Cotonou."
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Comment ça se passe",
+      "titleStart": "De la demande",
+      "titleHighlight": "au contrat",
+      "items": {
+        "request": {
+          "title": "Votre demande",
+          "text": "Décrivez votre besoin : locaux, surface, fréquence."
+        },
+        "study": {
+          "title": "Étude et devis",
+          "text": "Nous étudions votre besoin et vous adressons un devis adapté."
+        },
+        "contract": {
+          "title": "Le contrat-cadre",
+          "text": "Les engagements, la fréquence et les tarifs sont fixés par écrit."
+        },
+        "service": {
+          "title": "Interventions et suivi",
+          "text": "Nos équipes interviennent selon le planning convenu, et nous restons à votre écoute."
+        }
+      }
+    },
+    "form": {
+      "eyebrow": "Devis entreprise",
+      "title": "Demandez votre devis entreprise",
+      "text": "Remplissez ce formulaire : votre demande s’ouvre dans WhatsApp, prête à être envoyée à notre équipe.",
+      "company": "Entreprise",
+      "name": "Nom du contact",
+      "phone": "Téléphone (WhatsApp)",
+      "email": "E-mail",
+      "service": "Offre souhaitée",
+      "servicePlaceholder": "Choisissez une offre",
+      "several": "Plusieurs offres",
+      "surface": "Surface des locaux (m²)",
+      "frequency": "Fréquence",
+      "frequencies": [
+        "Ponctuelle",
+        "Quotidienne",
+        "Hebdomadaire",
+        "Mensuelle"
+      ],
+      "city": "Quartier ou ville",
+      "message": "Votre besoin",
+      "consent": "J’accepte que mes informations soient utilisées par Hope Multiservices pour répondre à ma demande (loi n° 2017-20 portant code du numérique).",
+      "submit": "Envoyer sur WhatsApp",
+      "note": "Rien n’est enregistré sur ce site : vos informations sont seulement ajoutées au message WhatsApp que vous envoyez.",
+      "messageIntro": "Bonjour Hope Multiservices, voici une demande de devis entreprise depuis la page « Entreprises » de votre site :",
+      "labels": {
+        "company": "Entreprise",
+        "name": "Contact",
+        "phone": "Téléphone",
+        "email": "E-mail",
+        "service": "Offre",
+        "surface": "Surface (m²)",
+        "frequency": "Fréquence",
+        "city": "Quartier ou ville",
+        "message": "Besoin"
+      }
+    }
+  },
+  "photoSoon": "Photo à venir",
+  "breadcrumbs": "Fil d'Ariane",
+  "form": {
+    "required": "Champ obligatoire",
+    "optional": "facultatif",
+    "consent": "J'accepte que Hope Multiservices utilise ces informations pour traiter ma demande (loi n° 2017-20 portant code du numérique).",
+    "sentTitle": "Demande bien reçue",
+    "sentText": "Merci ! Nous vous répondons sous 2 h ouvrées.",
+    "whatsappHint": "WhatsApp ne s'est pas ouvert ?",
+    "openWhatsapp": "Ouvrir WhatsApp",
+    "again": "Faire une autre demande",
+    "sending": "Envoi…",
+    "error": "L'envoi n'a pas abouti. Réessayez ou écrivez-nous sur WhatsApp.",
+    "choose": "Choisir…",
+    "phoneInvalid": "Ce numéro semble incomplet (8 chiffres minimum).",
+    "nameMissing": "Indiquez votre nom.",
+    "phoneMissing": "Indiquez votre numéro de téléphone."
+  },
+  "menu": {
+    "home": "Particuliers et familles",
+    "business": "Entreprises et chantiers",
+    "plans": "Nos formules",
+    "careQuote": "Devis gratuit",
+    "lodgings": "Logements",
+    "vehicles": "Véhicules",
+    "arrival": "Pack arrivée",
+    "booking": "Réserver",
+    "signatureServices": "Nos prestations",
+    "confidential": "Demande confidentielle",
+    "premium": "Premium",
+    "partnerTitle": "Partenaire nautique",
+    "partnerText": "Pirogues et activités sur l'eau, sur la plateforme Wavigo",
+    "discover": "Découvrir",
+    "allServices": "Voir tous nos services",
+    "quote": "Demander un devis",
+    "whatsapp": "WhatsApp",
+    "preview": "Aperçu",
+    "whatsappMessage": "je souhaite des informations sur vos services.",
+    "desc": {
+      "care-clean": "Ménage, garde d’enfants, cuisine et nettoyage professionnel",
+      "conciergerie": "Intendance, démarches, logements et véhicules avec ou sans chauffeur",
+      "signature": "Conciergerie privée, majordome, accueil de délégations et VIP",
+      "wavigo": "Pirogues et activités nautiques, sur la plateforme partenaire"
+    },
+    "partner": "Partenaire",
+    "help": "Besoin d’aide pour choisir ?"
+  },
+  "actionBar": {
+    "call": "Appeler",
+    "whatsapp": "WhatsApp",
+    "quote": "Devis",
+    "label": "Actions rapides"
+  }
+}

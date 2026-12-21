@@ -1,0 +1,173 @@
+/* Polices hébergées avec le site (pas d'appel à Google Fonts) */
+@import "@fontsource-variable/plus-jakarta-sans";
+/* Italique : petites lignes « manuscrites » des titres (page Qui sommes-nous) */
+@import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
+@import "tailwindcss";
+
+/*
+  Système visuel Hope Multiservices — thème clair uniquement.
+  Couleurs : uniquement le bleu et l'or du logo Hope Multiservices.
+  Les nuances (-dark, -soft) servent aux états (survol, fonds légers)
+  et à l'accessibilité ; ce sont des variations des deux mêmes teintes.
+*/
+@theme {
+  /* Bleu du logo : couleur principale (titres, boutons, sections sombres) */
+  --color-brand: #013183;
+  --color-brand-dark: #01266a; /* survol, appui */
+  --color-brand-soft: #eef2f9; /* fonds légers teintés */
+
+  /* Or du logo : accent (filets, pictogrammes, détails, boutons sur fond bleu) */
+  --color-gold: #d3ae35;
+  --color-gold-dark: #8a6a12; /* texte doré sur fond clair (contraste AA) */
+  --color-gold-soft: #fbf6e6; /* fonds légers teintés */
+
+  /* Neutres */
+  --color-ink: #1a1d24; /* texte courant */
+  --color-muted: #5b6170; /* texte secondaire */
+  --color-line: #e4e6eb; /* bordures, séparateurs */
+  --color-surface: #f6f7f9; /* fond de section alterné */
+  --color-canvas: #eef1f4; /* fond de page, sous les cadres blancs */
+  --color-mist: #f2f2ef; /* fond de l'accueil derrière la photo (blanc cassé) */
+
+  /* Typographie : Plus Jakarta Sans pour tout le site (titres et texte).
+     Pour changer, modifier ces variables et l'import en haut du fichier. */
+  --font-display: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Animations légères (utilisées avec motion-safe:) */
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-zoom: hero-zoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+
+/* Styles de base : dans @layer base pour que les classes Tailwind puissent les surcharger */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-brand;
+    text-wrap: balance;
+  }
+}
+
+/*
+  Vodun Days 2027 : page à l'univers traditionnel et local (décision du 18/12/2026).
+  Couleurs propres à la page (indigo nuit, latérite, or, vert palme, kaolin), en plus du bleu et de l'or du site.
+  Motifs : filigrane géométrique béninois et bande tissée (inspirée des pagnes tissés).
+*/
+@theme {
+  --color-vd-night: #0a1b44;
+  --color-vd-indigo: #16327c;
+  --color-vd-laterite: #c8402b;
+  --color-vd-laterite-dark: #9e2f1e;
+  --color-vd-gold: #c9a227;
+  --color-vd-gold-light: #fece58;
+  --color-vd-palm: #0b7a4b;
+  --color-vd-kaolin: #f8f6f0;
+  --color-vd-sand: #efe6d4;
+}
+
+@utility vd-pattern {
+  background-image:
+    radial-gradient(rgba(201, 162, 39, 0.16) 1.2px, transparent 0),
+    linear-gradient(45deg, rgba(10, 27, 68, 0.035) 25%, transparent 25%, transparent 75%, rgba(10, 27, 68, 0.035) 75%),
+    linear-gradient(-45deg, rgba(200, 64, 43, 0.03) 25%, transparent 25%, transparent 75%, rgba(200, 64, 43, 0.03) 75%);
+  background-size: 28px 28px, 56px 56px, 56px 56px;
+}
+
+@utility vd-pattern-dark {
+  background-image:
+    radial-gradient(rgba(254, 206, 88, 0.14) 1.2px, transparent 0),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.03) 75%);
+  background-size: 26px 26px, 52px 52px;
+}
+
+/* Bande tissée : losanges et rayures latérite / or / indigo / vert */
+@utility vd-weave {
+  background-image:
+    linear-gradient(135deg, transparent 37%, rgba(10, 27, 68, 0.9) 37% 63%, transparent 63%),
+    linear-gradient(45deg, transparent 37%, rgba(10, 27, 68, 0.9) 37% 63%, transparent 63%),
+    repeating-linear-gradient(90deg, #c8402b 0 18px, #c9a227 18px 24px, #0b7a4b 24px 30px, #c9a227 30px 36px);
+  background-size: 18px 18px, 18px 18px, 36px 100%;
+}
+
+/*
+  Hope Signature, version « Nuit » (18/12/2026) : même mise en page, mêmes textes, mêmes boutons,
+  palette sombre et sobre (bleu nuit #010A1F / #020F2E / #041845, or #D3AE35, ivoire #F5F1E8).
+  Activée par SIGNATURE_THEME dans app/config/signature.js, ou visible sur /signature/nuit (aperçu).
+*/
+.sig-nuit {
+  --color-ink: #f5f1e8;
+  --color-muted: #aeb6c9;
+  --color-gold-soft: #041845;
+  --color-gold-dark: #d3ae35;
+  --color-line: rgba(211, 174, 53, 0.22);
+  --color-surface: #020f2e;
+  background-color: #010a1f;
+  color: var(--color-ink);
+}
+.sig-nuit :where(h1, h2, h3) {
+  color: #f5f1e8;
+}
+.sig-nuit .bg-white {
+  background-color: #020f2e;
+}
+.sig-nuit .bg-brand {
+  background-color: #031a4d;
+}
+.sig-nuit .text-brand {
+  color: #f5f1e8;
+}
+.sig-nuit .bg-gold.text-brand,
+.sig-nuit .bg-gold .text-brand {
+  color: #010a1f;
+}
+.sig-nuit .sig-frame {
+  box-shadow: inset 0 0 0 1px rgba(211, 174, 53, 0.16);
+}
+.sig-nuit .sig-veil {
+  background: radial-gradient(ellipse at center, rgba(1, 10, 31, 0.74), rgba(1, 10, 31, 0.5) 70%);
+}
+.sig-nuit .sig-final {
+  background: linear-gradient(160deg, #031a4d, #020f2e 55%, #010a1f);
+  box-shadow: inset 0 0 0 1px rgba(211, 174, 53, 0.2);
+}
+/* Boutons bleus de la page : même forme, liseré or pour rester lisibles sur le fond nuit */
+.sig-nuit :is(a, button).bg-brand {
+  box-shadow: inset 0 0 0 1px rgba(211, 174, 53, 0.6);
+  color: #f5f1e8;
+}

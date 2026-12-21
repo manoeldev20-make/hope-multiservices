@@ -1,0 +1,714 @@
+{
+  "headline": "We take care of everything.",
+  "logoTagline": "The service that makes life easier.",
+  "skipToContent": "Skip to content",
+  "pages": {
+    "home": "Home",
+    "signature": "Hope Signature",
+    "about": "About us",
+    "contact": "Contact",
+    "services": "Our services",
+    "care-clean": "Hope Care & Clean",
+    "conciergerie": "Hope Conciergerie",
+    "vodun": "Vodun Days 2027",
+    "guide": "Book a guide",
+    "careers": "Careers",
+    "quote": "Request a quote",
+    "faq": "FAQ",
+    "legal": "Legal notice",
+    "terms": "Terms of sale",
+    "privacy": "Privacy",
+    "business": "Business"
+  },
+  "why": {
+    "eyebrow": "Why choose us",
+    "titleStart": "People first,",
+    "titleHighlight": "then services.",
+    "text": "Behind every job is someone we have trained, vetted and supervised. Here is what that means for you.",
+    "points": {
+      "trained": {
+        "lead": "Trained",
+        "text": "in their trade by Hope Academy, HOPE Groupe’s training organisation."
+      },
+      "vetted": {
+        "lead": "Vetted",
+        "text": "before any job at your home."
+      },
+      "contract": {
+        "lead": "Supervised",
+        "text": "under a contract setting out commitments, terms and rates."
+      },
+      "insured": {
+        "lead": "Insured",
+        "text": "for every job."
+      }
+    },
+    "groupLink": "Part of HOPE Groupe",
+    "photos": {
+      "team": {
+        "label": "Photo: the team in Hope Multiservices uniform",
+        "caption": "Our staff, in Cotonou",
+        "alt": "Cleaning staff member in work uniform, ready to start"
+      },
+      "training": {
+        "label": "Photo: training session",
+        "caption": "Trained by Hope Academy",
+        "alt": "Trainer leading a training session in front of trainees"
+      },
+      "field": {
+        "label": "Photo: a job at a client’s home",
+        "caption": "In the field",
+        "alt": "Staff member cleaning a table in a living room"
+      }
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "titleStart": "Simple, from the first message",
+    "titleHighlight": "to follow-up",
+    "text": "A few steps are all it takes to entrust your needs to our teams.",
+    "steps": {
+      "request": {
+        "title": "Your request",
+        "text": "Fill in the quote form or message us on WhatsApp."
+      },
+      "call": {
+        "title": "We talk",
+        "text": "We get back to you to clarify your needs and send you a quote."
+      },
+      "service": {
+        "title": "The service",
+        "text": "Our teams come on the agreed date, as set out in the contract."
+      },
+      "followup": {
+        "title": "Follow-up",
+        "text": "We remain available after the service to adjust and support you."
+      }
+    }
+  },
+  "offers": {
+    "eyebrow": "Right now",
+    "titleStart": "Current",
+    "titleHighlight": "offers",
+    "text": "Take advantage of our current offers, for individuals and businesses alike.",
+    "placeholder": "Upcoming offer (content to be provided by HOPE Groupe)",
+    "cta": "Get the offer"
+  },
+  "vodun": {
+    "dates": "2–9 January 2027",
+    "place": "Ouidah",
+    "titleStart": "Hope Multiservices launches at",
+    "titleHighlight": "Vodun Days 2027",
+    "text": "Visit our stand in Ouidah. Home, vehicle or local guide: book now.",
+    "cta": "Book my stay"
+  },
+  "business": {
+    "eyebrow": "For businesses",
+    "titleStart": "Services designed for",
+    "titleHighlight": "professionals",
+    "text": "Offices, hotels, residences: Hope Multiservices supports businesses day to day.",
+    "imageAlt": "Cleaning professional cleaning an office",
+    "points": {
+      "offices": "Cleaning for offices, hotels and residences",
+      "industrial": "Industrial and post-construction cleaning, maintenance and restoration",
+      "concierge": "Corporate concierge services for your teams and visitors",
+      "quote": "A dedicated business quote request, with a framework contract"
+    },
+    "cta": "Request a business quote"
+  },
+  "careers": {
+    "titleStart": "We are",
+    "titleHighlight": "hiring",
+    "text": "Join the Hope Multiservices field teams.",
+    "roles": {
+      "cleaning": "Cleaning staff",
+      "homeHelp": "Home helpers",
+      "concierge": "Concierges",
+      "driver": "Drivers"
+    },
+    "cta": "See open positions"
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "titleStart": "Got",
+    "titleHighlight": "questions?",
+    "text": "Here are the answers to the questions we are asked most often.",
+    "cta": "All questions",
+    "items": {
+      "quote": {
+        "q": "How do I request a quote?",
+        "a": "Fill in the quote form of the brand you are interested in, message us on WhatsApp or call us. We get back to you to clarify your needs."
+      },
+      "business": {
+        "q": "Do you also work with businesses?",
+        "a": "Yes. Hope Multiservices supports offices, hotels and residences: maintenance, cleaning, corporate concierge. A dedicated business quote request is available."
+      },
+      "staff": {
+        "q": "Are your staff trained?",
+        "a": "Yes. Our staff are trained through Hope Academy, a HOPE Groupe subsidiary, and vetted before working in your home."
+      },
+      "subscription": {
+        "q": "Do you offer subscriptions?",
+        "a": "Yes. For Hope Care & Clean and Hope Conciergerie, you can choose a one-off service or a subscription. Starting prices are shown on each brand's page."
+      }
+    }
+  },
+  "final": {
+    "titleStart": "Need something?",
+    "titleHighlight": "Let's talk.",
+    "text": "Tell us what you need: we will get back to you with a suitable proposal."
+  },
+  "footer": {
+    "groupLine1": "A subsidiary of",
+    "brands": "Our brands",
+    "contact": "Contact us",
+    "contactPage": "Contact form",
+    "rights": "All rights reserved.",
+    "links": {
+      "about": "About us",
+      "business": "Business",
+      "careers": "Careers",
+      "faq": "FAQ",
+      "contact": "Contact"
+    },
+    "legal": {
+      "legal": "Legal notice",
+      "terms": "Terms of sale",
+      "privacy": "Privacy policy"
+    },
+    "promise": "From everyday needs to exceptional moments, Hope Multiservices is by your side."
+  },
+  "nav": {
+    "main": "Main navigation",
+    "home": "Hope Multiservices, home",
+    "services": "Services",
+    "business": "Business",
+    "about": "About us",
+    "careers": "Careers",
+    "contact": "Contact",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "call": "Call Hope Multiservices",
+    "vodun": "Vodun Days 2027",
+    "partner": "Partner"
+  },
+  "cta": {
+    "quote": "Request a quote",
+    "whatsapp": "Chat on WhatsApp"
+  },
+  "brands": {
+    "care-clean": "Housekeeping, childcare, home help, cleaning",
+    "conciergerie": "Household management, errands, homes and vehicles with or without a driver",
+    "signature": "Private concierge and bespoke services",
+    "location": "Vehicles with or without a driver",
+    "wavigo": "Pirogues and water activities (partner platform)"
+  },
+  "campaign": {
+    "vodunDays": "Vodun Days 2027 · Book your stay"
+  },
+  "hero": {
+    "eyebrow": "Everyday & premium services",
+    "titleStart": "What do you",
+    "titleHighlight": "need?",
+    "text": "Housekeeping, concierge, premium services: tell us what you need, we take care of everything. For individuals and businesses alike.",
+    "slides": {
+      "care-clean": "Cleaning professional in workwear cleaning an office",
+      "signature": "Hope Signature team in uniform: porter, housekeeper, butler, concierge and chef",
+      "conciergerie": "Butler in a gold-embroidered navy uniform preparing room service",
+      "wavigo": "Three smiling young women on a pirogue ride"
+    },
+    "slidesLabel": "Choose a photo",
+    "showSlide": "Show the {{name}} photo",
+    "pause": "Pause the slideshow",
+    "play": "Play the slideshow"
+  },
+  "trust": {
+    "staff": {
+      "title": "Trained staff",
+      "sub": "and vetted"
+    },
+    "contract": {
+      "title": "Contract",
+      "sub": "and insurance"
+    },
+    "group": {
+      "title": "HOPE Groupe",
+      "sub": "Group subsidiary"
+    }
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "titleStart": "Our",
+    "titleHighlight": "services",
+    "text": "From everyday needs to exceptional moments, Hope Multiservices brings together specialised brands to meet your needs, whether you are an individual or a business.",
+    "more": "Learn more",
+    "items": {
+      "care-clean": "Home cleaning, childcare, home cooking and home help, office, industrial and post-construction cleaning.",
+      "conciergerie": "Household management, errands and service coordination, plus apartments, villas and vehicles to rent, with or without a driver.",
+      "signature": "Private concierge, butler and housekeeper, welcoming delegations and VIPs, high-end private events."
+    },
+    "priceFrom": "From",
+    "onQuote": "Custom quote",
+    "freeQuote": "Free quote",
+    "perUnit": "{{unit}}"
+  },
+  "wavigo": {
+    "eyebrow": "Experiences on the water",
+    "title": "Experience Benin through its waters, its nature and its memories.",
+    "text": "Pirogue rides, sunset outings, private excursions: with Wavigo, book experiences on the water and discover Benin.",
+    "destinations": "Destinations",
+    "cta": "Discover Wavigo",
+    "more": "Learn more"
+  },
+  "partners": {
+    "title": "They trust us",
+    "placeholder": "Partner logo"
+  },
+  "whatsappMessage": "Hello Hope Multiservices, I'm writing from the \"{{page}}\" page of your website.",
+  "meta": {
+    "homeTitle": "Hope Multiservices · We take care of everything",
+    "homeDescription": "Housekeeping, concierge, premium services and vehicle rental in Cotonou, for individuals and businesses. Part of HOPE Groupe.",
+    "signatureTitle": "Hope Signature · Private concierge and premium services in Cotonou",
+    "signatureDescription": "Private concierge, butler and housekeeper, delegation and VIP hospitality, high-end private events. Tailor-made, on confidential quote. A Hope Multiservices brand.",
+    "aboutTitle": "About us · Hope Multiservices, a HOPE Groupe company",
+    "aboutDescription": "Hope Multiservices, a HOPE Groupe company in Cotonou: everyday and premium services for individuals and businesses. Staff trained by Hope Academy, vetted and insured.",
+    "contactTitle": "Contact · Hope Multiservices, Cotonou",
+    "contactDescription": "Contact Hope Multiservices: quote request, question or booking. We answer on WhatsApp, by phone or by email.",
+    "businessTitle": "Business · Cleaning, concierge and rental for professionals | Hope Multiservices",
+    "businessDescription": "Office, hotel and residence cleaning, industrial cleaning, corporate concierge and long-term rental in Cotonou. Framework contract, trained and vetted staff."
+  },
+  "whatsappPicker": {
+    "menu": "Choose a service to message us on WhatsApp",
+    "other": "Other request",
+    "otherDesc": "A question or a specific need",
+    "message": "Hello Hope Multiservices, I am interested in {{service}}. I am writing from the \"{{page}}\" page of your website.",
+    "otherMessage": "Hello Hope Multiservices, I have a request. I am writing from the \"{{page}}\" page of your website."
+  },
+  "diaspora": {
+    "eyebrow": "Diaspora",
+    "titleStart": "Living abroad?",
+    "titleHighlight": "We look after your loved ones.",
+    "text": "Your loved ones, your home, your paperwork: entrust them to trained and vetted teams, under a clear contract. Everything is handled remotely, on WhatsApp.",
+    "items": {
+      "home": {
+        "title": "Your home looked after",
+        "text": "Housekeeping, maintenance and restoration of your home, one-off or by subscription."
+      },
+      "family": {
+        "title": "Your loved ones supported",
+        "text": "Home help and a caring presence for your parents or children."
+      },
+      "errands": {
+        "title": "Your errands handled",
+        "text": "Household management, paperwork and service coordination, without having to travel."
+      },
+      "stay": {
+        "title": "Your stays prepared",
+        "text": "Welcome, vehicle with or without driver, private concierge when you come home."
+      }
+    },
+    "cta": "Message us on WhatsApp",
+    "message": "Hello Hope Multiservices, I live abroad and would like help with something in Cotonou.",
+    "steps": {
+      "eyebrow": "How it works",
+      "items": {
+        "write": {
+          "title": "You message us",
+          "text": "On WhatsApp, describing what you need."
+        },
+        "frame": {
+          "title": "We set the terms",
+          "text": "A clear contract, tailored to the service."
+        },
+        "act": {
+          "title": "Our teams step in",
+          "text": "You follow everything remotely."
+        }
+      }
+    }
+  },
+  "signature": {
+    "hero": {
+      "eyebrow": "Hope Signature · Premium services",
+      "titleStart": "Tailor-made,",
+      "titleHighlight": "with complete discretion.",
+      "text": "Private concierge, butler and housekeeper, delegation and VIP hospitality, high-end private events: in Cotonou, we take care of every detail, for individuals and institutions alike.",
+      "cta": "Request a confidential quote",
+      "imageAlt": "Man in a tuxedo adjusting his jacket"
+    },
+    "intro": {
+      "eyebrow": "No listed prices · On quote",
+      "title": "Attention to detail, with discretion.",
+      "p1": "Hope Signature is the premium division of Hope Multiservices. Private concierge, butler and housekeeper, delegation and VIP hospitality, private events: every request is studied with you and designed around you.",
+      "p2": "Each service comes with a personalised quote, prepared in strict confidence.",
+      "brandOf": "A brand of",
+      "group": "A HOPE Groupe company",
+      "cardTitle": "Hope Signature",
+      "cardText": "From everyday needs to the exceptional, Hope Multiservices is by your side.",
+      "imageAlt": "Champagne being served, bottle wrapped in a white napkin"
+    },
+    "audiences": {
+      "eyebrow": "Who it is for",
+      "title": "A service shaped around you",
+      "text": "Individuals, institutions or event organisers: we adapt every service to your context, your schedule and your expectations.",
+      "byline": "by Hope Multiservices",
+      "tag": "On quote",
+      "imageAlt": "Candlelit reception table",
+      "items": {
+        "private": {
+          "title": "Individuals and families",
+          "text": "Residences and stays"
+        },
+        "institutions": {
+          "title": "Embassies and companies",
+          "text": "Delegations and distinguished guests"
+        },
+        "events": {
+          "title": "Event organisers",
+          "text": "Receptions and private events"
+        }
+      }
+    },
+    "promises": {
+      "quote": {
+        "title": "Confidential quote",
+        "text": "Every request is studied individually. The price is shared with you personally, never published."
+      },
+      "bespoke": {
+        "title": "Fully tailor-made",
+        "text": "No fixed packages: the service is built around your needs."
+      }
+    },
+    "services": {
+      "eyebrow": "Our services",
+      "title": "Hope Signature services",
+      "cta": "Request a quote",
+      "tag": "On quote",
+      "ask": "Message us on WhatsApp about: {{service}}",
+      "message": "Hello Hope Signature, I would like a confidential quote for: {{service}}. I am writing from the “Hope Signature” page of your website.",
+      "items": {
+        "private": {
+          "title": "Private concierge",
+          "text": "Your daily life and requests, taken care of.",
+          "alt": "Waiter in a suit presenting a tray to guests"
+        },
+        "butler": {
+          "title": "Butler and housekeeper",
+          "text": "Your home, kept with the utmost care.",
+          "alt": "White-gloved hands arranging a cushion on a bed"
+        },
+        "vip": {
+          "title": "Delegations and VIPs",
+          "text": "Attentive hospitality for your distinguished guests.",
+          "alt": "Chauffeur in a suit beside a black car"
+        },
+        "events": {
+          "title": "Private events",
+          "text": "Receptions and private moments, planned to the last detail.",
+          "alt": "Celebration table set with gold candles and white flowers"
+        }
+      }
+    },
+    "final": {
+      "titleStart": "Let’s talk about your project,",
+      "titleHighlight": "in complete confidence.",
+      "text": "Tell us what you need: we will get back to you with a tailor-made proposal."
+    }
+  },
+  "quote": {
+    "message": "Hello Hope Multiservices, I would like to request a quote. I am writing from the \"{{page}}\" page of your website.",
+    "messageService": "Hello Hope Multiservices, I would like to request a quote for {{service}}. I am writing from the \"{{page}}\" page of your website."
+  },
+  "about": {
+    "banner": {
+      "eyebrow": "Hope Multiservices · A HOPE Groupe company",
+      "title": "About us",
+      "text": "From everyday needs to the exceptional, Hope Multiservices is by your side.",
+      "imageAlt": "Concierge in a blue uniform embroidered with gold behind a reception desk"
+    },
+    "intro": {
+      "script": "We are",
+      "title": "Hope Multiservices",
+      "p1": "Hope Multiservices is the HOPE Groupe company dedicated to everyday and premium services, for individuals and businesses alike, in Cotonou.",
+      "p2": "Cleaning and home help with Hope Care & Clean, household management and errands with Hope Conciergerie, tailor-made services with Hope Signature, vehicles with Hope Location, canoe trips with Wavigo: our brands meet your needs, from the everyday to the exceptional. Our promise fits in one sentence: we take care of everything.",
+      "imageAlt": "Woman washing dishes in a bright kitchen"
+    },
+    "unique": {
+      "script": "What",
+      "title": "sets us apart",
+      "items": {
+        "staff": "Trained, vetted and supervised staff",
+        "contract": "Clear contracts and insured services",
+        "group": "The strength of a group: HOPE Groupe and its 8 companies"
+      }
+    },
+    "approach": {
+      "script": "Our",
+      "title": "commitment to quality",
+      "p1": "Our staff are trained by Hope Academy, HOPE Groupe’s training company. They are vetted before any service in your home, and every service is covered by a contract setting out commitments, terms and prices.",
+      "p2": "Hope Multiservices also works with the group’s other companies, such as Hope Tech, with whom we built the Wavigo platform. HOPE Groupe is a pan-African holding company based in Cotonou.",
+      "imageAlt": "Housekeeper carefully making a bed"
+    },
+    "newsletter": {
+      "script": "Stay",
+      "title": "up to date with our offers",
+      "text": "Get our offers and news first, straight on WhatsApp.",
+      "firstName": "First name",
+      "email": "Email (optional)",
+      "submit": "Sign up on WhatsApp",
+      "note": "Nothing is stored on this website: your details are only added to the WhatsApp message you send.",
+      "message": "Hello Hope Multiservices, my name is {{name}} and I would like to receive your offers first.",
+      "messageEmail": "Hello Hope Multiservices, my name is {{name}} and I would like to receive your offers first. My email: {{email}}."
+    }
+  },
+  "contact": {
+    "hero": {
+      "title": "Contact us",
+      "home": "Home",
+      "current": "Contact"
+    },
+    "info": {
+      "title": "Our details",
+      "text": "A question, a quote or a booking? Our team will answer and point you to the right service.",
+      "whatsapp": "WhatsApp",
+      "whatsappValue": "Message us on WhatsApp",
+      "phone": "Phone",
+      "email": "Email",
+      "hours": "Opening hours",
+      "address": "Address",
+      "missing": "To be provided by HOPE Groupe"
+    },
+    "form": {
+      "eyebrow": "Quote request",
+      "title": "Tell us what you need",
+      "text": "Fill in the form: your request opens in WhatsApp, ready to send to our team.",
+      "name": "Full name",
+      "phone": "Phone (WhatsApp)",
+      "email": "Email",
+      "city": "Neighbourhood or city",
+      "service": "Service",
+      "servicePlaceholder": "Choose a service",
+      "other": "Other request",
+      "frequency": "Frequency",
+      "once": "One-off",
+      "subscription": "Subscription",
+      "date": "Preferred date",
+      "message": "Your message",
+      "consent": "I agree that Hope Multiservices may use my details to answer my request (Benin Law No. 2017-20, Digital Code).",
+      "submit": "Send on WhatsApp",
+      "note": "Nothing is stored on this website: your details are only added to the WhatsApp message you send.",
+      "required": "required",
+      "messageIntro": "Hello Hope Multiservices, here is my request from the “Contact” page of your website:",
+      "labels": {
+        "name": "Name",
+        "phone": "Phone",
+        "email": "Email",
+        "city": "Neighbourhood or city",
+        "service": "Service",
+        "frequency": "Frequency",
+        "date": "Preferred date",
+        "message": "Message"
+      }
+    },
+    "map": {
+      "eyebrow": "Find us",
+      "title": "Hope Multiservices, in Cotonou",
+      "text": "We work in homes and businesses. To meet us, book an appointment with our team.",
+      "mapTitle": "Map: Hope Multiservices in Cotonou"
+    }
+  },
+  "photoSoon": "Photo coming soon",
+  "breadcrumbs": "Breadcrumb",
+  "form": {
+    "required": "Required field",
+    "optional": "optional",
+    "consent": "I agree that Hope Multiservices may use this information to process my request (Benin Law No. 2017-20, Digital Code).",
+    "sentTitle": "Request received",
+    "sentText": "Thank you! We reply within 2 business hours.",
+    "whatsappHint": "WhatsApp didn't open?",
+    "openWhatsapp": "Open WhatsApp",
+    "again": "Send another request",
+    "sending": "Sending…",
+    "error": "Sending failed. Please try again or message us on WhatsApp.",
+    "choose": "Choose…",
+    "phoneInvalid": "This number looks incomplete (at least 8 digits).",
+    "nameMissing": "Please enter your name.",
+    "phoneMissing": "Please enter your phone number."
+  },
+  "b2b": {
+    "hero": {
+      "eyebrow": "Business area",
+      "titleStart": "Services designed for",
+      "titleHighlight": "professionals",
+      "text": "Offices, hotels, residences, industrial sites: Hope Multiservices takes care of cleaning your premises, welcoming your visitors and getting your teams around, under a framework contract.",
+      "cta": "Request a business quote",
+      "imageAlt": "Window cleaner on the glass facade of an office building",
+      "trust": {
+        "contract": "Framework contract",
+        "staff": "Trained, vetted staff",
+        "insured": "Insured services"
+      }
+    },
+    "offers": {
+      "eyebrow": "Our offers",
+      "titleStart": "Three offers for",
+      "titleHighlight": "your business",
+      "text": "Choose one offer or combine them: we build a service with you that fits your premises and your activity.",
+      "cta": "Request a quote",
+      "items": {
+        "cleaning": {
+          "title": "Premises cleaning",
+          "points": [
+            "Office cleaning",
+            "Hotel and residence cleaning",
+            "Industrial cleaning",
+            "Post-construction and deep cleaning"
+          ],
+          "alt": "Cleaner in front of the entrance of an office building"
+        },
+        "concierge": {
+          "title": "Corporate concierge",
+          "points": [
+            "Household management and assistance for your teams",
+            "Handling errands and requests",
+            "Organising and coordinating services",
+            "Welcoming your visitors"
+          ],
+          "alt": "Reception area of a modern office"
+        },
+        "fleet": {
+          "title": "Long-term rental",
+          "points": [
+            "Vehicles and machinery",
+            "With or without a driver",
+            "Short and long term"
+          ],
+          "alt": "Businessman walking beside a black saloon car"
+        }
+      }
+    },
+    "why": {
+      "eyebrow": "Why choose us",
+      "titleStart": "A reliable partner",
+      "titleHighlight": "for your premises",
+      "points": {
+        "contract": {
+          "title": "A framework contract",
+          "text": "Commitments, frequency, terms and prices are set out in writing."
+        },
+        "staff": {
+          "title": "Trained, vetted staff",
+          "text": "Trained by Hope Academy and vetted before any assignment."
+        },
+        "insured": {
+          "title": "Insured services",
+          "text": "Every job is covered by insurance."
+        },
+        "frequency": {
+          "title": "The right frequency",
+          "text": "One-off or regular, at the pace of your business."
+        },
+        "group": {
+          "title": "Backed by a group",
+          "text": "A subsidiary of HOPE Group, a pan-African holding company based in Cotonou."
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "titleStart": "From request",
+      "titleHighlight": "to contract",
+      "items": {
+        "request": {
+          "title": "Your request",
+          "text": "Describe your needs: premises, surface area, frequency."
+        },
+        "study": {
+          "title": "Assessment and quote",
+          "text": "We assess your needs and send you a tailored quote."
+        },
+        "contract": {
+          "title": "The framework contract",
+          "text": "Commitments, frequency and prices are set out in writing."
+        },
+        "service": {
+          "title": "Service and follow-up",
+          "text": "Our teams work to the agreed schedule, and we stay in touch."
+        }
+      }
+    },
+    "form": {
+      "eyebrow": "Business quote",
+      "title": "Request your business quote",
+      "text": "Fill in this form: your request opens in WhatsApp, ready to send to our team.",
+      "company": "Company",
+      "name": "Contact name",
+      "phone": "Phone (WhatsApp)",
+      "email": "Email",
+      "service": "Offer",
+      "servicePlaceholder": "Choose an offer",
+      "several": "Several offers",
+      "surface": "Premises surface area (m²)",
+      "frequency": "Frequency",
+      "frequencies": [
+        "One-off",
+        "Daily",
+        "Weekly",
+        "Monthly"
+      ],
+      "city": "Neighbourhood or town",
+      "message": "Your needs",
+      "consent": "I agree that Hope Multiservices may use my information to answer my request (Benin Law No. 2017-20, Digital Code).",
+      "submit": "Send on WhatsApp",
+      "note": "Nothing is stored on this website: your information is only added to the WhatsApp message you send.",
+      "messageIntro": "Hello Hope Multiservices, here is a business quote request from the \"Business\" page of your website:",
+      "labels": {
+        "company": "Company",
+        "name": "Contact",
+        "phone": "Phone",
+        "email": "Email",
+        "service": "Offer",
+        "surface": "Surface area (m²)",
+        "frequency": "Frequency",
+        "city": "Neighbourhood or town",
+        "message": "Needs"
+      }
+    }
+  },
+  "menu": {
+    "home": "Homes and families",
+    "business": "Businesses and sites",
+    "plans": "Our plans",
+    "careQuote": "Free quote",
+    "lodgings": "Homes",
+    "vehicles": "Vehicles",
+    "arrival": "Arrival pack",
+    "booking": "Book",
+    "signatureServices": "Our services",
+    "confidential": "Confidential request",
+    "premium": "Premium",
+    "partnerTitle": "Water-activities partner",
+    "partnerText": "Pirogues and water activities on the Wavigo platform",
+    "discover": "Discover",
+    "allServices": "See all our services",
+    "quote": "Request a quote",
+    "whatsapp": "WhatsApp",
+    "preview": "Preview",
+    "whatsappMessage": "I would like some information about your services.",
+    "desc": {
+      "care-clean": "Housekeeping, childcare, cooking and professional cleaning",
+      "conciergerie": "Household management, errands, homes and vehicles with or without a driver",
+      "signature": "Private concierge, butler, delegation and VIP welcome",
+      "wavigo": "Pirogues and water activities, on the partner platform"
+    },
+    "partner": "Partner",
+    "help": "Need help choosing?"
+  },
+  "actionBar": {
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "quote": "Quote",
+    "label": "Quick actions"
+  }
+}
