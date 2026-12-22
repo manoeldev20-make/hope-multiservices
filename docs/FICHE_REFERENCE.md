@@ -312,3 +312,21 @@ Les pages de la version v3 ont été reconstruites dans le design de ce projet. 
 - Conciergerie mobile : cartes horizontales compactes, onglet « Conciergerie » raccourci, sélecteur avec/sans chauffeur à la largeur de l'écran.
 - Pages légales : les mentions non renseignées sont masquées ; HOPE Groupe se porte garant de sa filiale (à faire confirmer par HOPE Groupe).
 - Pied de page anglais traduit (`footer.promise`).
+
+## 13. Page Tourisme (22/12/2026)
+
+- La page Vodun Days devient la page **Tourisme** : `/tourisme` (FR) et `/en/tourisme` (EN), menu « Tourisme ».
+  Les anciennes adresses `/vodun-days` et `/vodun-days/reserver-un-guide` redirigent (vercel.json).
+- Habillage selon la date (`app/config/tourism.js`) :
+  - un événement « à la une » (avec module complet, aujourd'hui les Vodun Days) s'affiche 75 jours avant son début
+    et jusqu'à sa fin : hero, compte à rebours, temps forts, programme jour par jour ; point doré sur « Tourisme » ;
+  - sinon, du 1er juin au 15 septembre, le hero « Vacances d'été » ;
+  - le reste de l'année, le hero « Le Bénin, à votre rythme ».
+  La page est pré-rendue à la date de construction, puis le navigateur recalcule avec la date du jour.
+- Toute l'année : agenda culturel (8 événements : Vodun Days, FInAB, Nonvitcha, Festival des Masques, fête de l'igname,
+  Gaani, Carnaval Kaleta, WeLovEya), séjours hors festivals (vacances d'été, plages, grand Nord, histoire),
+  découvrir le Bénin, guide local, galerie, services, FAQ.
+- Ajouter ou mettre à jour un événement : `app/config/tourism.js` (dates, source, photo) et `app/content/tourism.js` (textes FR/EN).
+  Sans photo de l'événement, la carte affiche un motif et un pictogramme (jamais la photo d'un autre événement).
+- Guide local (`/tourisme/reserver-un-guide`) : calendrier sur 12 mois, jours passés désactivés, jours de festival
+  mis en avant, lien direct depuis le programme avec `?date=AAAA-MM-JJ`. Distances indiquées depuis Cotonou (à valider).

@@ -8,6 +8,8 @@ import {
   BadgeCheck,
   Bath,
   BedDouble,
+  Palette,
+  Sprout,
   Briefcase,
   Building,
   Building2,
@@ -62,6 +64,8 @@ import {
 
 export const ICONS = {
   Award,
+  Palette,
+  Sprout,
   Baby,
   BadgeCheck,
   Bath,

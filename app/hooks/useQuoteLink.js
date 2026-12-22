@@ -16,7 +16,7 @@ const DIRECT_FORMS = {
   conciergerie: "/conciergerie#reservation",
   signature: "/contact?service=signature#formulaire",
   entreprises: "/entreprises#devis-entreprise",
-  "vodun-days": "/vodun-days/reserver-un-guide",
+  tourisme: "/tourisme/reserver-un-guide",
 };
 
 /** Identifiant de service à partir d'un id, d'un nom de marque ou d'un libellé « Entreprises ». */

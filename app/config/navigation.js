@@ -5,14 +5,14 @@
 
 /**
  * Menu principal (repris de la version v3, adapté) :
- * Nos services ▾ · Entreprises · Vodun Days 2027 · À propos · Nous rejoindre · Contact.
+ * Nos services ▾ · Entreprises · Tourisme · À propos · Nous rejoindre · Contact.
  * Le logo mène à l'accueil. « services » ouvre la liste des marques (config/brands.js).
- * highlight : point doré (campagne en cours).
+ * highlight : point doré. Pour « Tourisme », il s'allume quand un événement est à la une (config/tourism.js).
  */
 export const mainNav = [
   { key: "services" },
   { key: "business", path: "/entreprises" },
-  { key: "vodun", path: "/vodun-days", highlight: true, campaign: true },
+  { key: "tourism", path: "/tourisme", highlight: "event" },
   { key: "about", path: "/qui-sommes-nous" },
   { key: "careers", path: "/nous-rejoindre" },
   { key: "contact", path: "/contact" },

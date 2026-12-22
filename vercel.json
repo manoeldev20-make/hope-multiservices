@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/vodun-days", "destination": "/tourisme", "permanent": true },
+    { "source": "/vodun-days/reserver-un-guide", "destination": "/tourisme/reserver-un-guide", "permanent": true },
+    { "source": "/en/vodun-days", "destination": "/en/tourisme", "permanent": true },
+    { "source": "/en/vodun-days/reserver-un-guide", "destination": "/en/tourisme/reserver-un-guide", "permanent": true }
+  ]
+}

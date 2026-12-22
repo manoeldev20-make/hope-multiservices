@@ -1,5 +1,7 @@
 /*
-  Contenu de la page Vodun Days 2027 (repris de la version v3), en français et en anglais.
+  Contenu de la page Tourisme (/tourisme) : sections communes (découvrir, guide, galerie, services, FAQ)
+  et module de l'événement Vodun Days 2027 (hero, temps forts, programme), en français et en anglais.
+  Textes propres à la page Tourisme (hero hors événement, agenda culturel, séjours) : content/tourism.js.
   Les boutons d'action ouvrent WhatsApp avec un message pré-rempli (champ `message`).
   Photos : app/assets/images/vodun.
 */
@@ -15,16 +17,18 @@ import hotel from "~/assets/images/vodun/hotel.webp";
 import keys from "~/assets/images/vodun/keys.webp";
 import kpasse from "~/assets/images/vodun/kpasse.webp";
 import masquerade from "~/assets/images/vodun/masquerade.webp";
-import porteNonRetour from "~/assets/images/vodun/porte-non-retour.webp";
 import stadium from "~/assets/images/vodun/stadium.webp";
 import stage from "~/assets/images/vodun/stage.webp";
+import abomey from "~/assets/images/lieu-abomey.webp";
+import grandPopo from "~/assets/images/lieu-grand-popo.webp";
 import kaba from "~/assets/images/lieu-natitingou-kaba.webp";
 import mosquee from "~/assets/images/lieu-porto-novo-mosquee.webp";
+import possotome from "~/assets/images/lieu-possotome.webp";
+import tanougou from "~/assets/images/lieu-tanougou.webp";
 
 export const vodunImages = {
-  hero, stadium, drummers, stage, ceremony, masquerade, kpasse,
+  hero, stadium, drummers, stage, ceremony, masquerade, kpasse, ganvie, amazone, fresque, grandPopo, possotome, tanougou, abomey,
   highlights: { ceremonie: ceremony, scene: stage, "ouidah-en-fete": masquerade },
-  themes: { histoire: porteNonRetour, patrimoines: kpasse, nature: ganvie, art: amazone },
   gallery: [
     { src: egungunBeach, shape: "tall", position: "center 50%" },
     { src: stadium, shape: "feature", position: "center 50%" },
@@ -74,6 +78,7 @@ const fr = {
   messages: {
     plan: "je souhaite organiser mon séjour pour les Vodun Days 2027",
     info: "je souhaite des informations sur vos offres Vodun Days 2027",
+    program: "je souhaite organiser mon séjour pendant les Vodun Days 2027",
   },
   trust: {
     items: [
@@ -87,7 +92,7 @@ const fr = {
   },
   subnav: {
     label: "Sur cette page",
-    links: { "temps-forts": "Temps forts", "decouvrir-benin": "Découvrir le Bénin", "reserver-guide": "Guide local", agenda: "Agenda", "offres-services": "Nos services", faq: "Avant de partir" },
+    links: { "temps-forts": "Temps forts", "reserver-guide": "Guide local", agenda: "Agenda", "offres-services": "Nos services", faq: "Avant de partir" },
     cta: "Réserver un guide",
   },
   highlights: {
@@ -101,18 +106,6 @@ const fr = {
       { id: "ouidah-en-fete", tag: "Traditions vivantes", title: "Ouidah en fête", text: "Places historiques animées, sorties des couvents, Zangbétos protecteurs et Egungun ancestraux.", place: "Cœur historique", icon: "Drum", alt: "Egungun géant, grande cape brune et rouge, dansant devant le public", position: "center 40%" },
     ],
   },
-  discover: {
-    eyebrow: "Horizons et évasions",
-    title: "Le Bénin ne s'arrête pas",
-    highlight: "à Ouidah.",
-    text: "Prolongez l'expérience au-delà des festivités. Du village lacustre de Ganvié aux palais royaux d'Abomey, Hope Multiservices organise vos itinéraires à travers tout le pays.",
-    themes: [
-      { id: "histoire", badge: "Histoire et mémoire", title: "Route des captifs et palais royaux", text: "La Porte du Non-Retour à Ouidah, les palais royaux d'Abomey classés à l'UNESCO et la mémoire du royaume du Danxomè.", places: ["Palais d'Abomey", "Route de l'Esclave", "Musées d'histoire"], alt: "Porte du Non-Retour à Ouidah face à l'océan, frise de captifs enchaînés", position: "center 45%" },
-      { id: "patrimoines", badge: "Patrimoines et traditions", title: "Forêts sacrées et tata somba", text: "Couvents Vodun, forêt sacrée de Kpassè et maisons fortifiées en terre du pays Batammariba, à Natitingou.", places: ["Forêt de Kpassè", "Couvents", "Atacora"], alt: "Statue de divinité dans la forêt sacrée de Kpassè à Ouidah, au pied d'un grand arbre", position: "center 30%" },
-      { id: "nature", badge: "Nature et bord de mer", title: "Ganvié, Bouche du Roy et Grand-Popo", text: "Navigation sur le lac Nokoué dans la « Venise de l'Afrique », mangroves de la Bouche du Roy et plages de Grand-Popo.", places: ["Partenaire Wavigo", "Balades en pirogue", "Écotourisme"], alt: "Piroguier glissant à l'aube entre les maisons sur pilotis de Ganvié", position: "center 42%" },
-      { id: "art", badge: "Art, marchés et saveurs", title: "Esplanade de l'Amazone et Ganhi", text: "La statue monumentale de l'Amazone, l'effervescence de Ganhi, les fresques de la ville et la gastronomie béninoise.", places: ["Cotonou contemporain", "Tables d'hôtes", "Galeries d'art"], alt: "Statue monumentale de l'Amazone sur l'esplanade de Cotonou", position: "center 30%" },
-    ],
-  },
   guide: {
     eyebrow: "Guide local",
     title: "Un guide à vos côtés,",
@@ -124,6 +117,7 @@ const fr = {
     alt: "Jeunes tambourinaires en bleu et orange jouant devant les tribunes pleines",
   },
   gallery: {
+    eyebrow: "Tourisme au Bénin",
     title: "Le Bénin",
     highlight: "en images.",
     alts: [
@@ -144,9 +138,9 @@ const fr = {
     text: "Choisissez votre service, nous nous occupons du reste.",
     more: "En savoir plus",
     items: [
-      { id: "conciergerie", badge: "Hope Conciergerie", title: "Logement et véhicule, clés en main", text: "Appartement, chambre d'hôtel ou villa, avec le véhicule qui va avec, avec ou sans chauffeur. Vous arrivez, tout est prêt.", bullets: ["Appartements, chambres d'hôtel et villas", "Véhicule avec ou sans chauffeur", "Accueil à l'aéroport, navettes et guides locaux", "Aide aux démarches"], cta: "Composer mon séjour", message: "je souhaite composer mon séjour avec Hope Conciergerie pour les Vodun Days 2027", page: "/conciergerie", alt: "Remise de clés lors de la signature d'un contrat de location" },
-      { id: "care-clean", badge: "Hope Care & Clean", title: "Maison impeccable, proches bien entourés", text: "Pendant que vous profitez de la fête, nous gardons votre logement impeccable et veillons sur les vôtres, enfants comme parents âgés.", bullets: ["Ménage et remise en état express", "Garde d'enfants à domicile ou à l'hôtel", "Accompagnement des personnes âgées", "Personnel vérifié et formé"], cta: "Demander un devis", message: "je souhaite un devis Hope Care & Clean pour les Vodun Days 2027", page: "/care-clean", alt: "Agente d'entretien souriante avec gants et seau de produits" },
-      { id: "signature", badge: "Hope Signature", title: "Accueil sur mesure, en toute discrétion", text: "Délégations, invités de marque, événements privés : un majordome et une équipe dédiée, de l'arrivée au départ.", bullets: ["Accueil de délégations et de VIP", "Majordome et gouvernante", "Événements privés sur mesure", "Demande confidentielle"], cta: "Demander un devis", message: "je souhaite un devis Hope Signature pour les Vodun Days 2027", page: "/signature", alt: "Façade d'un hôtel de standing éclairée au crépuscule" },
+      { id: "conciergerie", badge: "Hope Conciergerie", title: "Logement et véhicule, clés en main", text: "Appartement, chambre d'hôtel ou villa, avec le véhicule qui va avec, avec ou sans chauffeur. Vous arrivez, tout est prêt.", bullets: ["Appartements, chambres d'hôtel et villas", "Véhicule avec ou sans chauffeur", "Accueil à l'aéroport, navettes et guides locaux", "Aide aux démarches"], cta: "Composer mon séjour", message: "je souhaite composer mon séjour au Bénin avec Hope Conciergerie", page: "/conciergerie", alt: "Remise de clés lors de la signature d'un contrat de location" },
+      { id: "care-clean", badge: "Hope Care & Clean", title: "Maison impeccable, proches bien entourés", text: "Pendant que vous profitez de votre séjour, nous gardons votre logement impeccable et veillons sur les vôtres, enfants comme parents âgés.", bullets: ["Ménage et remise en état express", "Garde d'enfants à domicile ou à l'hôtel", "Accompagnement des personnes âgées", "Personnel vérifié et formé"], cta: "Demander un devis", message: "je souhaite un devis Hope Care & Clean pour mon séjour au Bénin", page: "/care-clean", alt: "Agente d'entretien souriante avec gants et seau de produits" },
+      { id: "signature", badge: "Hope Signature", title: "Accueil sur mesure, en toute discrétion", text: "Délégations, invités de marque, événements privés : un majordome et une équipe dédiée, de l'arrivée au départ.", bullets: ["Accueil de délégations et de VIP", "Majordome et gouvernante", "Événements privés sur mesure", "Demande confidentielle"], cta: "Demander un devis", message: "je souhaite un devis Hope Signature pour un séjour au Bénin", page: "/signature", alt: "Façade d'un hôtel de standing éclairée au crépuscule" },
       { id: "wavigo", badge: "Wavigo", title: "Embarquez sur les eaux du Bénin", text: "Ganvié, lac Nokoué, Cotonou, Ouidah : réservez une balade en pirogue ou une expérience nautique auprès de partenaires locaux vérifiés.", bullets: ["Balades en pirogue et sorties privées", "Ganvié, lac Nokoué, Ouidah, Grand-Popo", "Partenaires locaux vérifiés", "Réservation sur Wavigo, réponse sous 24 h"], cta: "Réserver sur Wavigo", external: true, alt: "Piroguier glissant à l'aube entre les maisons sur pilotis de Ganvié" },
     ],
   },
@@ -154,10 +148,11 @@ const fr = {
     eyebrow: "Guide pratique",
     title: "Avant",
     highlight: "de partir.",
-    text: "Tout ce qu'il faut savoir pour préparer votre venue à Ouidah et voyager sereinement.",
+    text: "Tout ce qu'il faut savoir pour préparer votre venue au Bénin et voyager sereinement.",
     items: [
-      { q: "Comment aller de Cotonou à Ouidah ?", a: "Ouidah est à environ 40 km de Cotonou, soit près d'une heure de route selon la circulation pendant le festival. Besoin d'un chauffeur ? Hope Conciergerie assure les allers-retours, à toute heure." },
-      { q: "Quel aéroport utiliser ?", a: "L'aéroport international Cardinal Bernardin Gantin de Cotonou (Cadjèhoun), à environ 40 km de Ouidah. Hope Conciergerie organise votre accueil à la sortie et votre transfert direct." },
+      { q: "Quand venir au Bénin ?", a: "Toute l'année. La saison sèche, de novembre à mars environ, est la plus agréable pour les circuits ; juillet et août sont la période des vacances d'été et de grandes fêtes traditionnelles (Festival des Masques, fête de l'igname, Gaani)." },
+      { q: "Quel aéroport utiliser ?", a: "L'aéroport international Cardinal Bernardin Gantin de Cotonou (Cadjèhoun). Hope Conciergerie organise votre accueil à la sortie et votre transfert direct, vers Cotonou, Ouidah ou ailleurs." },
+      { q: "Comment se déplacer ?", a: "Ouidah est à environ 40 km de Cotonou, Grand-Popo à environ 80 km, Abomey à environ 140 km. Hope Conciergerie met à votre disposition un véhicule, avec ou sans chauffeur, pour toute la durée du séjour." },
       { q: "Comment obtenir un visa ?", a: "Le Bénin délivre un e-visa en ligne en quelques minutes : vérifiez les conditions et faites votre demande sur evisa.bj. Notre conciergerie peut aussi vous orienter pour vos formalités." },
       { q: "Comment réserver avec Hope ?", a: "Écrivez-nous sur WhatsApp ou remplissez nos formulaires : un interlocuteur dédié organise votre séjour, du logement au guide." },
     ],
@@ -190,6 +185,7 @@ const en = {
   messages: {
     plan: "I would like to plan my stay for Vodun Days 2027",
     info: "I would like some information about your Vodun Days 2027 offers",
+    program: "I would like to plan my stay during Vodun Days 2027",
   },
   trust: {
     items: [
@@ -203,7 +199,7 @@ const en = {
   },
   subnav: {
     label: "On this page",
-    links: { "temps-forts": "Highlights", "decouvrir-benin": "Discover Benin", "reserver-guide": "Local guide", agenda: "Dates", "offres-services": "Our services", faq: "Before you go" },
+    links: { "temps-forts": "Highlights", "reserver-guide": "Local guide", agenda: "Dates", "offres-services": "Our services", faq: "Before you go" },
     cta: "Book a guide",
   },
   highlights: {
@@ -217,18 +213,6 @@ const en = {
       { id: "ouidah-en-fete", tag: "Living traditions", title: "Ouidah celebrates", text: "Lively historic squares, convent processions, protective Zangbetos and ancestral Egungun.", place: "Historic centre", icon: "Drum", alt: "Giant Egungun in a large brown and red cape, dancing in front of the crowd", position: "center 40%" },
     ],
   },
-  discover: {
-    eyebrow: "Horizons and getaways",
-    title: "Benin doesn't stop",
-    highlight: "at Ouidah.",
-    text: "Extend the experience beyond the festival. From the lake village of Ganvié to the royal palaces of Abomey, Hope Multiservices plans your trips across the country.",
-    themes: [
-      { id: "histoire", badge: "History and memory", title: "Slave Route and royal palaces", text: "The Door of No Return in Ouidah, the UNESCO-listed royal palaces of Abomey and the memory of the Kingdom of Dahomey.", places: ["Abomey palaces", "Slave Route", "History museums"], alt: "The Door of No Return in Ouidah facing the ocean, frieze of chained captives", position: "center 45%" },
-      { id: "patrimoines", badge: "Heritage and traditions", title: "Sacred forests and tata somba", text: "Vodun convents, the sacred forest of Kpassè and the fortified earthen houses of the Batammariba country, in Natitingou.", places: ["Kpassè forest", "Convents", "Atacora"], alt: "Statue of a deity in the Kpassè sacred forest in Ouidah, at the foot of a large tree", position: "center 30%" },
-      { id: "nature", badge: "Nature and seaside", title: "Ganvié, Bouche du Roy and Grand-Popo", text: "Boat trips on Lake Nokoué in the 'Venice of Africa', the Bouche du Roy mangroves and the beaches of Grand-Popo.", places: ["Wavigo partner", "Pirogue trips", "Eco-tourism"], alt: "Boatman gliding at dawn between the stilt houses of Ganvié", position: "center 42%" },
-      { id: "art", badge: "Art, markets and flavours", title: "Amazon esplanade and Ganhi", text: "The monumental Amazon statue, the bustle of Ganhi, the city's murals and Beninese cuisine.", places: ["Contemporary Cotonou", "Home dining", "Art galleries"], alt: "Monumental Amazon statue on the Cotonou esplanade", position: "center 30%" },
-    ],
-  },
   guide: {
     eyebrow: "Local guide",
     title: "A guide by your side,",
@@ -240,6 +224,7 @@ const en = {
     alt: "Young drummers in blue and orange playing in front of packed stands",
   },
   gallery: {
+    eyebrow: "Tourism in Benin",
     title: "Benin",
     highlight: "in pictures.",
     alts: [
@@ -260,9 +245,9 @@ const en = {
     text: "Choose your service, we take care of the rest.",
     more: "Learn more",
     items: [
-      { id: "conciergerie", badge: "Hope Conciergerie", title: "Home and vehicle, ready to go", text: "Apartment, hotel room or villa, with a vehicle to match, with or without a driver. You arrive, everything is ready.", bullets: ["Apartments, hotel rooms and villas", "Vehicle with or without a driver", "Airport welcome, shuttles and local guides", "Help with paperwork"], cta: "Plan my stay", message: "I would like to plan my Vodun Days 2027 stay with Hope Conciergerie", page: "/conciergerie", alt: "Keys handed over when signing a rental contract" },
-      { id: "care-clean", badge: "Hope Care & Clean", title: "A spotless home, loved ones in good hands", text: "While you enjoy the festival, we keep your home spotless and look after your family, children and older relatives alike.", bullets: ["Express cleaning", "Childcare at home or at your hotel", "Senior care", "Vetted, trained staff"], cta: "Request a quote", message: "I would like a Hope Care & Clean quote for Vodun Days 2027", page: "/care-clean", alt: "Smiling cleaner with gloves and a bucket of products" },
-      { id: "signature", badge: "Hope Signature", title: "Bespoke, discreet welcome", text: "Delegations, distinguished guests, private events: a butler and a dedicated team, from arrival to departure.", bullets: ["Welcoming delegations and VIPs", "Butler and housekeeper", "Bespoke private events", "Confidential request"], cta: "Request a quote", message: "I would like a Hope Signature quote for Vodun Days 2027", page: "/signature", alt: "Facade of an upscale hotel lit at dusk" },
+      { id: "conciergerie", badge: "Hope Conciergerie", title: "Home and vehicle, ready to go", text: "Apartment, hotel room or villa, with a vehicle to match, with or without a driver. You arrive, everything is ready.", bullets: ["Apartments, hotel rooms and villas", "Vehicle with or without a driver", "Airport welcome, shuttles and local guides", "Help with paperwork"], cta: "Plan my stay", message: "I would like to plan my stay in Benin with Hope Conciergerie", page: "/conciergerie", alt: "Keys handed over when signing a rental contract" },
+      { id: "care-clean", badge: "Hope Care & Clean", title: "A spotless home, loved ones in good hands", text: "While you enjoy your stay, we keep your home spotless and look after your family, children and older relatives alike.", bullets: ["Express cleaning", "Childcare at home or at your hotel", "Senior care", "Vetted, trained staff"], cta: "Request a quote", message: "I would like a Hope Care & Clean quote for my stay in Benin", page: "/care-clean", alt: "Smiling cleaner with gloves and a bucket of products" },
+      { id: "signature", badge: "Hope Signature", title: "Bespoke, discreet welcome", text: "Delegations, distinguished guests, private events: a butler and a dedicated team, from arrival to departure.", bullets: ["Welcoming delegations and VIPs", "Butler and housekeeper", "Bespoke private events", "Confidential request"], cta: "Request a quote", message: "I would like a Hope Signature quote for a stay in Benin", page: "/signature", alt: "Facade of an upscale hotel lit at dusk" },
       { id: "wavigo", badge: "Wavigo", title: "Set off on Benin's waters", text: "Ganvié, Lake Nokoué, Cotonou, Ouidah: book a pirogue trip or a water experience with vetted local partners.", bullets: ["Pirogue trips and private outings", "Ganvié, Lake Nokoué, Ouidah, Grand-Popo", "Vetted local partners", "Book on Wavigo, reply within 24 h"], cta: "Book on Wavigo", external: true, alt: "Boatman gliding at dawn between the stilt houses of Ganvié" },
     ],
   },
@@ -270,10 +255,11 @@ const en = {
     eyebrow: "Practical guide",
     title: "Before",
     highlight: "you go.",
-    text: "Everything you need to know to prepare your trip to Ouidah and travel with peace of mind.",
+    text: "Everything you need to know to prepare your trip to Benin and travel with peace of mind.",
     items: [
-      { q: "How do I get from Cotonou to Ouidah?", a: "Ouidah is about 40 km from Cotonou, roughly an hour's drive depending on festival traffic. Need a driver? Hope Conciergerie provides return trips at any time." },
-      { q: "Which airport should I use?", a: "Cardinal Bernardin Gantin International Airport in Cotonou (Cadjèhoun), about 40 km from Ouidah. Hope Conciergerie arranges your welcome at arrivals and a direct transfer." },
+      { q: "When should I visit Benin?", a: "All year round. The dry season, roughly from November to March, is the most pleasant for touring; July and August are the summer holidays and the time of major traditional festivals (Festival des Masques, Yam Festival, Gaani)." },
+      { q: "Which airport should I use?", a: "Cardinal Bernardin Gantin International Airport in Cotonou (Cadjèhoun). Hope Conciergerie arranges your welcome at arrivals and a direct transfer to Cotonou, Ouidah or elsewhere." },
+      { q: "How do I get around?", a: "Ouidah is about 40 km from Cotonou, Grand-Popo about 80 km and Abomey about 140 km. Hope Conciergerie provides a vehicle, with or without a driver, for your whole stay." },
       { q: "How do I get a visa?", a: "Benin issues e-visas online in a few minutes: check the requirements and apply on evisa.bj. Our concierge can also guide you through the formalities." },
       { q: "How do I book with Hope?", a: "Message us on WhatsApp or fill in our forms: a dedicated contact organises your stay, from accommodation to your guide." },
     ],

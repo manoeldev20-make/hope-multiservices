@@ -1,5 +1,5 @@
 /*
-  « Réserver un guide local » · Vodun Days 2027 (sous-page de /vodun-days), repris de la version v3.
+  « Réserver un guide local » (sous-page de /tourisme), repris de la version v3, valable toute l'année.
   Pas de paiement en ligne : la demande part par WhatsApp (ou par l'API si site.apiBaseUrl est renseignée).
   À VALIDER : distances, conseil Hope Conciergerie, tarif.
   Les profils de guides de v3 restent masqués (photos et identités à fournir).
@@ -13,31 +13,27 @@ import amazone from "~/assets/images/vodun/amazone.webp";
 import egungunBeach from "~/assets/images/vodun/egungun-beach.webp";
 import ganvie from "~/assets/images/vodun/ganvie.webp";
 
-/** Lieux : identifiant, photo (null = « Photo à venir »), distance depuis Ouidah. */
+/** Lieux : identifiant, photo (null = « Photo à venir »), distance approximative depuis Cotonou (À VALIDER). */
 export const GUIDE_PLACES = [
-  { id: "ouidah", image: egungunBeach, distance: "0 km" },
-  { id: "ganvie", image: ganvie, distance: "38 km" },
-  { id: "abomey", image: abomey, distance: "110 km" },
-  { id: "grandpopo", image: grandPopo, distance: "45 km" },
-  { id: "portonovo", image: portoNovo, distance: "75 km" },
-  { id: "cotonou", image: amazone, distance: "40 km" },
-  { id: "possotome", image: possotome, distance: "60 km" },
-  { id: "pendjari", image: tanougou, distance: "580 km" },
+  { id: "ouidah", image: egungunBeach, distance: "≈ 40 km" },
+  { id: "ganvie", image: ganvie, distance: "≈ 20 km" },
+  { id: "abomey", image: abomey, distance: "≈ 140 km" },
+  { id: "grandpopo", image: grandPopo, distance: "≈ 80 km" },
+  { id: "portonovo", image: portoNovo, distance: "≈ 35 km" },
+  { id: "cotonou", image: amazone, distance: "0 km" },
+  { id: "possotome", image: possotome, distance: "≈ 80 km" },
+  { id: "pendjari", image: tanougou, distance: "≈ 600 km" },
 ];
-
-/** Jours des Vodun Days (janvier 2027) ; le 1er janvier 2027 est un vendredi. */
-export const VODUN_DAYS = [2, 3, 4, 5, 6, 7, 8, 9];
-export const JANUARY_OFFSET = 4; // lundi 28 → jeudi 31 décembre avant le vendredi 1er janvier
 
 const fr = {
   meta: {
-    title: "Réserver un guide local · Vodun Days 2027 · Hope Multiservices",
+    title: "Réserver un guide local au Bénin · Hope Multiservices",
     description:
-      "Réservez un guide local pour les Vodun Days 2027 : durée, date, lieux à visiter (Ouidah, Ganvié, Abomey…) et langue. Sans paiement en ligne.",
+      "Réservez un guide local au Bénin, toute l'année : durée, dates, lieux à visiter (Ouidah, Ganvié, Abomey…) et langue. Sans paiement en ligne.",
   },
-  breadcrumb: { vodun: "Vodun Days 2027", page: "Réserver un guide" },
+  breadcrumb: { tourism: "Tourisme", page: "Réserver un guide" },
   header: {
-    eyebrow: "Vodun Days 2027 · Ouidah",
+    eyebrow: "Tourisme au Bénin · toute l'année",
     title: "Réservez un",
     highlight: "guide local.",
     text: "Une demi-journée minimum. Choisissez la date et les lieux : votre guide vous accompagne dans le respect des lieux et des traditions.",
@@ -57,21 +53,21 @@ const fr = {
     multi: "Circuit sur mesure de plusieurs jours",
   },
   date: {
-    title: "Dates de visite · janvier 2027",
+    title: "Dates de visite",
     hint: "Touchez une ou plusieurs dates ; touchez à nouveau pour en retirer une.",
     required: "Choisissez au moins une date pour votre visite.",
-    note: "Période Vodun Days",
-    month: "Janvier 2027",
-    legend: "2 au 9 janvier : Vodun Days",
+    note: "Toute l'année",
+    prev: "Mois précédent",
+    next: "Mois suivant",
     weekdays: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
     chosen: "Choisi",
   },
   places: {
     title: "Lieux à visiter",
     counter: (n) => `${n} sélectionné${n > 1 ? "s" : ""}`,
-    text: "Choisissez les étapes souhaitées. Les distances sont calculées depuis le village du festival, à Ouidah.",
+    text: "Choisissez les étapes souhaitées. Les distances sont indiquées depuis Cotonou.",
     items: {
-      ouidah: { name: "Ouidah", full: "Ouidah (cœur du festival)", text: "Route de l'Esclave, Porte du Non-Retour", tag: "Cœur des Vodun Days", alt: "Costume Egungun sur la plage de Ouidah" },
+      ouidah: { name: "Ouidah", full: "Ouidah (Route de l'Esclave)", text: "Route de l'Esclave, Porte du Non-Retour", tag: "Histoire et Vodun", alt: "Costume Egungun sur la plage de Ouidah" },
       ganvie: { name: "Ganvié et lac Nokoué", full: "Ganvié et lac Nokoué", text: "Cité lacustre, marché flottant", tag: "Pirogue avec Wavigo", alt: "Piroguier entre les maisons sur pilotis de Ganvié" },
       abomey: { name: "Abomey", full: "Abomey (palais royaux, UNESCO)", text: "Palais royaux du Danxomè, UNESCO", tag: "Histoire royale", alt: "Entrée décorée des palais royaux d'Abomey" },
       grandpopo: { name: "Grand-Popo", full: "Grand-Popo et Bouche du Roy", text: "Plages, mangroves de la Bouche du Roy", tag: "Estuaire et détente", alt: "Plage de Grand-Popo sous les palmiers" },
@@ -113,7 +109,7 @@ const fr = {
     duration: "Durée",
     dates: (n) => (n > 1 ? `Dates (${n})` : "Date"),
     noDate: "Aucune date choisie",
-    vodun: "Période Vodun Days",
+    festival: (name) => `Pendant ${name}`,
     places: "Lieux",
     stops: (n) => `${n} étape${n > 1 ? "s" : ""}`,
     none: "Aucun lieu sélectionné",
@@ -130,10 +126,10 @@ const fr = {
     noPayment: "Pas de paiement en ligne.",
     noPaymentText: "L'équipe Hope confirme la disponibilité et le tarif sur WhatsApp, selon vos étapes.",
     whatsapp: "Écrire sur WhatsApp",
-    whatsappMessage: "je souhaite réserver un guide local pour les Vodun Days 2027.",
+    whatsappMessage: "je souhaite réserver un guide local au Bénin.",
   },
   labels: { duration: "Durée", slot: "Créneau", date: "Date(s)", places: "Lieux", people: "Personnes", language: "Langue", driver: "Véhicule avec chauffeur", yes: "Oui", no: "Non", name: "Nom", phone: "WhatsApp", email: "E-mail", wish: "Souhait" },
-  waTitle: "je souhaite réserver un guide local pour les Vodun Days 2027",
+  waTitle: "je souhaite réserver un guide local au Bénin",
   bar: {
     label: "Ma demande",
     sub: (d, p) => `${d} date${d > 1 ? "s" : ""} · ${p} lieu${p > 1 ? "x" : ""}`,
@@ -143,13 +139,13 @@ const fr = {
 
 const en = {
   meta: {
-    title: "Book a local guide · Vodun Days 2027 · Hope Multiservices",
+    title: "Book a local guide in Benin · Hope Multiservices",
     description:
-      "Book a local guide for Vodun Days 2027: duration, date, places to visit (Ouidah, Ganvié, Abomey…) and language. No online payment.",
+      "Book a local guide in Benin, all year round: duration, dates, places to visit (Ouidah, Ganvié, Abomey…) and language. No online payment.",
   },
-  breadcrumb: { vodun: "Vodun Days 2027", page: "Book a guide" },
+  breadcrumb: { tourism: "Tourism", page: "Book a guide" },
   header: {
-    eyebrow: "Vodun Days 2027 · Ouidah",
+    eyebrow: "Tourism in Benin · all year round",
     title: "Book a",
     highlight: "local guide.",
     text: "Half a day minimum. Choose the date and places: your guide accompanies you with respect for the sites and traditions.",
@@ -169,21 +165,21 @@ const en = {
     multi: "Tailor-made multi-day tour",
   },
   date: {
-    title: "Visit dates · January 2027",
+    title: "Visit dates",
     hint: "Tap one or more dates; tap again to remove one.",
     required: "Choose at least one date for your visit.",
-    note: "Vodun Days period",
-    month: "January 2027",
-    legend: "2–9 January: Vodun Days",
+    note: "All year round",
+    prev: "Previous month",
+    next: "Next month",
     weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     chosen: "Chosen",
   },
   places: {
     title: "Places to visit",
     counter: (n) => `${n} selected`,
-    text: "Choose the stops you'd like. Distances are from the festival village in Ouidah.",
+    text: "Choose the stops you'd like. Distances are from Cotonou.",
     items: {
-      ouidah: { name: "Ouidah", full: "Ouidah (heart of the festival)", text: "Slave Route, Door of No Return", tag: "Heart of Vodun Days", alt: "Egungun costume on the beach in Ouidah" },
+      ouidah: { name: "Ouidah", full: "Ouidah (Slave Route)", text: "Slave Route, Door of No Return", tag: "History and Vodun", alt: "Egungun costume on the beach in Ouidah" },
       ganvie: { name: "Ganvié and Lake Nokoué", full: "Ganvié and Lake Nokoué", text: "Lake village, floating market", tag: "Pirogue with Wavigo", alt: "Boatman between the stilt houses of Ganvié" },
       abomey: { name: "Abomey", full: "Abomey (royal palaces, UNESCO)", text: "Royal palaces of Dahomey, UNESCO", tag: "Royal history", alt: "Decorated entrance of the royal palaces of Abomey" },
       grandpopo: { name: "Grand-Popo", full: "Grand-Popo and Bouche du Roy", text: "Beaches, Bouche du Roy mangroves", tag: "Estuary and relaxation", alt: "Grand-Popo beach under palm trees" },
@@ -225,7 +221,7 @@ const en = {
     duration: "Duration",
     dates: (n) => (n > 1 ? `Dates (${n})` : "Date"),
     noDate: "No date chosen yet",
-    vodun: "Vodun Days period",
+    festival: (name) => `During ${name}`,
     places: "Places",
     stops: (n) => `${n} stop${n > 1 ? "s" : ""}`,
     none: "No place selected",
@@ -242,10 +238,10 @@ const en = {
     noPayment: "No online payment.",
     noPaymentText: "The Hope team confirms availability and the price on WhatsApp, based on your stops.",
     whatsapp: "Chat on WhatsApp",
-    whatsappMessage: "I would like to book a local guide for Vodun Days 2027.",
+    whatsappMessage: "I would like to book a local guide in Benin.",
   },
   labels: { duration: "Duration", slot: "Slot", date: "Date(s)", places: "Places", people: "People", language: "Language", driver: "Vehicle with driver", yes: "Yes", no: "No", name: "Name", phone: "WhatsApp", email: "Email", wish: "Request" },
-  waTitle: "I would like to book a local guide for Vodun Days 2027",
+  waTitle: "I would like to book a local guide in Benin",
   bar: {
     label: "My request",
     sub: (d, p) => `${d} date${d === 1 ? "" : "s"} · ${p} place${p === 1 ? "" : "s"}`,

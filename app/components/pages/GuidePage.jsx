@@ -1,12 +1,14 @@
 import { useEffect, useId, useState } from "react";
 import { useSearchParams } from "react-router";
-import { CalendarDays, Car, Check, Clock, Info, LockKeyhole, Minus, Plus, X } from "lucide-react";
+import { CalendarDays, Car, Check, ChevronLeft, ChevronRight, Clock, Info, LockKeyhole, Minus, Plus, X } from "lucide-react";
 
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { Field, FormSuccess, Input, SubmitButton } from "~/components/ui/Form";
 import { Breadcrumbs, PhotoSoon } from "~/components/ui/Page";
 import { site } from "~/config/site";
-import { GUIDE_PLACES, guideContent, JANUARY_OFFSET, VODUN_DAYS } from "~/content/guide";
+import { BUILD_TIME, festivalDays } from "~/config/tourism";
+import { tourismContent } from "~/content/tourism";
+import { GUIDE_PLACES, guideContent } from "~/content/guide";
 import { useSetActionBarMain } from "~/hooks/useActionBar";
 import { useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
@@ -15,10 +17,23 @@ import { greeting, submitRequest } from "~/lib/forms";
 import { whatsappUrl } from "~/lib/links";
 
 /*
-  « Réserver un guide local » (sous-page de Vodun Days), reprise de la version v3 :
+  « Réserver un guide local » (sous-page de Tourisme, /tourisme/reserver-un-guide), reprise de la version v3 :
   configurateur en 4 étapes à gauche, récapitulatif collant à droite.
-  Même univers traditionnel que la page Vodun Days (couleurs vd-*, motifs vd-pattern / vd-weave).
+  Calendrier sur 12 mois : les jours de festival connus (config/tourism.js) sont mis en avant.
+  Même univers traditionnel que la page Tourisme (couleurs vd-*, motifs vd-pattern / vd-weave).
 */
+
+const FESTIVAL_DAYS = festivalDays();
+const pad = (n) => String(n).padStart(2, "0");
+const isoOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const dateOf = (iso) => new Date(`${iso}T12:00:00`);
+/** Mois affiché : { y, m } (m de 0 à 11). */
+const monthOf = (time) => {
+  const d = new Date(time + 3600000); // heure du Bénin
+  return { y: d.getUTCFullYear(), m: d.getUTCMonth() };
+};
+const addMonths = ({ y, m }, n) => ({ y: y + Math.floor((m + n) / 12), m: (((m + n) % 12) + 12) % 12 });
+const monthIndex = ({ y, m }) => y * 12 + m;
 
 export default function GuidePage() {
   const c = useContent(guideContent);
@@ -26,7 +41,19 @@ export default function GuidePage() {
   const id = useId();
   const [duration, setDuration] = useState("demi-journee");
   const [slot, setSlot] = useState("matin");
-  const [days, setDays] = useState([]); // une ou plusieurs dates, rien de coché d'avance
+  const [days, setDays] = useState([]); // dates "AAAA-MM-JJ", une ou plusieurs, rien de coché d'avance
+  const events = useContent(tourismContent).events;
+  // Aujourd'hui : date de construction au pré-rendu, puis celle du navigateur
+  const [today, setToday] = useState(() => monthOf(BUILD_TIME));
+  const [todayIso, setTodayIso] = useState(null);
+  const [view, setView] = useState(() => monthOf(BUILD_TIME));
+  useEffect(() => {
+    const t = monthOf(Date.now());
+    const d = new Date(Date.now() + 3600000);
+    setToday(t);
+    setTodayIso(d.toISOString().slice(0, 10));
+    setView((v) => (monthIndex(v) < monthIndex(t) ? t : v));
+  }, []);
   const [places, setPlaces] = useState([]);
   const [customPlace, setCustomPlace] = useState("");
   const [travelers, setTravelers] = useState(2);
@@ -36,27 +63,39 @@ export default function GuidePage() {
   const [phoneError, setPhoneError] = useState(false);
   const [dateError, setDateError] = useState(false);
   const [searchParams] = useSearchParams();
-  // Lien depuis le programme (« Réserver un guide pour ce jour ») : ?jour=4
-  const jour = searchParams.get("jour");
+  // Lien depuis le programme (« Réserver un guide pour ce jour ») : ?date=2027-01-04
+  const dateParam = searchParams.get("date");
   useEffect(() => {
-    const d = Number(jour);
-    if (d >= 1 && d <= 31) setDays([d]);
-  }, [jour]);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateParam ?? "")) return;
+    setDays([dateParam]);
+    setView({ y: Number(dateParam.slice(0, 4)), m: Number(dateParam.slice(5, 7)) - 1 });
+  }, [dateParam]);
   const [status, setStatus] = useState("idle");
   const [link, setLink] = useState("");
 
   const togglePlace = (pid) => setPlaces((list) => (list.includes(pid) ? list.filter((p) => p !== pid) : [...list, pid]));
-  const dayLabel = (d) => {
-    const label = new Date(2027, 0, d).toLocaleDateString(c.dateLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const dayLabel = (iso) => {
+    const label = dateOf(iso).toLocaleDateString(c.dateLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     return label.charAt(0).toUpperCase() + label.slice(1);
   };
-  const dayShort = (d) => new Date(2027, 0, d).toLocaleDateString(c.dateLocale, { weekday: "short", day: "numeric", month: "long" });
+  const dayShort = (iso) => dateOf(iso).toLocaleDateString(c.dateLocale, { weekday: "short", day: "numeric", month: "long", year: "numeric" });
   const toggleDay = (d) =>
     setDays((list) => {
       setDateError(false);
-      return list.includes(d) ? list.filter((x) => x !== d) : [...list, d].sort((a, b) => a - b);
+      return list.includes(d) ? list.filter((x) => x !== d) : [...list, d].sort();
     });
-  const datesText = days.length === 1 ? dayLabel(days[0]) : `${days.map(dayShort).join(", ")} 2027`;
+  const datesText = days.length === 1 ? dayLabel(days[0]) : days.map(dayShort).join(", ");
+  // Mois affiché : décalage du 1er (lundi = 0), nombre de jours, festivals du mois
+  const firstWeekday = (new Date(view.y, view.m, 1).getDay() + 6) % 7;
+  const monthDays = new Date(view.y, view.m + 1, 0).getDate();
+  const monthTitle = (() => {
+    const label = new Date(view.y, view.m, 1).toLocaleDateString(c.dateLocale, { month: "long", year: "numeric" });
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  })();
+  const monthFestivals = [...new Set(Array.from({ length: monthDays }, (_, i) => FESTIVAL_DAYS[isoOf(view.y, view.m, i + 1)]).filter(Boolean))];
+  const canPrev = monthIndex(view) > monthIndex(today);
+  const canNext = monthIndex(view) < monthIndex(today) + 12;
+  const festivalsChosen = [...new Set(days.map((d) => FESTIVAL_DAYS[d]).filter(Boolean))];
   // Barre mobile : la sélection reste visible et mène au formulaire
   const placeCount = places.length + (customPlace.trim() ? 1 : 0);
   useSetActionBarMain({
@@ -84,7 +123,7 @@ export default function GuidePage() {
     setStatus("sending");
     const L = c.labels;
     const result = await submitRequest({
-      kind: "guide-vodun-days",
+      kind: "guide-tourisme",
       locale,
       title: c.waTitle,
       fields: [
@@ -111,7 +150,7 @@ export default function GuidePage() {
       <section aria-labelledby="guide-title" className="px-1 pt-1">
         <div className="vd-pattern relative overflow-hidden rounded-[28px] bg-vd-kaolin px-5 pt-8 pb-14 sm:px-10 lg:px-12 xl:rounded-[34px]">
           <div className="mx-auto max-w-6xl">
-            <Breadcrumbs items={[{ label: c.breadcrumb.vodun, to: "/vodun-days" }, { label: c.breadcrumb.page }]} />
+            <Breadcrumbs items={[{ label: c.breadcrumb.tourism, to: "/tourisme" }, { label: c.breadcrumb.page }]} />
             <p className="mt-10 flex items-center gap-3 text-[11px] font-bold tracking-[0.22em] text-vd-laterite uppercase sm:text-xs">
               <span aria-hidden="true" className="size-1.5 rotate-45 bg-current" />
               {c.header.eyebrow}
@@ -186,16 +225,36 @@ export default function GuidePage() {
               {/* 2. Date */}
               <Step n={2} id="guide-dates" title={c.date.title} note={c.date.note}>
                 <div className="rounded-2xl bg-vd-kaolin p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="flex items-center gap-2 font-bold text-vd-night">
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setView((v) => addMonths(v, -1))}
+                      disabled={!canPrev}
+                      aria-label={c.date.prev}
+                      className="grid size-9 place-items-center rounded-full bg-white text-vd-night ring-1 ring-vd-sand transition hover:ring-vd-gold disabled:opacity-30"
+                    >
+                      <ChevronLeft className="size-4" aria-hidden="true" />
+                    </button>
+                    <p className="flex items-center gap-2 font-bold text-vd-night" aria-live="polite">
                       <CalendarDays className="size-5 text-vd-laterite" aria-hidden="true" />
-                      {c.date.month}
+                      {monthTitle}
                     </p>
-                    <p className="flex items-center gap-2 text-xs font-semibold text-gold-dark">
-                      <span aria-hidden="true" className="size-3 rounded bg-vd-gold/30 ring-1 ring-vd-gold" />
-                      {c.date.legend}
-                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setView((v) => addMonths(v, 1))}
+                      disabled={!canNext}
+                      aria-label={c.date.next}
+                      className="grid size-9 place-items-center rounded-full bg-white text-vd-night ring-1 ring-vd-sand transition hover:ring-vd-gold disabled:opacity-30"
+                    >
+                      <ChevronRight className="size-4" aria-hidden="true" />
+                    </button>
                   </div>
+                  {monthFestivals.length > 0 && (
+                    <p className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-gold-dark">
+                      <span aria-hidden="true" className="size-3 rounded bg-vd-gold/30 ring-1 ring-vd-gold" />
+                      {monthFestivals.map((id) => events[id]?.name).join(" · ")}
+                    </p>
+                  )}
                   <p className={cx("mt-2 text-sm", dateError ? "font-semibold text-vd-laterite" : "text-muted")} role={dateError ? "alert" : undefined}>
                     {dateError ? c.date.required : c.date.hint}
                   </p>
@@ -205,23 +264,24 @@ export default function GuidePage() {
                         {w}
                       </span>
                     ))}
-                    {Array.from({ length: JANUARY_OFFSET }, (_, i) => (
-                      <span key={`p${i}`} className="py-2.5 text-ink/25">
-                        {28 + i}
-                      </span>
+                    {Array.from({ length: firstWeekday }, (_, i) => (
+                      <span key={`p${i}`} aria-hidden="true" />
                     ))}
-                    {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => {
-                      const selected = days.includes(d);
-                      const festival = VODUN_DAYS.includes(d);
+                    {Array.from({ length: monthDays }, (_, i) => i + 1).map((d) => {
+                      const iso = isoOf(view.y, view.m, d);
+                      const selected = days.includes(iso);
+                      const festival = FESTIVAL_DAYS[iso];
+                      const past = todayIso !== null && iso < todayIso;
                       return (
                         <button
-                          key={d}
+                          key={iso}
                           type="button"
                           aria-pressed={selected}
-                          aria-label={dayLabel(d)}
-                          onClick={() => toggleDay(d)}
+                          aria-label={festival ? `${dayLabel(iso)} · ${events[festival]?.name}` : dayLabel(iso)}
+                          onClick={() => toggleDay(iso)}
+                          disabled={past}
                           className={cx(
-                            "relative rounded-xl py-2.5 font-semibold transition",
+                            "relative rounded-xl py-2.5 font-semibold transition disabled:cursor-not-allowed disabled:text-ink/25",
                             selected
                               ? "bg-vd-night text-white ring-2 ring-vd-gold"
                               : festival
@@ -384,9 +444,11 @@ export default function GuidePage() {
                           ))}
                         </ul>
                       )}
-                      {days.some((d) => VODUN_DAYS.includes(d)) && (
-                        <span className="mt-1 block w-fit rounded-full bg-vd-gold/20 px-2 py-0.5 text-xs text-vd-gold-light">{c.summary.vodun}</span>
-                      )}
+                      {festivalsChosen.map((fid) => (
+                        <span key={fid} className="mt-1 block w-fit rounded-full bg-vd-gold/20 px-2 py-0.5 text-xs text-vd-gold-light">
+                          {c.summary.festival(events[fid]?.name)}
+                        </span>
+                      ))}
                     </Row>
                     <Row label={`${c.summary.places} · ${c.summary.stops(places.length + (customPlace.trim() ? 1 : 0))}`}>
                       <ul className="grid gap-1.5">

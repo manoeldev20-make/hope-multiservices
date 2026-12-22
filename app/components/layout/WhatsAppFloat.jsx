@@ -12,7 +12,7 @@ import { stripLocale, whatsappUrl } from "~/lib/links";
 const PAGE_KEYS = {
   "/services": "services",
   "/demander-un-devis": "quote",
-  "/vodun-days/reserver-un-guide": "guide",
+  "/tourisme/reserver-un-guide": "guide",
   "/faq": "faq",
   "/mentions-legales": "legal",
   "/cgv": "terms",

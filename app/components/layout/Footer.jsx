@@ -6,7 +6,6 @@ import logo from "~/assets/brand/logo-hope-multiservices.svg";
 import logoGroupe from "~/assets/brand/monogramme-hg-marine.svg";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { brands } from "~/config/brands";
-import { isVodunActive, vodunDays } from "~/config/campaign";
 import { BrandAnchor } from "~/components/ui/BrandAnchor";
 import { site } from "~/config/site";
 import { useLocale } from "~/hooks/useLocale";
@@ -104,13 +103,11 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              {isVodunActive() && (
-                <li>
-                  <Link to={localePath(vodunDays.path, locale)} className={linkClass}>
-                    Vodun Days 2027
-                  </Link>
-                </li>
-              )}
+              <li>
+                <Link to={localePath("/tourisme", locale)} className={linkClass}>
+                  {t("nav.tourism")}
+                </Link>
+              </li>
             </ul>
           </nav>
 
