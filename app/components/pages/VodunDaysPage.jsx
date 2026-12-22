@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, Clock, Compass, MapPin, Music, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Clock, Compass, Music, Sparkles } from "lucide-react";
 import { Link } from "react-router";
 
 import wavigoLogo from "~/assets/brand/wavigo-logo.png";
@@ -8,7 +8,7 @@ import { iconFor } from "~/components/ui/icons";
 import { FaqList, scrollToId } from "~/components/ui/Page";
 import { fcfaWithEuro } from "~/config/pricing";
 import { site } from "~/config/site";
-import { ARENA_PHOTOS, DAILY_PLACES, formatHours, programLabels, PROGRAM_DAYS, VIP_SHOP } from "~/content/vodunProgram";
+import { ARENA_PHOTOS, formatHours, programLabels, PROGRAM_DAYS, VIP_SHOP } from "~/content/vodunProgram";
 import { OFFICIAL_SITE, SERVICE_STYLE, VODUN_DATES, vodunDaysContent, vodunImages, WAVIGO_VODUN } from "~/content/vodunDays";
 import { useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
@@ -565,26 +565,6 @@ function Agenda({ c }) {
             </Pill>
           </div>
         </div>
-      </div>
-
-      {/* Lieux ouverts tous les jours */}
-      <div className="mt-14">
-        <h3 className="text-center text-2xl font-bold tracking-[-0.02em] text-vd-night">{p.daily.title}</h3>
-        <p className="mx-auto mt-2 max-w-2xl text-center text-[15px] text-muted">{p.daily.text}</p>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {DAILY_PLACES.map((id) => (
-            <li key={id} className="flex gap-4 rounded-2xl bg-vd-kaolin p-4 ring-1 ring-vd-sand">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-vd-night text-vd-gold">
-                <MapPin className="size-4" aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <span className="block font-bold text-vd-night">{p.placesNames[id]}</span>
-                <span className="block text-[13px] text-ink/75">{p.dailyPlaces[id].what}</span>
-                <span className="mt-1 block text-[13px] text-muted">{formatHours(p.dailyPlaces[id].hours, locale)}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
 
       <p className="mt-8 text-center text-xs text-muted">
