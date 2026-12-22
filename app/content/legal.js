@@ -1,5 +1,6 @@
 /**
- * Textes des pages « Conditions générales de vente » (/cgv) et « Politique de confidentialité » (/confidentialite).
+ * Textes des pages « Mentions légales » (/mentions-legales), « Conditions générales de vente » (/cgv)
+ * et « Politique de confidentialité » (/confidentialite).
  *
  * PROJET À FAIRE VALIDER PAR UN JURISTE avant la mise en ligne (rédigé le 18/12/2026).
  * Références : loi n° 2017-20 du 20 avril 2018 portant Code du numérique en République du Bénin (livre V,
@@ -24,8 +25,76 @@ export const legalPages = {
     questionsText: "Écrivez-nous ou appelez-nous, nous vous répondons sous 2 h ouvrées.",
     contact: "Nous contacter",
     whatsapp: "Écrire sur WhatsApp",
-    otherPage: { cgv: "Politique de confidentialité", confidentialite: "Conditions générales de vente" },
+    pageNames: { "mentions-legales": "Mentions légales", cgv: "Conditions générales de vente", confidentialite: "Politique de confidentialité" },
     pages: {
+      "mentions-legales": {
+        eyebrow: "Informations légales",
+        title: "Mentions",
+        highlight: "légales",
+        intro: "Les informations ci-dessous présentent l'éditeur du site, son hébergeur et les règles qui encadrent son utilisation.",
+        sections: [
+          {
+            id: "editeur",
+            title: "1. Éditeur du site",
+            blocks: [
+              "Le site est édité par {companyName}, filiale de HOPE Groupe, holding panafricaine basée à Cotonou (Bénin). HOPE Groupe se porte garant des engagements de sa filiale.",
+              "Forme juridique : {legalForm}.",
+              "RCCM : {rccm} · IFU : {ifu}.",
+              "Siège social : {address}.",
+              "Téléphone et WhatsApp : {phone} · E-mail : {email}.",
+            ],
+          },
+          {
+            id: "publication",
+            title: "2. Directeur de la publication",
+            blocks: ["{director}, en qualité de représentant légal de {companyName}."],
+          },
+          {
+            id: "hebergement",
+            title: "3. Hébergement",
+            blocks: ["Le site est hébergé aux États-Unis par {host}."],
+          },
+          {
+            id: "propriete",
+            title: "4. Propriété intellectuelle",
+            blocks: [
+              "Les textes, visuels, logos et la présentation du site sont la propriété de {companyName} et de HOPE Groupe, ou sont utilisés avec l'accord de leurs auteurs. Les marques Hope Multiservices, Hope Care & Clean, Hope Conciergerie et Hope Signature appartiennent à HOPE Groupe.",
+              "Les logos des clients et partenaires, ainsi que la marque Wavigo, restent la propriété de leurs titulaires. Le programme des Vodun Days est repris du programme officiel publié par les organisateurs (vodundays.bj).",
+              "Toute reproduction, totale ou partielle, sans autorisation écrite préalable est interdite.",
+            ],
+          },
+          {
+            id: "informations",
+            title: "5. Informations publiées",
+            blocks: [
+              "Les prix affichés sont indicatifs, en francs CFA, avec leur équivalent en euros donné pour information. Seul le devis ou la confirmation écrite fait foi.",
+              "Le programme des Vodun Days est donné sous réserve de modification par les organisateurs. Hope Multiservices met à jour le site dès qu'elle a connaissance d'un changement.",
+            ],
+          },
+          {
+            id: "liens",
+            title: "6. Liens externes",
+            blocks: [
+              "Le site renvoie vers des services tiers (WhatsApp, la plateforme partenaire Wavigo, le site officiel des Vodun Days). Hope Multiservices n'est pas responsable de leur contenu ni de leurs conditions d'utilisation.",
+            ],
+          },
+          {
+            id: "donnees",
+            title: "7. Données personnelles",
+            blocks: [
+              "Les informations transmises par les formulaires ou par WhatsApp sont traitées selon notre politique de confidentialité, conformément au Code du numérique (loi n° 2017-20). Pour exercer vos droits : {privacyEmail}. Vous pouvez aussi saisir l'Autorité de protection des données personnelles (APDP), www.apdp.bj.",
+              "Le site n'utilise que les éléments techniques nécessaires à son fonctionnement et ne dépose pas de cookie publicitaire.",
+            ],
+          },
+          {
+            id: "droit",
+            title: "8. Droit applicable",
+            blocks: [
+              "Le site et les présentes mentions sont soumis au droit béninois. En cas de litige, et à défaut de solution amiable, les tribunaux compétents de Cotonou sont seuls compétents.",
+            ],
+          },
+        ],
+      },
       cgv: {
         eyebrow: "Informations légales",
         title: "Conditions générales",
@@ -284,8 +353,76 @@ export const legalPages = {
     questionsText: "Write to us or call us, we reply within 2 business hours.",
     contact: "Contact us",
     whatsapp: "Message us on WhatsApp",
-    otherPage: { cgv: "Privacy policy", confidentialite: "Terms and conditions of sale" },
+    pageNames: { "mentions-legales": "Legal notice", cgv: "Terms and conditions of sale", confidentialite: "Privacy policy" },
     pages: {
+      "mentions-legales": {
+        eyebrow: "Legal information",
+        title: "Legal",
+        highlight: "notice",
+        intro: "The information below sets out who publishes this website, who hosts it and the rules governing its use.",
+        sections: [
+          {
+            id: "editeur",
+            title: "1. Publisher",
+            blocks: [
+              "This website is published by {companyName}, a subsidiary of HOPE Groupe, a pan-African holding company based in Cotonou (Benin). HOPE Groupe guarantees its subsidiary's commitments.",
+              "Legal form: {legalForm}.",
+              "RCCM: {rccm} · IFU: {ifu}.",
+              "Registered office: {address}.",
+              "Phone and WhatsApp: {phone} · Email: {email}.",
+            ],
+          },
+          {
+            id: "publication",
+            title: "2. Publication director",
+            blocks: ["{director}, as legal representative of {companyName}."],
+          },
+          {
+            id: "hebergement",
+            title: "3. Hosting",
+            blocks: ["The website is hosted in the United States by {host}."],
+          },
+          {
+            id: "propriete",
+            title: "4. Intellectual property",
+            blocks: [
+              "The texts, images, logos and layout of this website belong to {companyName} and HOPE Groupe, or are used with their authors' consent. The Hope Multiservices, Hope Care & Clean, Hope Conciergerie and Hope Signature brands belong to HOPE Groupe.",
+              "Client and partner logos, and the Wavigo brand, remain the property of their owners. The Vodun Days programme is taken from the official programme published by the organisers (vodundays.bj).",
+              "Any full or partial reproduction without prior written permission is prohibited.",
+            ],
+          },
+          {
+            id: "informations",
+            title: "5. Published information",
+            blocks: [
+              "Prices shown are indicative, in CFA francs, with a euro equivalent for information. Only the quote or written confirmation is binding.",
+              "The Vodun Days programme is subject to change by the organisers. Hope Multiservices updates the website as soon as it learns of a change.",
+            ],
+          },
+          {
+            id: "liens",
+            title: "6. External links",
+            blocks: [
+              "The website links to third-party services (WhatsApp, the partner platform Wavigo, the official Vodun Days website). Hope Multiservices is not responsible for their content or terms of use.",
+            ],
+          },
+          {
+            id: "donnees",
+            title: "7. Personal data",
+            blocks: [
+              "Information sent through the forms or WhatsApp is handled under our privacy policy, in line with the Digital Code (Law no. 2017-20). To exercise your rights: {privacyEmail}. You can also contact the Personal Data Protection Authority (APDP), www.apdp.bj.",
+              "The website only uses the technical elements it needs to work and does not set advertising cookies.",
+            ],
+          },
+          {
+            id: "droit",
+            title: "8. Governing law",
+            blocks: [
+              "This website and this notice are governed by the law of Benin. In the event of a dispute, and failing an amicable solution, the competent courts of Cotonou have sole jurisdiction.",
+            ],
+          },
+        ],
+      },
       cgv: {
         eyebrow: "Legal information",
         title: "Terms and conditions",

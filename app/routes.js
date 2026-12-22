@@ -35,10 +35,10 @@ export default [
   // Pages légales (textes à faire valider : app/content/legal.js, app/config/legal.js)
   ...localized("cgv", "routes/legal.jsx"),
   ...localized("confidentialite", "routes/legal.jsx"),
+  ...localized("mentions-legales", "routes/legal.jsx"),
 
   // Pages « Bientôt disponible » (contenus à fournir par HOPE Groupe)
   ...localized("faq", "routes/coming-soon.jsx"),
-  ...localized("mentions-legales", "routes/coming-soon.jsx"),
 
   // Page introuvable
   route("*", "routes/not-found.jsx", { id: "not-found" }),

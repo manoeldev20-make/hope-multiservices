@@ -39,13 +39,26 @@ function formatDate(iso, locale) {
   );
 }
 
-/** Pages légales : CGV (/cgv) et politique de confidentialité (/confidentialite), FR et EN. */
+/** Pages légales, FR et EN : CGV (/cgv), confidentialité (/confidentialite), mentions légales (/mentions-legales). */
+const LEGAL_SLUGS = ["mentions-legales", "cgv", "confidentialite"];
+
 export function LegalPage() {
   const c = useContent(legalPages);
   const locale = useLocale();
-  const slug = stripLocale(useLocation().pathname).replace(/^\/|\/$/g, "") === "confidentialite" ? "confidentialite" : "cgv";
+  const path = stripLocale(useLocation().pathname).replace(/^\/|\/$/g, "");
+  const slug = LEGAL_SLUGS.includes(path) ? path : "cgv";
   const page = c.pages[slug];
-  const other = slug === "cgv" ? "/confidentialite" : "/cgv";
+  // Une section dont aucun paragraphe n'est complet n'est pas affichée (ni dans le sommaire)
+  const sections = page.sections
+    .map((s) => ({
+      ...s,
+      blocks: s.blocks
+        .map((b) => (typeof b === "string" ? (complete(b) ? b : null) : { list: b.list.filter(complete) }))
+        .filter((b) => b && (typeof b === "string" || b.list.length)),
+    }))
+    .filter((s) => s.blocks.length)
+    // Numérotation recalculée : pas de trou quand une section est masquée
+    .map((s, i) => ({ ...s, title: `${i + 1}. ${s.title.replace(/^\d+\.\s*/, "")}` }));
 
   return (
     <>
@@ -69,7 +82,7 @@ export function LegalPage() {
               <nav aria-label={c.toc} className="lg:sticky lg:top-28 lg:self-start">
                 <p className="text-xs font-bold tracking-[0.18em] text-muted uppercase">{c.toc}</p>
                 <ol className="mt-4 grid gap-1 border-l border-line">
-                  {page.sections.map((s) => (
+                  {sections.map((s) => (
                     <li key={s.id}>
                       <a
                         href={`#${s.id}`}
@@ -80,30 +93,35 @@ export function LegalPage() {
                     </li>
                   ))}
                 </ol>
-                <Link
-                  to={localePath(other, locale)}
-                  className="group mt-6 flex items-center gap-2 rounded-2xl bg-surface px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft"
-                >
-                  <span className="flex-1">{c.otherPage[slug]}</span>
-                  <ArrowRight className="size-4 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
-                </Link>
+                <div className="mt-6 grid gap-2">
+                  {LEGAL_SLUGS.filter((other) => other !== slug).map((other) => (
+                    <Link
+                      key={other}
+                      to={localePath(`/${other}`, locale)}
+                      className="group flex items-center gap-2 rounded-2xl bg-surface px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft"
+                    >
+                      <span className="flex-1">{c.pageNames[other]}</span>
+                      <ArrowRight className="size-4 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
               </nav>
 
               <div className="max-w-3xl">
-                {page.sections.map((s) => (
+                {sections.map((s) => (
                   <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-28 border-b border-line py-8 first:pt-0 last:border-0">
                     <h2 id={`${s.id}-title`} className="text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
                       {s.title}
                     </h2>
                     <div className="mt-4 grid gap-4 text-[15px] leading-relaxed text-ink/80 sm:text-base">
-                      {s.blocks.filter((b) => typeof b !== "string" || complete(b)).map((b, i) =>
+                      {s.blocks.map((b, i) =>
                         typeof b === "string" ? (
                           <p key={i}>
                             <Rich text={b} />
                           </p>
                         ) : (
                           <ul key={i} className="grid gap-2.5">
-                            {b.list.filter(complete).map((item) => (
+                            {b.list.map((item) => (
                               <li key={item} className="flex gap-3">
                                 <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-gold" />
                                 <span>
