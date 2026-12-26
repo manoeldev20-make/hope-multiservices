@@ -6,20 +6,24 @@ import careClean from "~/assets/images/hero-care-clean-960.webp";
 import conciergerie from "~/assets/images/log-villa-duplex-haie-vive.webp";
 import signature from "~/assets/images/hero-signature-960.webp";
 import wavigo from "~/assets/images/hero-wavigo-960.webp";
+import hotesses from "~/assets/images/hotesses-960.webp";
 import offices from "~/assets/images/b2b-concierge.webp";
 
-export const hubImages = { "care-clean": careClean, conciergerie, signature, wavigo, offices };
+export const hubImages = { "care-clean": careClean, conciergerie, signature, "hotesses-accueil": hotesses, wavigo, offices };
+
+/** Cadrage des photos dont le sujet n'est pas au centre. */
+export const hubPositions = { "hotesses-accueil": "center 14%" };
 
 const fr = {
   services: {
     meta: {
       title: "Nos services · Hope Multiservices",
-      description: "Hope Care & Clean, Hope Conciergerie, Hope Signature et notre partenaire Wavigo : un seul interlocuteur pour tous vos besoins.",
+      description: "Hope Care & Clean, Hope Conciergerie, Hope Signature, Hope Welcome et notre partenaire Wavigo : un seul interlocuteur pour tous vos besoins.",
     },
     eyebrow: "Nos services",
     title: "Un seul interlocuteur",
     highlight: "pour tous vos besoins.",
-    text: "Du quotidien à l'exceptionnel : trois marques Hope Multiservices et notre partenaire nautique Wavigo.",
+    text: "Du quotidien à l'exceptionnel : quatre marques Hope Multiservices et notre partenaire nautique Wavigo.",
     discover: "Découvrir",
     brands: {
       "care-clean": {
@@ -36,6 +40,10 @@ const fr = {
       signature: {
         points: ["Conciergerie privée", "Majordome et gouvernante", "Accueil de délégations et de VIP", "Événements privés sur mesure"],
         links: [{ label: "Demande confidentielle", to: "/contact?service=signature#formulaire" }],
+      },
+      "hotesses-accueil": {
+        points: ["Hôtesses d'accueil en entreprise", "Hôtesses événementielles", "Points de passage et espaces publics", "Personnel d'accueil et d'orientation"],
+        links: [{ label: "Demander un devis", to: "/hotesses-accueil#devis" }],
       },
     },
     wavigo: {
@@ -85,6 +93,16 @@ const fr = {
         choices: [
           { icon: "Gem", title: "Demande confidentielle Signature", to: "/contact?service=signature#formulaire" },
           { icon: "Briefcase", title: "Offre entreprise", to: "/entreprises#devis-entreprise" },
+        ],
+      },
+      {
+        id: "hotesses-accueil",
+        brand: "Hope Welcome · Hôtesses et accueil",
+        choices: [
+          { icon: "Building2", title: "Hôtesses en entreprise", to: "/hotesses-accueil?service=entreprise#devis" },
+          { icon: "CalendarDays", title: "Hôtesses événementielles", to: "/hotesses-accueil?service=evenement#devis" },
+          { icon: "Plane", title: "Points de passage, espaces publics", to: "/hotesses-accueil?service=passage#devis" },
+          { icon: "Compass", title: "Personnel d'accueil et d'orientation", to: "/hotesses-accueil?service=orientation#devis" },
         ],
       },
     ],
@@ -140,12 +158,12 @@ const en = {
   services: {
     meta: {
       title: "Our services · Hope Multiservices",
-      description: "Hope Care & Clean, Hope Conciergerie, Hope Signature and our partner Wavigo: one contact for all your needs.",
+      description: "Hope Care & Clean, Hope Conciergerie, Hope Signature, Hope Welcome and our partner Wavigo: one contact for all your needs.",
     },
     eyebrow: "Our services",
     title: "One contact",
     highlight: "for all your needs.",
-    text: "From everyday to exceptional: three Hope Multiservices brands and our water-activities partner Wavigo.",
+    text: "From everyday to exceptional: four Hope Multiservices brands and our water-activities partner Wavigo.",
     discover: "Discover",
     brands: {
       "care-clean": {
@@ -162,6 +180,10 @@ const en = {
       signature: {
         points: ["Private concierge", "Butler and housekeeper", "Welcoming delegations and VIPs", "Bespoke private events"],
         links: [{ label: "Confidential request", to: "/contact?service=signature#formulaire" }],
+      },
+      "hotesses-accueil": {
+        points: ["Corporate hostesses", "Event hostesses", "Transit points and public spaces", "Reception and guidance staff"],
+        links: [{ label: "Request a quote", to: "/hotesses-accueil#devis" }],
       },
     },
     wavigo: {
@@ -211,6 +233,16 @@ const en = {
         choices: [
           { icon: "Gem", title: "Confidential Signature request", to: "/contact?service=signature#formulaire" },
           { icon: "Briefcase", title: "Business offer", to: "/entreprises#devis-entreprise" },
+        ],
+      },
+      {
+        id: "hotesses-accueil",
+        brand: "Hope Welcome · Hostesses and reception",
+        choices: [
+          { icon: "Building2", title: "Corporate hostesses", to: "/hotesses-accueil?service=entreprise#devis" },
+          { icon: "CalendarDays", title: "Event hostesses", to: "/hotesses-accueil?service=evenement#devis" },
+          { icon: "Plane", title: "Transit points, public spaces", to: "/hotesses-accueil?service=passage#devis" },
+          { icon: "Compass", title: "Reception and guidance staff", to: "/hotesses-accueil?service=orientation#devis" },
         ],
       },
     ],

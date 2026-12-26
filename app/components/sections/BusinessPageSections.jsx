@@ -18,13 +18,15 @@ import cleaningImage from "~/assets/images/b2b-cleaning.webp";
 import conciergeImage from "~/assets/images/b2b-concierge.webp";
 import fleetImage from "~/assets/images/b2b-fleet.webp";
 import heroImage from "~/assets/images/b2b-hero.webp";
+import hostessImage from "~/assets/images/hotesses-entreprise.webp";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { ButtonLink } from "~/components/ui/Button";
 import { SectionHeading } from "~/components/ui/SectionHeading";
 import { getBrand } from "~/config/brands";
 import { site } from "~/config/site";
+import { useLocale } from "~/hooks/useLocale";
 import { cx } from "~/lib/cx";
-import { whatsappUrl } from "~/lib/links";
+import { localePath, whatsappUrl } from "~/lib/links";
 
 /*
   Page Entreprises (B2B), dans le style du site : TDR §3 (cible entreprises, bureaux,
@@ -130,17 +132,20 @@ export function BusinessHero() {
   );
 }
 
-/* ───────────── 2. Les 3 offres B2B ───────────── */
+/* ───────────── 2. Les 4 offres B2B ───────────── */
 
 const OFFERS = [
   { key: "cleaning", brand: "care-clean", image: cleaningImage, position: "50% 60%" },
   { key: "concierge", brand: "conciergerie", image: conciergeImage, position: "50% 50%" },
   // Depuis le 18/12/2026, la location de véhicules fait partie de Hope Conciergerie (plus de marque Hope Location)
   { key: "fleet", brand: "conciergerie", icon: CarFront, image: fleetImage, position: "60% 50%" },
+  // Page dédiée, avec son propre formulaire de devis (to)
+  { key: "hostess", brand: "hotesses-accueil", image: hostessImage, position: "20% 40%", to: "/hotesses-accueil" },
 ];
 
 export function BusinessOffers({ onPick }) {
   const { t } = useTranslation();
+  const locale = useLocale();
 
   return (
     <section aria-labelledby="b2b-offers-title" className="px-4 py-20 sm:px-6 sm:py-28">
@@ -153,8 +158,8 @@ export function BusinessOffers({ onPick }) {
           text={t("b2b.offers.text")}
         />
 
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
-          {OFFERS.map(({ key, brand: brandId, icon, image, position }) => {
+        <ul className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {OFFERS.map(({ key, brand: brandId, icon, image, position, to }) => {
             const brand = getBrand(brandId);
             const Icon = icon ?? brand.icon;
             const title = t(`b2b.offers.items.${key}.title`);
@@ -176,7 +181,7 @@ export function BusinessOffers({ onPick }) {
                     {brand.name}
                   </span>
                 </div>
-                <div className="flex flex-1 flex-col p-7">
+                <div className="flex flex-1 flex-col p-7 xl:p-6">
                   <h3 className="font-sans text-xl font-bold tracking-[-0.01em] text-ink">
                     {title}
                   </h3>
@@ -190,20 +195,26 @@ export function BusinessOffers({ onPick }) {
                       </li>
                     ))}
                   </ul>
-                  <button
-                    type="button"
-                    onClick={() => goToForm(onPick, title)}
-                    className="group mt-7 inline-flex items-center gap-3 self-start rounded-full bg-brand py-1 pr-1 pl-5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                  >
-                    {t("b2b.offers.cta")}
-                    <span className="grid size-8 place-items-center rounded-full bg-white text-brand">
-                      <ArrowUpRight
-                        className="size-4 transition-transform duration-300 group-hover:rotate-45"
-                        strokeWidth={2.25}
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </button>
+                  {to ? (
+                    <ButtonLink to={localePath(to, locale)} size="sm" className="mt-7 self-start">
+                      {t("b2b.offers.more")}
+                    </ButtonLink>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => goToForm(onPick, title)}
+                      className="group mt-7 inline-flex items-center gap-3 self-start rounded-full bg-brand py-1 pr-1 pl-5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                      {t("b2b.offers.cta")}
+                      <span className="grid size-8 place-items-center rounded-full bg-white text-brand">
+                        <ArrowUpRight
+                          className="size-4 transition-transform duration-300 group-hover:rotate-45"
+                          strokeWidth={2.25}
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </button>
+                  )}
                 </div>
               </li>
             );

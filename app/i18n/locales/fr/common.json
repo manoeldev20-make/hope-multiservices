@@ -112,7 +112,8 @@
       "offices": "Entretien de bureaux, d'hôtels et de résidences",
       "industrial": "Nettoyage industriel et après chantier, entretien et remise en état",
       "concierge": "Conciergerie d'entreprise pour vos équipes et vos visiteurs",
-      "quote": "Une demande de devis dédiée aux entreprises, avec contrat-cadre"
+      "quote": "Une demande de devis dédiée aux entreprises, avec contrat-cadre",
+      "hostess": "Hôtesses et agents d'accueil pour vos locaux et vos événements"
     },
     "cta": "Demander un devis entreprise"
   },
@@ -202,7 +203,8 @@
     "conciergerie": "Intendance, démarches, logements et véhicules avec ou sans chauffeur",
     "signature": "Conciergerie privée et services sur mesure",
     "location": "Véhicules avec ou sans chauffeur",
-    "wavigo": "Pirogues et activités nautiques (plateforme partenaire)"
+    "wavigo": "Pirogues et activités nautiques (plateforme partenaire)",
+    "hotesses-accueil": "Hôtesses et agents d'accueil pour entreprises, événements et lieux publics"
   },
   "campaign": {
     "vodunDays": "Vodun Days 2027 · Réservez votre séjour"
@@ -216,7 +218,8 @@
       "care-clean": "Agent d'entretien en tenue de travail nettoyant un bureau",
       "signature": "Équipe Hope Signature en uniforme : bagagiste, gouvernante, majordome, concierge et chef",
       "conciergerie": "Majordome en uniforme bleu brodé d'or préparant un service en chambre",
-      "wavigo": "Trois jeunes femmes souriantes en balade sur une pirogue"
+      "wavigo": "Trois jeunes femmes souriantes en balade sur une pirogue",
+      "hotesses-accueil": "Hôtesse d'accueil souriante en uniforme bleu, un plateau à la main"
     },
     "slidesLabel": "Choisir une photo",
     "showSlide": "Afficher la photo {{name}}",
@@ -246,7 +249,8 @@
     "items": {
       "care-clean": "Ménage à domicile, garde d'enfants, cuisine et aide à domicile, nettoyage de bureaux, industriel ou après chantier.",
       "conciergerie": "Intendance, démarches et coordination de prestations, location d'appartements, de villas et de véhicules avec ou sans chauffeur.",
-      "signature": "Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés haut de gamme."
+      "signature": "Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés haut de gamme.",
+      "hotesses-accueil": "Hôtesses et agents d'accueil qualifiés pour les entreprises, les événements et les lieux recevant du public."
     },
     "priceFrom": "À partir de",
     "onQuote": "Sur devis personnalisé",
@@ -431,7 +435,7 @@
       "script": "Nous sommes",
       "title": "Hope Multiservices",
       "p1": "Hope Multiservices est la filiale de HOPE Groupe dédiée aux services du quotidien et aux services premium, pour les particuliers comme pour les entreprises, à Cotonou.",
-      "p2": "Ménage et aide à domicile avec Hope Care & Clean, intendance et démarches avec Hope Conciergerie, services sur mesure avec Hope Signature, véhicules avec Hope Location, sorties en pirogue avec Wavigo : nos marques répondent à vos besoins, du quotidien à l’exceptionnel. Notre promesse tient en une phrase : nous nous occupons de tout.",
+      "p2": "Ménage et aide à domicile avec Hope Care & Clean, intendance, logements et véhicules avec Hope Conciergerie, services sur mesure avec Hope Signature, hôtesses et agents d’accueil avec Hope Welcome, sorties en pirogue avec Wavigo : nos marques répondent à vos besoins, du quotidien à l’exceptionnel. Notre promesse tient en une phrase : nous nous occupons de tout.",
       "imageAlt": "Femme faisant la vaisselle dans une cuisine lumineuse"
     },
     "unique": {
@@ -534,7 +538,7 @@
     },
     "offers": {
       "eyebrow": "Nos offres",
-      "titleStart": "Trois offres pour",
+      "titleStart": "Quatre offres pour",
       "titleHighlight": "votre entreprise",
       "text": "Choisissez une offre ou combinez-les : nous construisons avec vous une prestation adaptée à vos locaux et à votre activité.",
       "cta": "Demander un devis",
@@ -567,8 +571,19 @@
             "Courte et longue durée"
           ],
           "alt": "Homme d’affaires marchant à côté d’une berline noire"
+        },
+        "hostess": {
+          "title": "Hôtesses et agents d’accueil",
+          "points": [
+            "Accueil et orientation des visiteurs",
+            "Hôtesses pour vos événements",
+            "Points de passage et espaces publics",
+            "Prestations ponctuelles ou permanentes"
+          ],
+          "alt": "Hôtesse en uniforme à son poste, à la réception"
         }
-      }
+      },
+      "more": "Voir les prestations"
     },
     "why": {
       "eyebrow": "Ce que nous garantissons à votre entreprise",
@@ -674,7 +689,8 @@
     "choose": "Choisir…",
     "phoneInvalid": "Ce numéro semble incomplet (8 chiffres minimum).",
     "nameMissing": "Indiquez votre nom.",
-    "phoneMissing": "Indiquez votre numéro de téléphone."
+    "phoneMissing": "Indiquez votre numéro de téléphone.",
+    "consentMissing": "Cochez cette case pour envoyer votre demande."
   },
   "menu": {
     "home": "Particuliers et familles",
@@ -700,10 +716,12 @@
       "care-clean": "Ménage, garde d’enfants, cuisine et nettoyage professionnel",
       "conciergerie": "Intendance, démarches, logements et véhicules avec ou sans chauffeur",
       "signature": "Conciergerie privée, majordome, accueil de délégations et VIP",
-      "wavigo": "Pirogues et activités nautiques, sur la plateforme partenaire"
+      "wavigo": "Pirogues et activités nautiques, sur la plateforme partenaire",
+      "hotesses-accueil": "Hôtesses et agents d’accueil pour entreprises, événements et lieux publics"
     },
     "partner": "Partenaire",
-    "help": "Besoin d’aide pour choisir ?"
+    "help": "Besoin d’aide pour choisir ?",
+    "commitment": "Notre engagement"
   },
   "actionBar": {
     "call": "Appeler",

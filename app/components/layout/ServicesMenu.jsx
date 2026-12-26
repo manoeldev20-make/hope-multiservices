@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, BrushCleaning, ChevronDown, ConciergeBell, Gem, Waves } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BrushCleaning, ChevronDown, ConciergeBell, Gem, IdCardLanyard, Waves } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 
@@ -13,7 +13,8 @@ import { brandLink, localePath, stripLocale, whatsappUrl } from "~/lib/links";
 
 /*
   Menu déroulant « Nos services » (ordinateur), sobre, en grille 2 × 2 (référence du 18/12/2026) :
-  Care & Clean · Conciergerie / Signature · Wavigo (partenaire, à ses couleurs, nouvel onglet).
+  Care & Clean · Conciergerie / Signature · Welcome (hôtesses et accueil), puis Wavigo
+  sur toute la largeur (partenaire, à ses couleurs, nouvel onglet).
   Chaque marque : pictogramme dans une pastille à sa couleur, nom, une ligne de description.
   En bas : « Voir tous nos services » et « Besoin d'aide pour choisir ? WhatsApp ».
   S'ouvre au survol ou au clic ; Échap, clic extérieur ou navigation le ferment ;
@@ -24,6 +25,7 @@ const HOPE_BRANDS = [
   { id: "care-clean", icon: BrushCleaning, tile: "bg-[#E7F2EC] text-[#1E7A52]" },
   { id: "conciergerie", icon: ConciergeBell, tile: "bg-[#E9EBEF] text-brand" },
   { id: "signature", icon: Gem, tile: "bg-[#F6EDD2] text-gold-dark" },
+  { id: "hotesses-accueil", icon: IdCardLanyard, tile: "bg-[#E3F1F8] text-[#1B6E93]" },
 ];
 
 export function ServicesMenu({ itemClassName }) {
@@ -138,11 +140,11 @@ export function ServicesMenu({ itemClassName }) {
             <a
               {...brandLink(wavigo, locale)}
               data-track="wavigo_click"
-              className="flex items-start gap-4 rounded-2xl p-4 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A33D]"
+              className="col-span-2 flex items-center gap-4 rounded-2xl px-4 py-3.5 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A33D]"
               style={{ backgroundColor: wavigoTheme.deep }}
             >
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/8" style={{ color: wavigoTheme.gold }}>
-                <Waves className="size-6" strokeWidth={2} aria-hidden="true" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/8" style={{ color: wavigoTheme.gold }}>
+                <Waves className="size-5" strokeWidth={2} aria-hidden="true" />
               </span>
               <span className="min-w-0">
                 <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
@@ -152,7 +154,7 @@ export function ServicesMenu({ itemClassName }) {
                     {t("menu.partner")}
                   </span>
                 </span>
-                <span className="mt-1 block text-[13px] leading-snug" style={{ color: wavigoTheme.mist }}>
+                <span className="mt-0.5 block text-[13px] leading-snug" style={{ color: wavigoTheme.mist }}>
                   {t("menu.desc.wavigo")}
                 </span>
               </span>

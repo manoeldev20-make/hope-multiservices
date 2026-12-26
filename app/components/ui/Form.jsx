@@ -71,14 +71,29 @@ export function Textarea({ className, id, rows = 4, ...props }) {
   return <textarea id={id} rows={rows} className={cx(fieldClass, "resize-y py-3", className)} {...props} />;
 }
 
-/** Case de consentement (loi n° 2017-20), obligatoire. */
-export function Consent({ className, children }) {
+/** Case de consentement (loi n° 2017-20), obligatoire. id + error : message si la case n'est pas cochée. */
+export function Consent({ className, children, id, error }) {
   const { t } = useTranslation();
   return (
-    <label className={cx("flex items-start gap-3 text-sm leading-relaxed text-muted", className)}>
-      <input type="checkbox" required className="mt-1 size-4 shrink-0 accent-[#013183]" />
-      <span>{children ?? t("form.consent")}</span>
-    </label>
+    <div className={className}>
+      <label className="flex items-start gap-3 text-sm leading-relaxed text-muted">
+        <input
+          id={id}
+          type="checkbox"
+          required
+          aria-invalid={error ? "true" : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className="mt-1 size-4 shrink-0 accent-[#013183]"
+        />
+        <span>{children ?? t("form.consent")}</span>
+      </label>
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 flex items-center gap-1.5 text-sm text-red-700">
+          <Info className="size-4 shrink-0" aria-hidden="true" />
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 

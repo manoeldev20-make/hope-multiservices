@@ -6,6 +6,8 @@ import careClean960 from "~/assets/images/hero-care-clean-960.webp";
 import careClean1920 from "~/assets/images/hero-care-clean-1920.webp";
 import conciergerie960 from "~/assets/images/hero-conciergerie-960.webp";
 import conciergerie1920 from "~/assets/images/hero-conciergerie-1920.webp";
+import hotesses960 from "~/assets/images/hotesses-960.webp";
+import hotesses1920 from "~/assets/images/hotesses-hero.webp";
 import signature960 from "~/assets/images/hero-signature-960.webp";
 import signature1920 from "~/assets/images/hero-signature-1920.webp";
 import wavigo960 from "~/assets/images/hero-wavigo-960.webp";
@@ -27,6 +29,8 @@ const SLIDES = [
   // Majordome en uniforme bleu et or avec service en chambre (Pexels) : conciergerie haut de gamme.
   // Inversée pour placer la scène à droite du texte.
   { brand: "conciergerie", src: [conciergerie960, conciergerie1920], mirror: true },
+  // Hôtesse en uniforme bleu (Pexels) : Hope Welcome
+  { brand: "hotesses-accueil", src: [hotesses960, hotesses1920] },
   // Balade en pirogue (Pexels, Accra) : l'expérience Wavigo
   { brand: "wavigo", src: [wavigo960, wavigo1920] },
 ];

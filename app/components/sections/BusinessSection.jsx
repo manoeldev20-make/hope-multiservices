@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import office960 from "~/assets/images/hero-care-clean-960.webp";
@@ -9,7 +10,8 @@ import { useLocale } from "~/hooks/useLocale";
 import { localePath } from "~/lib/links";
 
 // Offre B2B (TDR §3 et §5, page Entreprises)
-const POINTS = ["offices", "industrial", "concierge", "quote"];
+const POINTS = ["offices", "industrial", "concierge", "hostess", "quote"];
+const POINT_LINKS = { hostess: "/hotesses-accueil" };
 
 /** « Espace Entreprises » : photo à gauche, offre B2B et bouton devis entreprise à droite. */
 export function BusinessSection() {
@@ -48,7 +50,13 @@ export function BusinessSection() {
                   <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
                 </span>
                 <span className="text-[15px] leading-relaxed text-ink/80">
-                  {t(`business.points.${key}`)}
+                  {POINT_LINKS[key] ? (
+                    <Link to={localePath(POINT_LINKS[key], locale)} className="font-semibold text-brand underline-offset-4 hover:underline">
+                      {t(`business.points.${key}`)}
+                    </Link>
+                  ) : (
+                    t(`business.points.${key}`)
+                  )}
                 </span>
               </li>
             ))}

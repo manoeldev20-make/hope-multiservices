@@ -112,7 +112,8 @@
       "offices": "Cleaning for offices, hotels and residences",
       "industrial": "Industrial and post-construction cleaning, maintenance and restoration",
       "concierge": "Corporate concierge services for your teams and visitors",
-      "quote": "A dedicated business quote request, with a framework contract"
+      "quote": "A dedicated business quote request, with a framework contract",
+      "hostess": "Hostesses and reception staff for your premises and events"
     },
     "cta": "Request a business quote"
   },
@@ -202,7 +203,8 @@
     "conciergerie": "Household management, errands, homes and vehicles with or without a driver",
     "signature": "Private concierge and bespoke services",
     "location": "Vehicles with or without a driver",
-    "wavigo": "Pirogues and water activities (partner platform)"
+    "wavigo": "Pirogues and water activities (partner platform)",
+    "hotesses-accueil": "Hostesses and reception staff for businesses, events and public places"
   },
   "campaign": {
     "vodunDays": "Vodun Days 2027 · Book your stay"
@@ -216,7 +218,8 @@
       "care-clean": "Cleaning professional in workwear cleaning an office",
       "signature": "Hope Signature team in uniform: porter, housekeeper, butler, concierge and chef",
       "conciergerie": "Butler in a gold-embroidered navy uniform preparing room service",
-      "wavigo": "Three smiling young women on a pirogue ride"
+      "wavigo": "Three smiling young women on a pirogue ride",
+      "hotesses-accueil": "Smiling hostess in a blue uniform holding a tray"
     },
     "slidesLabel": "Choose a photo",
     "showSlide": "Show the {{name}} photo",
@@ -246,7 +249,8 @@
     "items": {
       "care-clean": "Home cleaning, childcare, home cooking and home help, office, industrial and post-construction cleaning.",
       "conciergerie": "Household management, errands and service coordination, plus apartments, villas and vehicles to rent, with or without a driver.",
-      "signature": "Private concierge, butler and housekeeper, welcoming delegations and VIPs, high-end private events."
+      "signature": "Private concierge, butler and housekeeper, welcoming delegations and VIPs, high-end private events.",
+      "hotesses-accueil": "Qualified hostesses and reception staff for businesses, events and places open to the public."
     },
     "priceFrom": "From",
     "onQuote": "Custom quote",
@@ -431,7 +435,7 @@
       "script": "We are",
       "title": "Hope Multiservices",
       "p1": "Hope Multiservices is the HOPE Groupe company dedicated to everyday and premium services, for individuals and businesses alike, in Cotonou.",
-      "p2": "Cleaning and home help with Hope Care & Clean, household management and errands with Hope Conciergerie, tailor-made services with Hope Signature, vehicles with Hope Location, canoe trips with Wavigo: our brands meet your needs, from the everyday to the exceptional. Our promise fits in one sentence: we take care of everything.",
+      "p2": "Cleaning and home help with Hope Care & Clean, household management, homes and vehicles with Hope Conciergerie, tailor-made services with Hope Signature, hostesses and reception staff with Hope Welcome, canoe trips with Wavigo: our brands meet your needs, from the everyday to the exceptional. Our promise fits in one sentence: we take care of everything.",
       "imageAlt": "Woman washing dishes in a bright kitchen"
     },
     "unique": {
@@ -534,7 +538,8 @@
     "choose": "Choose…",
     "phoneInvalid": "This number looks incomplete (at least 8 digits).",
     "nameMissing": "Please enter your name.",
-    "phoneMissing": "Please enter your phone number."
+    "phoneMissing": "Please enter your phone number.",
+    "consentMissing": "Please tick this box to send your request."
   },
   "b2b": {
     "hero": {
@@ -552,7 +557,7 @@
     },
     "offers": {
       "eyebrow": "Our offers",
-      "titleStart": "Three offers for",
+      "titleStart": "Four offers for",
       "titleHighlight": "your business",
       "text": "Choose one offer or combine them: we build a service with you that fits your premises and your activity.",
       "cta": "Request a quote",
@@ -585,8 +590,19 @@
             "Short and long term"
           ],
           "alt": "Businessman walking beside a black saloon car"
+        },
+        "hostess": {
+          "title": "Hostesses and reception staff",
+          "points": [
+            "Welcoming and directing visitors",
+            "Hostesses for your events",
+            "Transit points and public spaces",
+            "One-off or permanent services"
+          ],
+          "alt": "Hostess in uniform at the reception desk"
         }
-      }
+      },
+      "more": "See the services"
     },
     "why": {
       "eyebrow": "What we guarantee your business",
@@ -700,10 +716,12 @@
       "care-clean": "Housekeeping, childcare, cooking and professional cleaning",
       "conciergerie": "Household management, errands, homes and vehicles with or without a driver",
       "signature": "Private concierge, butler, delegation and VIP welcome",
-      "wavigo": "Pirogues and water activities, on the partner platform"
+      "wavigo": "Pirogues and water activities, on the partner platform",
+      "hotesses-accueil": "Hostesses and reception staff for businesses, events and public places"
     },
     "partner": "Partner",
-    "help": "Need help choosing?"
+    "help": "Need help choosing?",
+    "commitment": "Our commitment"
   },
   "actionBar": {
     "call": "Call",

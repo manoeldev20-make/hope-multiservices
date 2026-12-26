@@ -10,12 +10,12 @@ import { localePath } from "~/lib/links";
 // Marques présentées (Hope Location retirée de cette section à la demande du client, 11/11/2026).
 // Wavigo aura son propre bloc (TDR : « bloc Wavigo »).
 
-const SERVICE_BRANDS = ["care-clean", "conciergerie", "signature"];
+const SERVICE_BRANDS = ["care-clean", "conciergerie", "signature", "hotesses-accueil"];
 
 /**
  * Section « Nos services » : en-tête centré (intro, titre, description, filet doré)
  * puis une grille de cartes (pictogramme, nom, description, bouton « En savoir plus »).
- * Grille : 1 colonne (mobile), 3 (tablette et ordinateur).
+ * Grille : 1 colonne (mobile), 2 (tablette), 4 (ordinateur).
  */
 export function ServicesSection() {
   const { t } = useTranslation();
@@ -46,14 +46,14 @@ export function ServicesSection() {
         </div>
 
         {/* Cartes */}
-        <ul className="mt-14 grid gap-5 md:grid-cols-3 md:gap-6">
+        <ul className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {SERVICE_BRANDS.map((id) => {
             const brand = getBrand(id);
             const Icon = brand.icon;
             return (
               <li
                 key={id}
-                className="group relative flex flex-col items-center rounded-3xl border border-white bg-white px-7 pt-10 pb-8 text-center shadow-[0_24px_48px_-32px_rgba(1,49,131,0.28)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_32px_64px_-28px_rgba(1,49,131,0.35)]"
+                className="group relative flex flex-col items-center rounded-3xl border border-white bg-white px-6 pt-10 pb-8 text-center shadow-[0_24px_48px_-32px_rgba(1,49,131,0.28)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_32px_64px_-28px_rgba(1,49,131,0.35)]"
               >
                 <span className="grid size-16 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
                   <Icon className="size-7" strokeWidth={1.6} aria-hidden="true" />

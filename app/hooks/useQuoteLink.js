@@ -15,6 +15,7 @@ const DIRECT_FORMS = {
   "care-clean": "/care-clean#devis",
   conciergerie: "/conciergerie#reservation",
   signature: "/contact?service=signature#formulaire",
+  "hotesses-accueil": "/hotesses-accueil#devis",
   entreprises: "/entreprises#devis-entreprise",
   tourisme: "/tourisme/reserver-un-guide",
 };

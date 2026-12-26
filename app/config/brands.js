@@ -1,4 +1,4 @@
-import { ConciergeBell, Gem, Sailboat, Sparkles } from "lucide-react";
+import { ConciergeBell, Gem, IdCardLanyard, Sailboat, Sparkles } from "lucide-react";
 
 /**
  * Marques commerciales de Hope Multiservices (source : TDR §1.2) et partenaire Wavigo.
@@ -42,6 +42,16 @@ export const brands = [
     showPrices: false,
   },
   {
+    // Hôtesses & Services d'accueil, demandé par HOPE Groupe le 26/12/2026. Nom de marque proposé
+    // par Manoel, À VALIDER par HOPE Groupe. L'adresse garde les mots recherchés sur Google.
+    id: "hotesses-accueil",
+    name: "Hope Welcome",
+    slug: "hotesses-accueil",
+    icon: IdCardLanyard,
+    premium: false,
+    showPrices: false,
+  },
+  {
     id: "wavigo",
     name: "Wavigo",
     slug: "wavigo",
@@ -77,6 +87,11 @@ export const brandMenuLinks = {
   signature: [
     { label: "signatureServices", to: "/signature#prestations" },
     { label: "confidential", to: "/contact?service=signature#formulaire" },
+  ],
+  "hotesses-accueil": [
+    { label: "signatureServices", to: "/hotesses-accueil#prestations" },
+    { label: "commitment", to: "/hotesses-accueil#engagement" },
+    { label: "quote", to: "/hotesses-accueil#devis" },
   ],
 };
 

@@ -182,6 +182,16 @@ Page « Entreprises » (09/12/2026), licence Pexels (gratuite, usage commercial 
 | Offre « Conciergerie d’entreprise » | `b2b-concierge.webp` | Pexels, photo 5511103 : accueil d’un bureau moderne |
 | Offre « Location longue durée » | `b2b-fleet.webp` | Pexels, photo 8425036 : homme d’affaires à côté d’une berline noire |
 
+Page Hope Welcome, « Hôtesses & Services d’accueil » (26/12/2026), licence Pexels (gratuite, usage commercial et retouche autorisés ; ne pas laisser croire que les personnes recommandent le service), dans `app/content/hotesses.js`. Photos provisoires, à remplacer par celles de l’équipe :
+
+| Emplacement | Fichier | Source |
+|---|---|---|
+| Bandeau, accueil, « Nos services », devis | `hotesses-hero.webp`, `hotesses-960.webp` | Pexels, RDNE Stock project, photo 5778258 : hôtesse en uniforme bleu avec un plateau (fond uni prolongé à gauche, insigne de compagnie aérienne retiré) |
+| Hôtesses en entreprise, offre Entreprises | `hotesses-entreprise.webp` | Pexels, Mads Terkelsen, photo 6300613 : réceptionniste en uniforme à Accra (Ghana) |
+| Hôtesses événementielles | `hotesses-evenement.webp` | Pexels, Pavel Danilyuk, photo 8761679 : femme et homme avec badge à une conférence |
+| Points de passage et espaces publics | `hotesses-passage.webp` | Pexels, RDNE Stock project, photo 5778268 : hôtesse en uniforme bleu (insigne retiré) |
+| Personnel d’accueil et d’orientation | `hotesses-orientation.webp` | Pexels, Emmy E, photo 2381094 : femme avec une tablette dans un hall |
+
 Depuis le 11/11/2026, le diaporama montre 4 marques, à la demande du client : Signature, Care & Clean, Conciergerie, Wavigo. Hope Location en est retiré.
 
 ## 7. Exigences techniques

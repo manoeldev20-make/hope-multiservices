@@ -10,7 +10,7 @@ import { Breadcrumbs, Photo, Section } from "~/components/ui/Page";
 import { getBrand, wavigoTheme } from "~/config/brands";
 import { visibleNav } from "~/config/campaign";
 import { site } from "~/config/site";
-import { hubImages, hubs } from "~/content/hubs";
+import { hubImages, hubPositions, hubs } from "~/content/hubs";
 import { useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
 import { cx } from "~/lib/cx";
@@ -49,8 +49,8 @@ export function ServicesPage() {
   return (
     <>
       <SimpleHeader id="services-title" crumb={c.eyebrow} eyebrow={c.eyebrow} title={c.title} highlight={c.highlight} text={c.text}>
-        <ul className="mt-14 grid gap-5 lg:grid-cols-3 lg:gap-6">
-          {["care-clean", "conciergerie", "signature"].map((id) => {
+        <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:gap-6">
+          {["care-clean", "conciergerie", "signature", "hotesses-accueil"].map((id) => {
             const brand = getBrand(id);
             const detail = c.brands[id];
             const Icon = brand.icon;
@@ -63,8 +63,8 @@ export function ServicesPage() {
                   dark ? "bg-brand text-white" : "bg-white ring-1 ring-line/70",
                 )}
               >
-                <div className="h-52 overflow-hidden bg-surface">
-                  <Photo src={hubImages[id]} alt={brand.name} />
+                <div className="h-52 overflow-hidden bg-surface lg:h-60">
+                  <Photo src={hubImages[id]} alt={brand.name} position={hubPositions[id]} />
                 </div>
                 <div className="flex flex-1 flex-col p-7">
                   <span className={cx("grid size-12 place-items-center rounded-xl", dark ? "bg-white/10 text-gold" : "bg-brand-soft text-brand")}>
@@ -147,7 +147,7 @@ export function QuotePage() {
 
   return (
     <SimpleHeader id="quote-title" crumb={c.breadcrumb} eyebrow={c.eyebrow} title={c.title} highlight={c.highlight} text={c.text}>
-      <ul className="mt-14 grid gap-5 lg:grid-cols-3 lg:gap-6">
+      <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:gap-6">
         {c.groups.map((group) => {
           const active = focus && (group.id === focus || group.alsoFor?.includes(focus));
           return (
@@ -159,7 +159,7 @@ export function QuotePage() {
               )}
             >
               <div className="relative h-36 overflow-hidden">
-                <Photo src={group.id === "signature" ? hubImages.signature : hubImages[group.id]} alt="" />
+                <Photo src={hubImages[group.id]} alt="" position={hubPositions[group.id]} />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 to-transparent" />
                 <h2 className="absolute inset-x-5 bottom-4 text-lg font-bold text-white">{group.brand}</h2>
               </div>

@@ -27,6 +27,7 @@ export default [
   ...localized("conciergerie", "routes/conciergerie.jsx"),
   ...localized("conciergerie/logements/:slug", "routes/conciergerie-fiche.jsx"),
   ...localized("conciergerie/vehicules/:slug", "routes/conciergerie-fiche.jsx"),
+  ...localized("hotesses-accueil", "routes/hotesses-accueil.jsx"),
   ...localized("tourisme", "routes/tourisme.jsx"),
   ...localized("tourisme/reserver-un-guide", "routes/guide.jsx"),
   ...localized("nous-rejoindre", "routes/careers.jsx"),
