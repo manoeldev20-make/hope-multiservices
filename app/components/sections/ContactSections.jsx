@@ -1,19 +1,22 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Asterisk, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import { Asterisk, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
+import { Consent, Field, FormError, FormSuccess, Input, Select, SubmitButton, Textarea, Trap } from "~/components/ui/Form";
 import { brands } from "~/config/brands";
 import { site } from "~/config/site";
+import { useLocale } from "~/hooks/useLocale";
+import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
+import { formatDate, isValidPhone } from "~/lib/forms";
 import { whatsappUrl } from "~/lib/links";
 
 /*
   Page Contact : composition reprise du modèle « Contact Us » (09/12/2026),
   aux couleurs Hope Multiservices (dégradé et accents bleu et or au lieu de l'orange).
-  Formulaire : champs du devis du TDR §5. En attendant le back-office (Supabase),
-  il prépare un message WhatsApp : rien n'est envoyé ni stocké par le site.
+  Formulaire : champs du devis du TDR §5, envoyés au serveur ou par WhatsApp (lib/forms.js).
 */
 
 /** Petite étiquette en pastille avec astérisque doré (« Get In Touch » du modèle). */
@@ -133,56 +136,67 @@ function ContactInfo() {
   );
 }
 
-const fieldClass =
-  "w-full rounded-xl border border-line bg-brand-soft/60 px-4 text-[15px] text-ink placeholder:text-muted/80 transition-colors focus:border-brand focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand/40";
-
-function Field({ label, required, className, children }) {
-  const { t } = useTranslation();
-  return (
-    <label className={cx("block", className)}>
-      <span className="mb-1.5 block text-sm font-medium text-ink">
-        {label}
-        {required && (
-          <span className="text-gold-dark" title={t("contact.form.required")}>
-            {" "}
-            *
-          </span>
-        )}
-      </span>
-      {children}
-    </label>
-  );
-}
+const EMPTY = { name: "", phone: "", email: "", city: "", service: "", frequency: "", date: "", message: "" };
 
 function ContactForm() {
   const { t } = useTranslation();
+  const locale = useLocale();
+  const id = useId();
   const [params] = useSearchParams();
+  const [values, setValues] = useState(EMPTY);
+  const [phoneError, setPhoneError] = useState("");
+  const request = useRequestForm();
   // ?service=signature (page Demander un devis) : la marque est présélectionnée
   useEffect(() => {
     const brand = brands.find((b) => b.id === params.get("service"));
     if (brand) setValues((v) => ({ ...v, service: brand.name }));
   }, [params]);
-  const [values, setValues] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    city: "",
-    service: "",
-    frequency: "",
-    date: "",
-    message: "",
-  });
-  const set = (key) => (event) => setValues((v) => ({ ...v, [key]: event.target.value }));
 
-  // Prépare le message WhatsApp avec les champs remplis (TDR §5 : champs du devis)
+  const field = (key) => ({
+    id: `${id}-${key}`,
+    value: values[key],
+    onChange: (event) => setValues((v) => ({ ...v, [key]: event.target.value })),
+  });
+  const label = (key) => ({ label: t(`contact.form.${key}`), htmlFor: `${id}-${key}` });
+
   const onSubmit = (event) => {
     event.preventDefault();
-    const lines = Object.entries(values)
-      .filter(([, value]) => value.trim())
-      .map(([key, value]) => `${t(`contact.form.labels.${key}`)} : ${value.trim()}`);
-    const message = [t("contact.form.messageIntro"), "", ...lines].join("\n");
-    window.open(whatsappUrl(site.contact.whatsapp, message), "_blank", "noopener,noreferrer");
+    if (!isValidPhone(values.phone)) {
+      setPhoneError(t("form.phoneInvalid"));
+      document.getElementById(`${id}-phone`)?.focus();
+      return;
+    }
+    setPhoneError("");
+    // Wavigo est un partenaire : la demande reste chez Hope Multiservices
+    const brand = brands.find((b) => b.name === values.service && !b.partner);
+    request.send({
+      type: "contact",
+      brand: brand?.id,
+      form: event.currentTarget,
+      locale,
+      title: t("contact.form.mailTitle"),
+      fields: Object.entries({ ...values, date: formatDate(values.date) }).map(([key, value]) => [
+        key,
+        t(`contact.form.labels.${key}`),
+        value.trim(),
+      ]),
+    });
   };
+
+  if (request.status === "done") {
+    return (
+      <div id="formulaire" className="scroll-mt-24">
+        <FormSuccess
+          link={request.link}
+          reference={request.reference}
+          onReset={() => {
+            setValues(EMPTY);
+            request.reset();
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div id="formulaire" className="scroll-mt-24 rounded-3xl bg-gold-soft/60 p-6 shadow-[0_24px_60px_-30px_rgba(1,49,131,0.3)] ring-1 ring-gold/20 sm:p-10">
@@ -195,52 +209,20 @@ function ContactForm() {
       </p>
 
       <form onSubmit={onSubmit} className="mt-8 grid gap-4 sm:grid-cols-2">
-        <Field label={t("contact.form.name")} required>
-          <input
-            type="text"
-            required
-            autoComplete="name"
-            value={values.name}
-            onChange={set("name")}
-            className={cx(fieldClass, "h-12")}
-          />
+        <Field {...label("name")} required>
+          <Input {...field("name")} required autoComplete="name" />
         </Field>
-        <Field label={t("contact.form.phone")} required>
-          <input
-            type="tel"
-            required
-            autoComplete="tel"
-            inputMode="tel"
-            value={values.phone}
-            onChange={set("phone")}
-            className={cx(fieldClass, "h-12")}
-          />
+        <Field {...label("phone")} required error={phoneError}>
+          <Input {...field("phone")} type="tel" inputMode="tel" required autoComplete="tel" error={phoneError} />
         </Field>
-        <Field label={t("contact.form.email")}>
-          <input
-            type="email"
-            autoComplete="email"
-            value={values.email}
-            onChange={set("email")}
-            className={cx(fieldClass, "h-12")}
-          />
+        <Field {...label("email")}>
+          <Input {...field("email")} type="email" autoComplete="email" />
         </Field>
-        <Field label={t("contact.form.city")}>
-          <input
-            type="text"
-            autoComplete="address-level2"
-            value={values.city}
-            onChange={set("city")}
-            className={cx(fieldClass, "h-12")}
-          />
+        <Field {...label("city")}>
+          <Input {...field("city")} autoComplete="address-level2" />
         </Field>
-        <Field label={t("contact.form.service")} required>
-          <select
-            required
-            value={values.service}
-            onChange={set("service")}
-            className={cx(fieldClass, "h-12 pr-10")}
-          >
+        <Field {...label("service")} required>
+          <Select {...field("service")} required>
             <option value="" disabled>
               {t("contact.form.servicePlaceholder")}
             </option>
@@ -250,62 +232,31 @@ function ContactForm() {
               </option>
             ))}
             <option value={t("contact.form.other")}>{t("contact.form.other")}</option>
-          </select>
+          </Select>
         </Field>
-        <Field label={t("contact.form.frequency")}>
-          <select
-            value={values.frequency}
-            onChange={set("frequency")}
-            className={cx(fieldClass, "h-12 pr-10")}
-          >
+        <Field {...label("frequency")}>
+          <Select {...field("frequency")}>
             <option value="">—</option>
             <option value={t("contact.form.once")}>{t("contact.form.once")}</option>
             <option value={t("contact.form.subscription")}>{t("contact.form.subscription")}</option>
-          </select>
+          </Select>
         </Field>
-        <Field label={t("contact.form.date")} className="sm:col-span-2">
-          <input
-            type="date"
-            value={values.date}
-            onChange={set("date")}
-            className={cx(fieldClass, "h-12 sm:max-w-[calc(50%-0.5rem)]")}
-          />
+        <Field {...label("date")} className="sm:col-span-2">
+          <Input {...field("date")} type="date" className="sm:max-w-[calc(50%-0.5rem)]" />
         </Field>
-        <Field label={t("contact.form.message")} className="sm:col-span-2">
-          <textarea
-            rows={5}
-            value={values.message}
-            onChange={set("message")}
-            className={cx(fieldClass, "resize-y py-3")}
-          />
+        <Field {...label("message")} className="sm:col-span-2">
+          <Textarea {...field("message")} rows={5} />
         </Field>
 
-        <label className="flex items-start gap-3 text-sm leading-relaxed text-muted sm:col-span-2">
-          <input type="checkbox" required className="mt-1 size-4 shrink-0 accent-[#013183]" />
-          <span>{t("contact.form.consent")}</span>
-        </label>
+        <Trap />
+        <Consent className="sm:col-span-2">{t("contact.form.consent")}</Consent>
 
         <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-5">
-          <button
-            type="submit"
-            data-track="quote_click"
-            data-service="contact-form"
-            className="group inline-flex shrink-0 items-center justify-between gap-4 self-start rounded-full bg-brand py-1.5 pr-1.5 pl-6 text-[15px] font-semibold whitespace-nowrap text-white shadow-[0_10px_24px_-12px_rgba(1,49,131,0.6)] transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          >
-            <span className="flex items-center gap-2.5">
-              <WhatsAppIcon className="size-5" />
-              {t("contact.form.submit")}
-            </span>
-            <span className="grid size-10 place-items-center rounded-full bg-white text-brand">
-              <ArrowUpRight
-                className="size-[18px] transition-transform duration-300 group-hover:rotate-45"
-                strokeWidth={2.25}
-                aria-hidden="true"
-              />
-            </span>
-          </button>
-          <p className="text-xs leading-relaxed text-muted">{t("contact.form.note")}</p>
+          <SubmitButton disabled={request.sending} className="whitespace-nowrap" data-track="quote_click" data-service="contact-form">
+            {t("contact.form.submit")}
+          </SubmitButton>
         </div>
+        {request.status === "error" && <FormError {...request} className="sm:col-span-2" />}
       </form>
     </div>
   );

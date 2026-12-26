@@ -4,21 +4,22 @@ import { useTranslation } from "react-i18next";
 
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { ButtonLink } from "~/components/ui/Button";
-import { Field, FormCard, Input, Select, SubmitButton, Textarea } from "~/components/ui/Form";
+import { Field, FormCard, FormError, FormSuccess, Input, Select, SubmitButton, Textarea, Trap } from "~/components/ui/Form";
 import { iconFor } from "~/components/ui/icons";
 import { FaqList, Heading, PageHero, scrollToId, Section } from "~/components/ui/Page";
 import { site } from "~/config/site";
 import { careers, careersImages, JOBS, MAX_CV } from "~/content/careers";
 import { useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
+import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
-import { greeting, isValidPhone, submitRequest } from "~/lib/forms";
+import { greeting, isValidPhone, submitApplication } from "~/lib/forms";
 import { whatsappUrl } from "~/lib/links";
 
 /*
   Page « Nous rejoindre » : contenus de la version v3, design du site.
-  Candidature : sans API, elle part par WhatsApp et le candidat y joint son CV ;
-  avec site.apiBaseUrl, le back-office pourra recevoir le fichier.
+  Candidature : enregistrée par le serveur et adressée à la boîte mail de l'entreprise, CV compris
+  (submitApplication, lib/forms.js).
 */
 
 export default function CareersPage() {
@@ -43,25 +44,21 @@ export default function CareersPage() {
         text={c.hero.text}
         image={careersImages.hero}
         imageAlt={c.hero.alt}
-        imagePosition="46% 30%"
+        imagePosition="40% 30%"
+        shortFade
         badge={{ icon: BriefcaseBusiness, ...c.hero.badge }}
         trust={c.hero.trust.map((label) => ({ label, icon: Check }))}
         actions={
-          <>
-            <ButtonLink
-              href="#postes"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId("postes");
-              }}
-              className="justify-between sm:justify-start"
-            >
-              {c.hero.cta}
-            </ButtonLink>
-            <ButtonLink href={wa} variant="secondary" icon={WhatsAppIcon} target="_blank" rel="noopener noreferrer" className="justify-center" data-track="whatsapp_click">
-              {c.hero.whatsapp}
-            </ButtonLink>
-          </>
+          <ButtonLink
+            href="#postes"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToId("postes");
+            }}
+            className="justify-between sm:justify-start"
+          >
+            {c.hero.cta}
+          </ButtonLink>
         }
       />
 
@@ -87,7 +84,7 @@ export default function CareersPage() {
       <Jobs c={c.jobs} onApply={apply} />
       <Process c={c.process} />
       <Prepare c={c.prepare} />
-      <Application c={c.form} role={role} setRole={setRole} wa={wa} />
+      <Application c={c.form} role={role} setRole={setRole} />
 
       <Section labelledBy="careers-faq-title">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
@@ -295,7 +292,7 @@ function Prepare({ c }) {
 
 const EMPTY_CHIPS = { experience: [], days: [], hours: [], languages: [], licence: [] };
 
-function Application({ c, role, setRole, wa }) {
+function Application({ c, role, setRole }) {
   const locale = useLocale();
   const { t } = useTranslation();
   const id = useId();
@@ -304,7 +301,7 @@ function Application({ c, role, setRole, wa }) {
   const [cv, setCv] = useState(null);
   const [cvError, setCvError] = useState("");
   const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState("");
+  const request = useRequestForm(submitApplication);
   const set = (key) => (e) => setValues((v) => ({ ...v, [key]: e.target.value }));
   const pick = (group, value, single) =>
     setChips((cur) => {
@@ -325,7 +322,7 @@ function Application({ c, role, setRole, wa }) {
     setCv(file);
   };
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
     const er = {};
     if (!isValidPhone(values.phone)) er.phone = t("form.phoneInvalid");
@@ -334,26 +331,33 @@ function Application({ c, role, setRole, wa }) {
     setErrors(er);
     if (Object.keys(er).length) return;
     const L = c.labels;
-    const result = await submitRequest({
-      kind: "candidature",
+    const isDriver = role === "chauffeur";
+    const text = (group) => chips[group].join(", ");
+    const since = values.licenceSince && `${L.licenceSince} ${values.licenceSince}`;
+    const answers = {
+      name: values.name,
+      phone: values.phone,
+      city: values.city,
+      experience: text("experience"),
+      availability: `${text("days")} · ${text("hours")}`,
+      languages: text("languages"),
+      licence: isDriver ? [text("licence"), since].filter(Boolean).join(" · ") : "",
+      email: values.email,
+      message: values.message,
+    };
+    const labels = { name: c.name, phone: c.phone, city: c.city, email: c.email, message: c.message, ...L };
+    request.send({
       locale,
-      title: c.waTitle,
+      form: e.currentTarget,
+      cv,
+      values: { job: role, ...answers },
+      title: c.mailTitle,
       fields: [
-        [L.role, c.roles[role] ?? L.notSet],
-        [c.name, values.name],
-        [c.phone, values.phone],
-        [c.city, values.city],
-        [L.experience, chips.experience.join(", ")],
-        [L.days, chips.days.join(", ")],
-        [L.hours, chips.hours.join(", ")],
-        [L.languages, chips.languages.join(", ")],
-        ...(role === "chauffeur" ? [[L.licence, chips.licence.join(", ")], [L.licenceSince, values.licenceSince]] : []),
-        [c.email, values.email],
-        [c.message, values.message],
-        [L.cv, cv ? L.cvSent(cv.name) : L.noCv],
+        ["role", L.role, c.roles[role] ?? L.notSet],
+        ...Object.entries(answers).map(([key, value]) => [key, labels[key], value]),
+        ["cv", L.cv, cv ? L.cvToAttach(cv.name) : L.noCv],
       ],
     });
-    if (result.ok) setSent(result.channel === "whatsapp" && cv ? c.sentWithCv : c.sent);
   };
 
   const ChipRow = ({ group, label, options, single }) => (
@@ -391,10 +395,6 @@ function Application({ c, role, setRole, wa }) {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
         <div>
           <Heading id="application-title" align="left" eyebrow={c.eyebrow} title={c.title} highlight={c.highlight} text={c.text} />
-          <ButtonLink href={wa} icon={WhatsAppIcon} arrow={false} target="_blank" rel="noopener noreferrer" className="mt-8 px-6 py-3.5" data-track="whatsapp_click">
-            {c.whatsapp}
-          </ButtonLink>
-          <p className="mt-3 text-sm text-muted">{c.whatsappHint}</p>
           <p className="mt-8 flex gap-3 rounded-2xl bg-surface p-4 text-sm leading-relaxed text-muted">
             <LockKeyhole className="mt-0.5 size-4 shrink-0 text-gold-dark" aria-hidden="true" />
             {c.privacy}
@@ -402,13 +402,11 @@ function Application({ c, role, setRole, wa }) {
         </div>
 
         <FormCard>
-          {sent ? (
-            <p role="status" className="flex items-start gap-3 rounded-2xl bg-white p-6 text-[15px] font-medium text-brand">
-              <Check className="mt-0.5 size-5 shrink-0 text-gold-dark" strokeWidth={3} aria-hidden="true" />
-              {sent}
-            </p>
+          {request.status === "done" ? (
+            <FormSuccess text={c.sent} mailText={cv ? c.mailWithCv : undefined} link={request.link} />
           ) : (
-            <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+            <form onSubmit={onSubmit} className="relative grid gap-4 sm:grid-cols-2">
+              <Trap />
               <div className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-sm sm:col-span-2">
                 <span className="text-muted">
                   {c.selected} :{" "}
@@ -488,9 +486,14 @@ function Application({ c, role, setRole, wa }) {
                 <span>{c.consent}</span>
               </label>
               <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-5">
-                <SubmitButton data-track="application_submit">{c.submit}</SubmitButton>
+                <SubmitButton disabled={request.sending} data-track="application_submit">
+                  {request.sending ? t("form.sending") : c.submit}
+                </SubmitButton>
                 <p className="text-xs leading-relaxed text-muted">{c.note}</p>
               </div>
+              {request.status === "error" && (
+                <FormError message={request.message} link={request.link} className="sm:col-span-2" />
+              )}
             </form>
           )}
         </FormCard>

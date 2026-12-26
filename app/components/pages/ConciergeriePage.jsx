@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { CatalogueCard } from "~/components/pages/conciergerie/CatalogueCard";
 import { ButtonLink } from "~/components/ui/Button";
-import { Consent, Field, FormCard, FormSuccess, Input, Select, SubmitButton, Textarea } from "~/components/ui/Form";
+import { Consent, Field, FormCard, FormError, FormSuccess, Input, Select, SubmitButton, Textarea, Trap } from "~/components/ui/Form";
 import { iconFor } from "~/components/ui/icons";
 import { FaqList, Heading, PageHero, Photo, scrollToId, Section } from "~/components/ui/Page";
 import { priceLabel, SHOW_DRAFT_PRICES } from "~/config/pricing";
@@ -24,8 +24,9 @@ import {
 } from "~/content/conciergerie";
 import { tr, useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
+import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
-import { greeting, isValidPhone, submitRequest } from "~/lib/forms";
+import { greeting, isValidPhone } from "~/lib/forms";
 import { whatsappUrl } from "~/lib/links";
 
 /*
@@ -542,14 +543,13 @@ function ReservationForm({ c, form, setTab }) {
   const { t } = useTranslation();
   const id = useId();
   const [values, setValues] = useState({});
-  const [status, setStatus] = useState("idle");
-  const [link, setLink] = useState("");
+  const { reset, ...request } = useRequestForm();
   const [error, setError] = useState("");
 
   // Offre choisie dans le catalogue : message pré-rempli
   useEffect(() => {
     if (!form.tick) return;
-    setStatus("idle");
+    reset();
     if (form.choice) setValues((v) => ({ ...v, message: c.fields.interested(form.choice) }));
     const timer = setTimeout(() => document.getElementById(`${id}-name`)?.focus({ preventScroll: true }), 500);
     return () => clearTimeout(timer);
@@ -557,7 +557,7 @@ function ReservationForm({ c, form, setTab }) {
 
   const set = (key) => (e) => setValues((v) => ({ ...v, [key]: e.target.value }));
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
     if (!isValidPhone(values.phone)) {
       setError(t("form.phoneInvalid"));
@@ -565,31 +565,30 @@ function ReservationForm({ c, form, setTab }) {
       return;
     }
     setError("");
-    setStatus("sending");
-    const specific = TAB_FIELDS[form.tab].map((key) => [c.fields[key].label, values[key] ?? c.fields[key].options[0]]);
-    const result = await submitRequest({
-      kind: `conciergerie-${form.tab}`,
+    const specific = TAB_FIELDS[form.tab].map((key) => [key, c.fields[key].label, values[key] ?? c.fields[key].options[0]]);
+    request.send({
+      type: "conciergerie",
+      form: e.currentTarget,
       locale,
-      title: c.waTitle(c.tabs[form.tab]),
+      title: c.mailTitle(c.tabs[form.tab]),
+      details: [["need", c.need, c.tabs[form.tab]]],
       fields: [
         ...specific,
-        [c.fields.name, values.name],
-        [c.fields.phone, values.phone],
-        [c.fields.email, values.email],
-        [c.fields.dates, values.dates],
-        [c.fields.message, values.message],
+        ["name", c.fields.name, values.name],
+        ["phone", c.fields.phone, values.phone],
+        ["email", c.fields.email, values.email],
+        ["dates", c.fields.dates, values.dates],
+        ["message", c.fields.message, values.message],
       ],
     });
-    setLink(result.link ?? "");
-    setStatus(result.ok ? "done" : "error");
   };
 
   return (
     <Section id="reservation" labelledBy="reservation-title" tone="surface">
       <Heading id="reservation-title" eyebrow={c.eyebrow} title={c.title} text={c.text} />
       <div className="mx-auto mt-12 max-w-4xl">
-        {status === "done" ? (
-          <FormSuccess title={c.success.title} text={c.success.text} link={link} onReset={() => { setValues({}); setStatus("idle"); }} />
+        {request.status === "done" ? (
+          <FormSuccess title={c.success.title} text={c.success.text} link={request.link} reference={request.reference} onReset={() => { setValues({}); reset(); }} />
         ) : (
           <FormCard>
             <div role="tablist" aria-label={c.eyebrow} className="flex flex-wrap gap-2 rounded-full bg-white p-1.5 sm:w-fit">
@@ -644,18 +643,15 @@ function ReservationForm({ c, form, setTab }) {
               <Field label={c.fields.message} optional htmlFor={`${id}-message`} className="sm:col-span-2">
                 <Textarea id={`${id}-message`} placeholder={c.fields.messagePlaceholder} value={values.message ?? ""} onChange={set("message")} />
               </Field>
+              <Trap />
               <Consent className="sm:col-span-2" />
               <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-5">
-                <SubmitButton disabled={status === "sending"} data-track="booking_submit" data-service={`conciergerie-${form.tab}`}>
+                <SubmitButton disabled={request.sending} data-track="booking_submit" data-service={`conciergerie-${form.tab}`}>
                   {c.submit}
                 </SubmitButton>
                 <p className="text-xs leading-relaxed text-muted">{c.note}</p>
               </div>
-              {status === "error" && (
-                <p role="alert" className="text-sm text-red-700 sm:col-span-2">
-                  {t("form.error")}
-                </p>
-              )}
+              {request.status === "error" && <FormError {...request} className="sm:col-span-2" />}
             </form>
           </FormCard>
         )}

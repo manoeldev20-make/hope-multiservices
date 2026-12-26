@@ -20,7 +20,7 @@ const POINTS = ["trained", "vetted", "contract", "insured"];
   Sans `src`, un emplacement provisoire décrit la photo attendue.
 */
 const PHOTOS = {
-  team: { src: whyTeam, position: "46% 30%", tone: "bg-[#dde3ef]", badge: "white" },
+  team: { src: whyTeam, position: "94% 30%", tone: "bg-[#dde3ef]", badge: "white" },
   training: { src: whyTraining, position: "60% 50%", tone: "bg-[#e6ebf4]", badge: "gold" },
   field: { src: whyField, position: "50% 40%", tone: "bg-[#eef1f8]", badge: "white" },
 };

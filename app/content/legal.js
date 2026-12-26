@@ -60,6 +60,8 @@ export const legalPages = {
             blocks: [
               "Les textes, visuels, logos et la présentation du site sont la propriété de {companyName} et de HOPE Groupe, ou sont utilisés avec l'accord de leurs auteurs. Les marques Hope Multiservices, Hope Care & Clean, Hope Conciergerie et Hope Signature appartiennent à HOPE Groupe.",
               "Les logos des clients et partenaires, ainsi que la marque Wavigo, restent la propriété de leurs titulaires. Le programme des Vodun Days est repris du programme officiel publié par les organisateurs (vodundays.bj).",
+              "Photo de la forêt sacrée de Kpassè (Ouidah) : « Une des statues à la Forêt Sacrée de Kpassè », Rachad Sanoussi, Wikimedia Commons, licence CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), image recadrée.",
+              "Photo du minibus Toyota Hiace (Hope Conciergerie) : « Toyota Hiace 3.0 Commuter 2020 », Ethan Llamas, Wikimedia Commons, licence CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), image recadrée, plaque effacée.",
               "Toute reproduction, totale ou partielle, sans autorisation écrite préalable est interdite.",
             ],
           },
@@ -257,7 +259,8 @@ export const legalPages = {
                 list: [
                   "Demande de devis, de réservation ou de contact : nom, téléphone, e-mail, ville, service souhaité, dates, nombre de personnes, message.",
                   "Location de véhicule ou de logement : pièce d'identité ou passeport, permis de conduire, informations de vol si vous les donnez.",
-                  "Candidature (Nous rejoindre) : nom, téléphone, e-mail, ville, poste visé, expérience et disponibilités.",
+                  "Candidature (Nous rejoindre) : nom, téléphone, e-mail, ville, poste visé, expérience et disponibilités, CV si vous le joignez.",
+                  "Inscription à nos offres (page À propos) : prénom et e-mail.",
                   "Échanges par WhatsApp, téléphone ou e-mail : le contenu de vos messages.",
                 ],
               },
@@ -388,6 +391,8 @@ export const legalPages = {
             blocks: [
               "The texts, images, logos and layout of this website belong to {companyName} and HOPE Groupe, or are used with their authors' consent. The Hope Multiservices, Hope Care & Clean, Hope Conciergerie and Hope Signature brands belong to HOPE Groupe.",
               "Client and partner logos, and the Wavigo brand, remain the property of their owners. The Vodun Days programme is taken from the official programme published by the organisers (vodundays.bj).",
+              "Photo of the Kpassè sacred forest (Ouidah): \"Une des statues à la Forêt Sacrée de Kpassè\", Rachad Sanoussi, Wikimedia Commons, CC BY-SA 4.0 licence (creativecommons.org/licenses/by-sa/4.0), cropped.",
+              "Photo of the Toyota Hiace minibus (Hope Conciergerie): \"Toyota Hiace 3.0 Commuter 2020\", Ethan Llamas, Wikimedia Commons, CC BY-SA 4.0 licence (creativecommons.org/licenses/by-sa/4.0), cropped, number plate removed.",
               "Any full or partial reproduction without prior written permission is prohibited.",
             ],
           },
@@ -583,7 +588,8 @@ export const legalPages = {
                 list: [
                   "Quote, booking or contact request: name, phone, email, city, service requested, dates, number of people, message.",
                   "Vehicle or home rental: ID card or passport, driving licence, flight details if you provide them.",
-                  "Job application (Join us): name, phone, email, city, position, experience and availability.",
+                  "Job application (Join us): name, phone, email, city, position, experience and availability, and your CV if you attach it.",
+                  "Sign-up for our offers (About page): first name and email.",
                   "Exchanges by WhatsApp, phone or email: the content of your messages.",
                 ],
               },

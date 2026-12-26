@@ -20,16 +20,14 @@ import { cx } from "~/lib/cx";
   Photos provisoires (Unsplash, licence gratuite), une par marque — à remplacer
   par les photos réelles de l'équipe. Crédits : docs/FICHE_REFERENCE.md.
   Les fichiers sont au format 3:2, comme le cadre : chaque photo est visible en entier.
-  - mirror : image inversée horizontalement
 */
 const SLIDES = [
   // Équipe Hope Signature (photo fournie par Manoel le 21/12/2026, 735 px de large : à remplacer par une version HD)
   { brand: "signature", src: [signature960, signature1920] },
   { brand: "care-clean", src: [careClean960, careClean1920] },
-  // Majordome en uniforme bleu et or avec service en chambre (Pexels) : conciergerie haut de gamme.
-  // Inversée pour placer la scène à droite du texte.
-  { brand: "conciergerie", src: [conciergerie960, conciergerie1920], mirror: true },
-  // Hôtesse en uniforme bleu (Pexels) : Hope Welcome
+  // Chauffeur au parapluie devant un hôtel (Pexels) : conciergerie haut de gamme.
+  { brand: "conciergerie", src: [conciergerie960, conciergerie1920] },
+  // Deux hôtesses en tailleur (Pexels, décor remplacé) : Hope Welcome
   { brand: "hotesses-accueil", src: [hotesses960, hotesses1920] },
   // Balade en pirogue (Pexels, Accra) : l'expérience Wavigo
   { brand: "wavigo", src: [wavigo960, wavigo1920] },
@@ -77,19 +75,17 @@ export function HeroSlideshow() {
               i === index ? "opacity-100" : "opacity-0",
             )}
           >
-            <div className={cx("size-full", slide.mirror && "-scale-x-100")}>
-              <img
-                src={src1920}
-                srcSet={`${src960} 960w, ${src1920} 1920w`}
-                sizes="(min-width: 1024px) 75vw, 100vw"
-                alt={t(`hero.slides.${slide.brand}`)}
-                width="1920"
-                height="1280"
-                loading={i === 0 ? "eager" : "lazy"}
-                fetchPriority={i === 0 ? "high" : "auto"}
-                className={cx("size-full object-cover", i === 0 && "motion-safe:animate-hero-zoom")}
-              />
-            </div>
+            <img
+              src={src1920}
+              srcSet={`${src960} 960w, ${src1920} 1920w`}
+              sizes="(min-width: 1024px) 75vw, 100vw"
+              alt={t(`hero.slides.${slide.brand}`)}
+              width="1920"
+              height="1280"
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              className={cx("size-full object-cover", i === 0 && "motion-safe:animate-hero-zoom")}
+            />
           </div>
         );
       })}

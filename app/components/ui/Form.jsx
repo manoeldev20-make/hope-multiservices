@@ -1,8 +1,6 @@
 import { ArrowUpRight, CircleCheck, Info } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
-import { site } from "~/config/site";
 import { cx } from "~/lib/cx";
 
 /*
@@ -68,7 +66,7 @@ export function Select({ className, error, id, children, ...props }) {
 }
 
 export function Textarea({ className, id, rows = 4, ...props }) {
-  return <textarea id={id} rows={rows} className={cx(fieldClass, "resize-y py-3", className)} {...props} />;
+  return <textarea id={id} rows={rows} maxLength={3000} className={cx(fieldClass, "resize-y py-3", className)} {...props} />;
 }
 
 /** Case de consentement (loi n° 2017-20), obligatoire. id + error : message si la case n'est pas cochée. */
@@ -97,12 +95,17 @@ export function Consent({ className, children, id, error }) {
   );
 }
 
-/**
- * Bouton d'envoi : pilule bleue, rond blanc avec flèche (ou icône WhatsApp à gauche
- * tant que les demandes partent par WhatsApp).
- */
+/** Piège à robots : champ invisible qu'un visiteur ne remplit jamais (contrôlé par le serveur). */
+export function Trap() {
+  return (
+    <div aria-hidden="true" className="absolute -left-[9999px]">
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+    </div>
+  );
+}
+
+/** Bouton d'envoi : pilule bleue, rond blanc avec flèche. */
 export function SubmitButton({ children, disabled, className, ...props }) {
-  const viaWhatsapp = !site.apiBaseUrl;
   return (
     <button
       type="submit"
@@ -113,10 +116,7 @@ export function SubmitButton({ children, disabled, className, ...props }) {
       )}
       {...props}
     >
-      <span className="flex items-center gap-2.5">
-        {viaWhatsapp && <WhatsAppIcon className="size-5" />}
-        {children}
-      </span>
+      <span>{children}</span>
       <span className="grid size-10 place-items-center rounded-full bg-white text-brand">
         <ArrowUpRight
           className="size-[18px] transition-transform duration-300 group-hover:rotate-45"
@@ -128,21 +128,27 @@ export function SubmitButton({ children, disabled, className, ...props }) {
   );
 }
 
-/** Message affiché après l'envoi. */
-export function FormSuccess({ title, text, link, onReset, resetLabel }) {
+/**
+ * Message affiché après l'envoi (title, text).
+ * link : site sans serveur, l'e-mail est ouvert dans la messagerie du visiteur ; il lui reste à l'envoyer (mailText).
+ */
+export function FormSuccess({ title, text, mailText, link, reference, onReset, resetLabel }) {
   const { t } = useTranslation();
   return (
     <div role="status" className="rounded-3xl bg-white p-8 text-center shadow-[0_24px_60px_-30px_rgba(1,49,131,0.3)] ring-1 ring-line sm:p-10">
       <span className="mx-auto grid size-14 place-items-center rounded-full bg-brand text-gold">
         <CircleCheck className="size-7" aria-hidden="true" />
       </span>
-      <h3 className="mt-5 text-2xl font-bold tracking-[-0.02em] text-ink">{title ?? t("form.sentTitle")}</h3>
-      <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-muted">{text ?? t("form.sentText")}</p>
+      <h3 className="mt-5 text-2xl font-bold tracking-[-0.02em] text-ink">{link ? t("form.readyTitle") : (title ?? t("form.sentTitle"))}</h3>
+      <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-muted">
+        {link ? (mailText ?? t("form.readyText")) : (text ?? t("form.sentText"))}
+      </p>
+      {reference && <p className="mt-4 text-sm font-semibold text-brand">{t("form.reference", { reference })}</p>}
       {link && (
         <p className="mt-4 text-sm text-muted">
-          {t("form.whatsappHint")}{" "}
-          <a href={link} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline underline-offset-4">
-            {t("form.openWhatsapp")}
+          {t("form.mailHint")}{" "}
+          <a href={link} className="font-semibold text-brand underline underline-offset-4">
+            {t("form.openMail")}
           </a>
         </p>
       )}
@@ -156,6 +162,19 @@ export function FormSuccess({ title, text, link, onReset, resetLabel }) {
         </button>
       )}
     </div>
+  );
+}
+
+/** Envoi impossible : message, et la même demande prête à partir par e-mail. */
+export function FormError({ message, link, className }) {
+  const { t } = useTranslation();
+  return (
+    <p role="alert" className={cx("text-sm text-red-700", className)}>
+      {message ?? t("form.error")}{" "}
+      <a href={link} className="font-semibold underline underline-offset-4">
+        {t("form.sendMail")}
+      </a>
+    </p>
   );
 }
 

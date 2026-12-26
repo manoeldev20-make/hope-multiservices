@@ -11,6 +11,8 @@ export default defineConfig({
   define: {
     __BUILD_TIME__: JSON.stringify(process.env.HOPE_BUILD_TIME),
   },
+  // admin/ et backend/ (Laravel) sont des projets à part : inutile de surveiller leurs fichiers
+  server: { watch: { ignored: ["**/admin/**", "**/backend/**"] } },
   resolve: {
     alias: {
       "~": fileURLToPath(new URL("./app", import.meta.url)),

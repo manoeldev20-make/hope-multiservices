@@ -1,0 +1,82 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "tailwindcss";
+
+/* Mêmes couleurs et même police que le site public (app/app.css) */
+@theme {
+  --color-brand: #013183;
+  --color-brand-dark: #01266a;
+  --color-brand-deep: #01205a; /* menu latéral */
+  --color-brand-soft: #eef2f9;
+  --color-gold: #d3ae35;
+  --color-gold-dark: #7d5f0e;
+  --color-gold-soft: #fbf3d9;
+  --color-ink: #1a1d24;
+  --color-muted: #5b6170;
+  --color-line: #e1e4ea;
+  --color-surface: #f6f7f9;
+  --color-canvas: #eef1f4;
+  --color-ok: #14663f;
+  --color-ok-soft: #e3f3ea;
+  --color-bad: #a52a1f;
+  --color-bad-soft: #fbe9e7;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-canvas font-sans text-sm text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold text-brand;
+    text-wrap: balance;
+  }
+  button,
+  summary,
+  select,
+  [type="checkbox"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+  dialog::backdrop {
+    background: rgb(1 20 58 / 0.5);
+  }
+}
+
+@utility control {
+  @apply h-11 w-full rounded-lg border border-[#c5cad4] bg-white px-3 text-base text-ink placeholder:text-[#747b8a] focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand/25 disabled:bg-surface disabled:text-muted sm:text-sm;
+}
+
+/* Impression d'une facture : seule la fenêtre ouverte est imprimée */
+@media print {
+  dialog::backdrop {
+    background: none;
+  }
+  #root > *:not(:has(dialog[open])),
+  .no-print {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  dialog[open],
+  dialog[open] * {
+    visibility: visible;
+  }
+  dialog[open] {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    max-height: none;
+    box-shadow: none;
+  }
+}

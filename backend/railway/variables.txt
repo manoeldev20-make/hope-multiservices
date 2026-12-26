@@ -1,0 +1,37 @@
+# Réglages du service « api » sur Railway : onglet Variables, bouton RAW Editor, coller tout ce fichier.
+# Remplir seulement dans Railway, jamais ici ni dans une conversation : APP_KEY, HOPE_FIRST_ADMIN_EMAIL, HOPE_FIRST_ADMIN_PASSWORD.
+
+# Donnée par la commande : php artisan key:generate --show
+APP_KEY=
+
+# Premier compte du tableau de bord (10 caractères au moins). Effacer ces deux lignes après la première connexion.
+HOPE_FIRST_ADMIN_EMAIL=
+HOPE_FIRST_ADMIN_PASSWORD=''
+
+APP_NAME="Hope Multiservices"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://${{RAILWAY_PUBLIC_DOMAIN}}
+
+# Base MySQL du même projet Railway (service nommé « MySQL »)
+DB_CONNECTION=mysql
+DB_HOST=${{MySQL.MYSQLHOST}}
+DB_PORT=${{MySQL.MYSQLPORT}}
+DB_DATABASE=${{MySQL.MYSQLDATABASE}}
+DB_USERNAME=${{MySQL.MYSQLUSER}}
+DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+
+HOPE_ADMIN_URL=https://hope-multiservices-gestion.vercel.app
+HOPE_ALLOWED_ORIGINS=https://hope-multiservices.vercel.app
+HOPE_COMPANY_EMAIL=contact@hope-groupe.com
+HOPE_TRUSTED_PROXIES=*
+
+SESSION_DRIVER=database
+SESSION_SECURE_COOKIE=true
+CACHE_STORE=database
+QUEUE_CONNECTION=sync
+LOG_CHANNEL=stderr
+MAIL_MAILER=log
+
+# Accès à l'espace de stockage des CV
+RAILWAY_RUN_UID=0

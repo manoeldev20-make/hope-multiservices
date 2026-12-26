@@ -12,14 +12,12 @@ import { VodunDaysBanner } from "~/components/sections/VodunDaysBanner";
 import { WavigoBlock } from "~/components/sections/WavigoBlock";
 import { WhyUsSection } from "~/components/sections/WhyUsSection";
 import { i18nInstances } from "~/i18n";
+import { pageTags } from "~/lib/meta";
 
 export function meta({ location }) {
   const lng = location.pathname.startsWith("/en") ? "en" : "fr";
   const t = i18nInstances[lng].t;
-  return [
-    { title: t("meta.homeTitle") },
-    { name: "description", content: t("meta.homeDescription") },
-  ];
+  return pageTags(t("meta.homeTitle"), t("meta.homeDescription"));
 }
 
 export default function Home() {

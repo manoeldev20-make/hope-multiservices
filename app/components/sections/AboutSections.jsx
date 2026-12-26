@@ -5,12 +5,13 @@ import { useTranslation } from "react-i18next";
 import approachImage from "~/assets/images/about-approach.webp";
 import bannerImage from "~/assets/images/about-banner.webp";
 import introImage from "~/assets/images/about-intro.webp";
-import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { ButtonLink } from "~/components/ui/Button";
-import { site } from "~/config/site";
+import { Trap } from "~/components/ui/Form";
+import { useLocale } from "~/hooks/useLocale";
 import { useQuoteLink } from "~/hooks/useQuoteLink";
+import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
-import { whatsappUrl } from "~/lib/links";
+import { submitNewsletter } from "~/lib/forms";
 
 /*
   Page « Qui sommes-nous » : composition reprise du modèle « Lichen » (09/12/2026),
@@ -66,11 +67,11 @@ function FramedPhoto({ src, alt, position, className }) {
   );
 }
 
-/* ───────────── 1. Bandeau : concierge en uniforme, texte centré en bas ───────────── */
+/* ───────────── 1. Bandeau : femme en blazer beige, texte centré en bas ───────────── */
 
 /*
-  Le concierge est au centre de la photo : le texte, centré, est placé en bas
-  pour laisser voir son visage et l'uniforme bleu et or.
+  Le personnage est au centre de la photo : le texte, centré, est placé en bas
+  pour laisser voir son visage.
   Mobile : photo au-dessus, texte en dessous sur le fond bleu.
 */
 export function AboutBanner() {
@@ -82,9 +83,9 @@ export function AboutBanner() {
           src={bannerImage}
           alt={t("about.banner.imageAlt")}
           fetchPriority="high"
-          className="aspect-[4/3] w-full object-cover object-[50%_70%] motion-safe:animate-hero-zoom sm:absolute sm:inset-0 sm:-z-20 sm:aspect-auto sm:size-full sm:object-[50%_78%]"
+          className="aspect-[4/3] w-full object-cover object-[50%_30%] motion-safe:animate-hero-zoom sm:absolute sm:inset-0 sm:-z-20 sm:aspect-auto sm:size-full sm:object-[50%_12%]"
         />
-        {/* Dégradé : léger en haut (concierge visible), dense en bas sous le texte */}
+        {/* Dégradé : léger en haut (visage visible), dense en bas sous le texte */}
         <span
           aria-hidden="true"
           className="absolute inset-x-0 top-0 aspect-[4/3] bg-gradient-to-t from-[#01266a] via-transparent to-transparent sm:inset-0 sm:-z-10 sm:aspect-auto sm:via-[#01266a]/45 sm:to-[#01266a]/10"
@@ -237,18 +238,25 @@ const fieldClass =
 
 export function AboutNewsletter() {
   const { t } = useTranslation();
+  const locale = useLocale();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const request = useRequestForm(submitNewsletter);
 
-  // Rien n'est envoyé au site : le formulaire prépare un message WhatsApp
-  // (liste de diffusion souhaitée au TDR §5, en attendant un service d'envoi).
+  // Inscription enregistrée par le serveur, l'entreprise est prévenue par e-mail
   const onSubmit = (event) => {
     event.preventDefault();
-    const values = { name: name.trim(), email: email.trim() };
-    const message = values.email
-      ? t("about.newsletter.messageEmail", values)
-      : t("about.newsletter.message", values);
-    window.open(whatsappUrl(site.contact.whatsapp, message), "_blank", "noopener,noreferrer");
+    request.send({
+      locale,
+      form: event.currentTarget,
+      name,
+      email,
+      title: t("about.newsletter.mailTitle"),
+      fields: [
+        ["name", t("about.newsletter.firstName"), name],
+        ["email", t("about.newsletter.email"), email],
+      ],
+    });
   };
 
   return (
@@ -264,42 +272,57 @@ export function AboutNewsletter() {
           {t("about.newsletter.text")}
         </p>
 
-        <form onSubmit={onSubmit} className="mx-auto mt-10 grid max-w-xl gap-3 sm:grid-cols-2">
-          <label className="text-left">
-            <span className="sr-only">{t("about.newsletter.firstName")}</span>
-            <input
-              type="text"
-              name="prenom"
-              required
-              autoComplete="given-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t("about.newsletter.firstName")}
-              className={fieldClass}
-            />
-          </label>
-          <label className="text-left">
-            <span className="sr-only">{t("about.newsletter.email")}</span>
-            <input
-              type="email"
-              name="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t("about.newsletter.email")}
-              className={fieldClass}
-            />
-          </label>
-          <button
-            type="submit"
-            data-track="whatsapp_click"
-            data-service="newsletter"
-            className="flex h-12 items-center justify-center gap-2.5 rounded-xl bg-gold text-[15px] font-semibold text-brand transition-colors hover:bg-[#dcbb4f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:col-span-2"
-          >
-            <WhatsAppIcon className="size-5" />
-            {t("about.newsletter.submit")}
-          </button>
-        </form>
+        {request.status === "done" ? (
+          <p role="status" className="mx-auto mt-10 max-w-xl text-lg font-semibold text-gold">
+            {t(request.link ? "form.readyText" : "about.newsletter.done")}
+          </p>
+        ) : (
+          <form onSubmit={onSubmit} className="relative mx-auto mt-10 grid max-w-xl gap-3 sm:grid-cols-2">
+            <Trap />
+            <label className="text-left">
+              <span className="sr-only">{t("about.newsletter.firstName")}</span>
+              <input
+                type="text"
+                name="prenom"
+                required
+                autoComplete="given-name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t("about.newsletter.firstName")}
+                className={fieldClass}
+              />
+            </label>
+            <label className="text-left">
+              <span className="sr-only">{t("about.newsletter.email")}</span>
+              <input
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={t("about.newsletter.email")}
+                className={fieldClass}
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={request.sending}
+              data-track="newsletter_submit"
+              className="flex h-12 items-center justify-center rounded-xl bg-gold text-[15px] font-semibold text-brand transition-colors hover:bg-[#dcbb4f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60 sm:col-span-2"
+            >
+              {t(request.sending ? "form.sending" : "about.newsletter.submit")}
+            </button>
+            {request.status === "error" && (
+              <p role="alert" className="text-sm text-white sm:col-span-2">
+                {request.message ?? t("form.error")}{" "}
+                <a href={request.link} className="font-semibold underline underline-offset-4">
+                  {t("form.sendMail")}
+                </a>
+              </p>
+            )}
+          </form>
+        )}
         <p className="mx-auto mt-5 max-w-md text-xs leading-relaxed text-white/60">
           {t("about.newsletter.note")}
         </p>

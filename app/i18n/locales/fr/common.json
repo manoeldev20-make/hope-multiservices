@@ -48,7 +48,7 @@
       "team": {
         "label": "Photo : l’équipe en tenue Hope Multiservices",
         "caption": "Nos intervenants, à Cotonou",
-        "alt": "Agent d’entretien en tenue de travail, prêt à intervenir"
+        "alt": "Agent en salopette rouge, prêt à intervenir"
       },
       "training": {
         "label": "Photo : session de formation",
@@ -217,9 +217,9 @@
     "slides": {
       "care-clean": "Agent d'entretien en tenue de travail nettoyant un bureau",
       "signature": "Équipe Hope Signature en uniforme : bagagiste, gouvernante, majordome, concierge et chef",
-      "conciergerie": "Majordome en uniforme bleu brodé d'or préparant un service en chambre",
+      "conciergerie": "Chauffeur en costume ouvrant la portière d'une berline noire devant un hôtel",
       "wavigo": "Trois jeunes femmes souriantes en balade sur une pirogue",
-      "hotesses-accueil": "Hôtesse d'accueil souriante en uniforme bleu, un plateau à la main"
+      "hotesses-accueil": "Deux hôtesses d'accueil souriantes, en tailleur, badge autour du cou"
     },
     "slidesLabel": "Choisir une photo",
     "showSlide": "Afficher la photo {{name}}",
@@ -350,7 +350,7 @@
       "group": "Filiale de HOPE Groupe",
       "cardTitle": "Hope Signature",
       "cardText": "Du quotidien à l’exceptionnel, Hope Multiservices vous accompagne.",
-      "imageAlt": "Service de champagne, bouteille tenue dans une serviette blanche"
+      "imageAlt": "Café servi à une cliente assise à une table"
     },
     "audiences": {
       "eyebrow": "Pour qui",
@@ -395,12 +395,12 @@
         "private": {
           "title": "Conciergerie privée",
           "text": "Votre quotidien et vos demandes, pris en charge.",
-          "alt": "Serveur en costume présentant un plateau à des invités"
+          "alt": "Employée souriante présentant un plat sous cloche argentée"
         },
         "butler": {
           "title": "Majordome et gouvernante",
           "text": "La tenue de votre maison, avec le plus grand soin.",
-          "alt": "Mains gantées de blanc arrangeant un coussin sur un lit"
+          "alt": "Main gantée de blanc ajustant un coussin sur un lit"
         },
         "vip": {
           "title": "Délégations et VIP",
@@ -429,7 +429,7 @@
       "eyebrow": "Hope Multiservices · Filiale de HOPE Groupe",
       "title": "À propos",
       "text": "Du quotidien à l’exceptionnel, Hope Multiservices vous accompagne.",
-      "imageAlt": "Concierge en uniforme bleu brodé d’or derrière un comptoir d’accueil"
+      "imageAlt": "Femme souriante en blazer beige devant une façade ivoire"
     },
     "intro": {
       "script": "Nous sommes",
@@ -457,13 +457,13 @@
     "newsletter": {
       "script": "Restez",
       "title": "informé(e) de nos offres",
-      "text": "Recevez nos offres et nouveautés en avant-première, directement sur WhatsApp.",
+      "text": "Recevez nos offres et nouveautés en avant-première, directement par e-mail.",
       "firstName": "Prénom",
-      "email": "E-mail (facultatif)",
-      "submit": "Je m’inscris sur WhatsApp",
-      "note": "Rien n’est enregistré sur ce site : vos informations sont seulement ajoutées au message WhatsApp que vous envoyez.",
-      "message": "Bonjour Hope Multiservices, je m’appelle {{name}} et je souhaite recevoir vos offres en avant-première.",
-      "messageEmail": "Bonjour Hope Multiservices, je m’appelle {{name}} et je souhaite recevoir vos offres en avant-première. Mon e-mail : {{email}}."
+      "email": "E-mail",
+      "submit": "Je m’inscris",
+      "note": "Votre adresse sert uniquement à vous envoyer nos offres. Désinscription sur simple demande.",
+      "done": "Merci, votre inscription est bien reçue !",
+      "mailTitle": "je souhaite recevoir vos offres en avant-première"
     }
   },
   "contact": {
@@ -486,7 +486,7 @@
     "form": {
       "eyebrow": "Demande de devis",
       "title": "Parlez-nous de votre besoin",
-      "text": "Remplissez le formulaire : votre demande s’ouvre dans WhatsApp, prête à être envoyée à notre équipe.",
+      "text": "Remplissez le formulaire : notre équipe vous répond sous 2 h ouvrées.",
       "name": "Nom et prénom",
       "phone": "Téléphone (WhatsApp)",
       "email": "E-mail",
@@ -500,10 +500,7 @@
       "date": "Date souhaitée",
       "message": "Votre message",
       "consent": "J’accepte que mes informations soient utilisées par Hope Multiservices pour répondre à ma demande (loi n° 2017-20 portant code du numérique).",
-      "submit": "Envoyer sur WhatsApp",
-      "note": "Rien n’est enregistré sur ce site : vos informations sont seulement ajoutées au message WhatsApp que vous envoyez.",
-      "required": "obligatoire",
-      "messageIntro": "Bonjour Hope Multiservices, voici ma demande depuis la page « Contact » de votre site :",
+      "submit": "Envoyer ma demande",
       "labels": {
         "name": "Nom",
         "phone": "Téléphone",
@@ -513,7 +510,8 @@
         "frequency": "Fréquence",
         "date": "Date souhaitée",
         "message": "Message"
-      }
+      },
+      "mailTitle": "voici ma demande depuis la page « Contact » de votre site"
     },
     "map": {
       "eyebrow": "Où nous trouver",
@@ -580,7 +578,7 @@
             "Points de passage et espaces publics",
             "Prestations ponctuelles ou permanentes"
           ],
-          "alt": "Hôtesse en uniforme à son poste, à la réception"
+          "alt": "Hôtesse et visiteuse remplissant une fiche au comptoir d'accueil"
         }
       },
       "more": "Voir les prestations"
@@ -638,7 +636,7 @@
     "form": {
       "eyebrow": "Devis entreprise",
       "title": "Demandez votre devis entreprise",
-      "text": "Remplissez ce formulaire : votre demande s’ouvre dans WhatsApp, prête à être envoyée à notre équipe.",
+      "text": "Remplissez le formulaire : notre équipe vous répond sous 2 h ouvrées.",
       "company": "Entreprise",
       "name": "Nom du contact",
       "phone": "Téléphone (WhatsApp)",
@@ -657,9 +655,7 @@
       "city": "Quartier ou ville",
       "message": "Votre besoin",
       "consent": "J’accepte que mes informations soient utilisées par Hope Multiservices pour répondre à ma demande (loi n° 2017-20 portant code du numérique).",
-      "submit": "Envoyer sur WhatsApp",
-      "note": "Rien n’est enregistré sur ce site : vos informations sont seulement ajoutées au message WhatsApp que vous envoyez.",
-      "messageIntro": "Bonjour Hope Multiservices, voici une demande de devis entreprise depuis la page « Entreprises » de votre site :",
+      "submit": "Envoyer ma demande",
       "labels": {
         "company": "Entreprise",
         "name": "Contact",
@@ -670,27 +666,34 @@
         "frequency": "Fréquence",
         "city": "Quartier ou ville",
         "message": "Besoin"
-      }
+      },
+      "mailTitle": "voici une demande de devis entreprise depuis la page « Entreprises » de votre site"
     }
   },
   "photoSoon": "Photo à venir",
   "breadcrumbs": "Fil d'Ariane",
   "form": {
+    "name": "Nom et prénom",
+    "phone": "Téléphone (WhatsApp)",
     "required": "Champ obligatoire",
     "optional": "facultatif",
     "consent": "J'accepte que Hope Multiservices utilise ces informations pour traiter ma demande (loi n° 2017-20 portant code du numérique).",
     "sentTitle": "Demande bien reçue",
     "sentText": "Merci ! Nous vous répondons sous 2 h ouvrées.",
-    "whatsappHint": "WhatsApp ne s'est pas ouvert ?",
-    "openWhatsapp": "Ouvrir WhatsApp",
+    "mailHint": "Votre messagerie ne s'est pas ouverte ?",
+    "openMail": "Ouvrir l'e-mail",
     "again": "Faire une autre demande",
     "sending": "Envoi…",
-    "error": "L'envoi n'a pas abouti. Réessayez ou écrivez-nous sur WhatsApp.",
+    "error": "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",
     "choose": "Choisir…",
     "phoneInvalid": "Ce numéro semble incomplet (8 chiffres minimum).",
     "nameMissing": "Indiquez votre nom.",
     "phoneMissing": "Indiquez votre numéro de téléphone.",
-    "consentMissing": "Cochez cette case pour envoyer votre demande."
+    "consentMissing": "Cochez cette case pour envoyer votre demande.",
+    "reference": "Référence de votre demande : {{reference}}",
+    "sendMail": "Envoyer cette demande par e-mail",
+    "readyTitle": "Votre e-mail est prêt",
+    "readyText": "Appuyez sur « Envoyer » dans votre messagerie pour nous transmettre votre demande. Nous répondons sous 2 h ouvrées."
   },
   "menu": {
     "home": "Particuliers et familles",

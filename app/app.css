@@ -3,6 +3,9 @@
 /* Italique : petites lignes « manuscrites » des titres (page Qui sommes-nous) */
 @import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
 @import "tailwindcss";
+/* Le tableau de bord (admin/) et le serveur Laravel (backend/) ne sont pas analysés pour les styles du site */
+@source not "../admin";
+@source not "../backend";
 
 /*
   Système visuel Hope Multiservices — thème clair uniquement.

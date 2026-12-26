@@ -9,14 +9,12 @@ import {
 } from "~/components/sections/SignatureSections";
 import { SIGNATURE_THEME } from "~/config/signature";
 import { i18nInstances } from "~/i18n";
+import { pageTags } from "~/lib/meta";
 
 export function meta({ location, params }) {
   const lng = location.pathname.startsWith("/en") ? "en" : "fr";
   const t = i18nInstances[lng].t;
-  const tags = [
-    { title: t("meta.signatureTitle") },
-    { name: "description", content: t("meta.signatureDescription") },
-  ];
+  const tags = pageTags(t("meta.signatureTitle"), t("meta.signatureDescription"));
   // Aperçu d'une version (/signature/nuit, /signature/classique) : non indexé
   return params.theme ? [...tags, { name: "robots", content: "noindex" }] : tags;
 }

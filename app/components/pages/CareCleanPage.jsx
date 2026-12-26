@@ -6,15 +6,16 @@ import { useTranslation } from "react-i18next";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { VodunDaysBanner } from "~/components/sections/VodunDaysBanner";
 import { ButtonLink } from "~/components/ui/Button";
-import { Consent, Field, FormCard, FormSuccess, Input, Select, SubmitButton, Textarea } from "~/components/ui/Form";
+import { Consent, Field, FormCard, FormError, FormSuccess, Input, Select, SubmitButton, Textarea, Trap } from "~/components/ui/Form";
 import { iconFor } from "~/components/ui/icons";
 import { Chip, FaqList, Heading, PageHero, Photo, scrollToId, Section } from "~/components/ui/Page";
 import { careClean, careImages, careServices, careZones } from "~/content/careClean";
 import { site } from "~/config/site";
 import { useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
+import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
-import { greeting, isValidPhone, submitRequest, formatDate, todayIso } from "~/lib/forms";
+import { greeting, isValidPhone, formatDate, todayIso } from "~/lib/forms";
 import { whatsappUrl } from "~/lib/links";
 
 /*
@@ -358,8 +359,7 @@ function QuoteSection({ c, services, plans, pick, onClearPlan }) {
   const nameRef = useRef(null);
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | done | error
-  const [link, setLink] = useState("");
+  const { reset, ...request } = useRequestForm();
   const { t: i18n } = useTranslation();
   const t = {
     nameMissing: i18n("form.nameMissing"),
@@ -371,7 +371,7 @@ function QuoteSection({ c, services, plans, pick, onClearPlan }) {
   // Reprend la prestation / le quartier choisis avec un bouton de la page, puis place le curseur
   useEffect(() => {
     if (!pick.tick) return;
-    setStatus("idle");
+    reset();
     setValues((v) => {
       const next = { ...v, service: pick.service || v.service };
       if (pick.district) {
@@ -396,7 +396,7 @@ function QuoteSection({ c, services, plans, pick, onClearPlan }) {
     if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }));
   };
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
     const er = {};
     if (!values.name.trim()) er.name = t.nameMissing;
@@ -404,29 +404,28 @@ function QuoteSection({ c, services, plans, pick, onClearPlan }) {
     else if (!isValidPhone(values.phone)) er.phone = t.phoneInvalid;
     if (!values.service) er.service = c.errors.service;
     if (values.district === "autre" && !values.districtOther.trim()) er.districtOther = c.errors.districtOther;
+    if (!document.getElementById(`${id}-consent`)?.checked) er.consent = i18n("form.consentMissing");
     setErrors(er);
     if (Object.keys(er).length) {
       document.getElementById(`${id}-${Object.keys(er)[0]}`)?.focus();
       return;
     }
-    setStatus("sending");
     const district = values.district === "autre" ? values.districtOther.trim() : values.district;
-    const result = await submitRequest({
-      kind: "care-clean",
+    request.send({
+      type: "devis-care-clean",
+      form: e.currentTarget,
       locale,
       title: c.title_wa,
       fields: [
-        [c.fields.service, services.items[values.service]?.title],
-        [c.fields.plan, plan?.title],
-        [c.fields.district, district],
-        [c.fields.date, formatDate(values.date)],
-        [c.fields.name, values.name.trim()],
-        [c.fields.phone, values.phone.trim()],
-        [c.fields.message, values.message.trim()],
+        ["service", c.fields.service, services.items[values.service]?.title],
+        ["plan", c.fields.plan, plan?.title],
+        ["district", c.fields.district, district],
+        ["date", c.fields.date, formatDate(values.date)],
+        ["name", c.fields.name, values.name.trim()],
+        ["phone", c.fields.phone, values.phone.trim()],
+        ["message", c.fields.message, values.message.trim()],
       ],
     });
-    setLink(result.link ?? "");
-    setStatus(result.ok ? "done" : "error");
   };
 
   return (
@@ -446,14 +445,15 @@ function QuoteSection({ c, services, plans, pick, onClearPlan }) {
           </ul>
         </div>
 
-        {status === "done" ? (
+        {request.status === "done" ? (
           <FormSuccess
             title={c.success.title}
             text={c.success.text}
-            link={link}
+            link={request.link}
+            reference={request.reference}
             onReset={() => {
               setValues(EMPTY);
-              setStatus("idle");
+              reset();
               onClearPlan();
             }}
           />
@@ -524,18 +524,14 @@ function QuoteSection({ c, services, plans, pick, onClearPlan }) {
               <Field label={c.fields.message} optional htmlFor={`${id}-message`} className="sm:col-span-2">
                 <Textarea id={`${id}-message`} rows={3} value={values.message} onChange={set("message")} />
               </Field>
-              <Consent className="sm:col-span-2" />
+              <Trap />
+              <Consent id={`${id}-consent`} error={errors.consent} className="sm:col-span-2" />
               <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-5">
-                <SubmitButton disabled={status === "sending"} data-track="quote_submit" data-service="care-clean">
+                <SubmitButton disabled={request.sending} data-track="quote_submit" data-service="care-clean">
                   {c.submit}
                 </SubmitButton>
-                <p className="text-xs leading-relaxed text-muted">{c.note}</p>
               </div>
-              {status === "error" && (
-                <p role="alert" className="text-sm text-red-700 sm:col-span-2">
-                  {i18n("form.error")}
-                </p>
-              )}
+              {request.status === "error" && <FormError {...request} className="sm:col-span-2" />}
             </form>
           </FormCard>
         )}

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   isRouteErrorResponse,
   Links,
@@ -13,8 +14,10 @@ import { Footer } from "./components/layout/Footer";
 import { Header } from "./components/layout/Header";
 import { MobileActionBar } from "./components/layout/MobileActionBar";
 import { WhatsAppFloat } from "./components/layout/WhatsAppFloat";
+import { site } from "./config/site";
 import { i18nInstances } from "./i18n";
 import { useLocale } from "./hooks/useLocale";
+import { rememberVisit } from "./lib/visit";
 
 export const links = () => [{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }];
 
@@ -25,6 +28,14 @@ export function Layout({ children }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Aperçu du lien sur WhatsApp et Facebook ; titre et texte viennent de chaque page (lib/meta.js) */}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:image" content={site.url + site.shareImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={`${site.name}. ${site.logoTagline}`} />
+        <meta name="twitter:card" content="summary_large_image" />
         <Meta />
         <Links />
       </head>
@@ -39,6 +50,7 @@ export function Layout({ children }) {
 
 export default function App() {
   const { t } = useTranslation();
+  useEffect(rememberVisit, []);
   return (
     <>
       <a

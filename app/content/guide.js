@@ -1,6 +1,6 @@
 /*
   « Réserver un guide local » (sous-page de /tourisme), repris de la version v3, valable toute l'année.
-  Pas de paiement en ligne : la demande part par WhatsApp (ou par l'API si site.apiBaseUrl est renseignée).
+  Pas de paiement en ligne : la demande part au serveur, qui l'adresse à la boîte mail de l'entreprise.
   À VALIDER : distances, conseil Hope Conciergerie, tarif.
   Les profils de guides de v3 restent masqués (photos et identités à fournir).
 */
@@ -129,7 +129,7 @@ const fr = {
     whatsappMessage: "je souhaite réserver un guide local au Bénin.",
   },
   labels: { duration: "Durée", slot: "Créneau", date: "Date(s)", places: "Lieux", people: "Personnes", language: "Langue", driver: "Véhicule avec chauffeur", yes: "Oui", no: "Non", name: "Nom", phone: "WhatsApp", email: "E-mail", wish: "Souhait" },
-  waTitle: "je souhaite réserver un guide local au Bénin",
+  mailTitle: "je souhaite réserver un guide local au Bénin",
   bar: {
     label: "Ma demande",
     sub: (d, p) => `${d} date${d > 1 ? "s" : ""} · ${p} lieu${p > 1 ? "x" : ""}`,
@@ -241,7 +241,7 @@ const en = {
     whatsappMessage: "I would like to book a local guide in Benin.",
   },
   labels: { duration: "Duration", slot: "Slot", date: "Date(s)", places: "Places", people: "People", language: "Language", driver: "Vehicle with driver", yes: "Yes", no: "No", name: "Name", phone: "WhatsApp", email: "Email", wish: "Request" },
-  waTitle: "I would like to book a local guide in Benin",
+  mailTitle: "I would like to book a local guide in Benin",
   bar: {
     label: "My request",
     sub: (d, p) => `${d} date${d === 1 ? "" : "s"} · ${p} place${p === 1 ? "" : "s"}`,

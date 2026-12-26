@@ -5,6 +5,7 @@
 */
 import chantier from "~/assets/images/care-chantier.webp";
 import cuisine from "~/assets/images/care-cuisine.webp";
+import gardeEnfants from "~/assets/images/care-garde-enfants.webp";
 import hero from "~/assets/images/care-hero.webp";
 import industriel from "~/assets/images/care-industriel.webp";
 import seniors from "~/assets/images/care-seniors.webp";
@@ -19,7 +20,7 @@ export const careImages = {
   equipe,
   services: {
     menage,
-    "garde-enfants": null, // PHOTO À FOURNIR : garde d'enfants
+    "garde-enfants": gardeEnfants,
     cuisine,
     seniors,
     bureaux,
@@ -77,12 +78,12 @@ const fr = {
     cta: "Demander un devis",
     items: {
       menage: { title: "Ménage à domicile", text: "Entretien complet, régulier ou ponctuel, de vos pièces de vie.", alt: "Intervenante nettoyant une table dans un intérieur lumineux" },
-      "garde-enfants": { title: "Garde d'enfants", text: "Nounous attentionnées et rigoureusement sélectionnées pour vos petits.", alt: "Nounou veillant sur un enfant" },
+      "garde-enfants": { title: "Garde d'enfants", text: "Nounous attentionnées et rigoureusement sélectionnées pour vos petits.", alt: "Nounou souriante jouant avec deux enfants autour d'un jeu en bois" },
       cuisine: { title: "Cuisine et aide à domicile", text: "Préparation de repas équilibrés et gestion soignée des tâches du quotidien.", alt: "Cuisinier en tenue préparant des légumes frais" },
       seniors: { title: "Accompagnement des personnes âgées", text: "Présence bienveillante, écoute et aide personnalisée aux seniors.", alt: "Aide à domicile accompagnant une personne âgée avec son déambulateur" },
       bureaux: { title: "Nettoyage de bureaux", text: "Espaces de travail nets et accueillants pour vos collaborateurs et vos clients.", alt: "Agent d'entretien passant l'aspirateur dans un bureau" },
       industriel: { title: "Nettoyage industriel", text: "Protocoles d'hygiène stricts, adaptés aux sites exigeants et aux dépôts.", alt: "Agents équipés d'autolaveuses dans un local industriel" },
-      chantier: { title: "Nettoyage après chantier", text: "Élimination minutieuse des poussières, gravats et résidus de travaux.", alt: "Équipe nettoyant un logement neuf après travaux" },
+      chantier: { title: "Nettoyage après chantier", text: "Élimination minutieuse des poussières, gravats et résidus de travaux.", alt: "Agent en salopette rouge nettoyant une baie vitrée" },
       "remise-en-etat": { title: "Remise en état", text: "Nettoyage en profondeur avant un emménagement ou la restitution d'un bail.", alt: "Gouvernante préparant un lit dans une chambre remise à neuf" },
     },
     reassurance: {
@@ -177,7 +178,6 @@ const fr = {
     remove: "Retirer",
     errors: { service: "Choisissez une prestation.", districtOther: "Précisez votre quartier." },
     submit: "Envoyer ma demande",
-    note: "Votre demande s'ouvre dans WhatsApp, prête à envoyer.",
     title_wa: "je souhaite un devis Hope Care & Clean",
     success: { title: "Demande bien reçue", text: "Nous vous répondons sous 2 h ouvrées." },
   },
@@ -239,12 +239,12 @@ const en = {
     cta: "Request a quote",
     items: {
       menage: { title: "Home cleaning", text: "Thorough cleaning of your living spaces, on a regular or one-off basis.", alt: "Cleaner wiping a table in a bright home" },
-      "garde-enfants": { title: "Childcare", text: "Caring nannies, carefully selected to look after your little ones.", alt: "Nanny looking after a child" },
+      "garde-enfants": { title: "Childcare", text: "Caring nannies, carefully selected to look after your little ones.", alt: "Smiling nanny playing with two children and a wooden puzzle" },
       cuisine: { title: "Cooking and home help", text: "Balanced home-cooked meals and careful help with everyday tasks.", alt: "Chef in whites preparing fresh vegetables" },
       seniors: { title: "Senior care", text: "A caring presence, a listening ear and personalised help for older people.", alt: "Home carer helping an elderly woman with her walker" },
       bureaux: { title: "Office cleaning", text: "Clean, welcoming workspaces for your staff and your clients.", alt: "Cleaner vacuuming an office" },
       industriel: { title: "Industrial cleaning", text: "Strict hygiene protocols for demanding sites and warehouses.", alt: "Workers with floor scrubbers in an industrial space" },
-      chantier: { title: "Post-construction cleaning", text: "Meticulous removal of dust, debris and building residue.", alt: "Team cleaning a new home after building work" },
+      chantier: { title: "Post-construction cleaning", text: "Meticulous removal of dust, debris and building residue.", alt: "Staff member in red overalls cleaning a large window" },
       "remise-en-etat": { title: "Deep cleaning", text: "In-depth cleaning before moving in or handing back a lease.", alt: "Housekeeper making a bed in a refreshed bedroom" },
     },
     reassurance: {
@@ -339,7 +339,6 @@ const en = {
     remove: "Remove",
     errors: { service: "Please choose a service.", districtOther: "Please tell us your neighbourhood." },
     submit: "Send my request",
-    note: "Your request opens in WhatsApp, ready to send.",
     title_wa: "I would like a Hope Care & Clean quote",
     success: { title: "Request received", text: "We reply within 2 business hours." },
   },

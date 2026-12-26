@@ -48,7 +48,7 @@
       "team": {
         "label": "Photo: the team in Hope Multiservices uniform",
         "caption": "Our staff, in Cotonou",
-        "alt": "Cleaning staff member in work uniform, ready to start"
+        "alt": "Staff member in red overalls, ready to start"
       },
       "training": {
         "label": "Photo: training session",
@@ -217,9 +217,9 @@
     "slides": {
       "care-clean": "Cleaning professional in workwear cleaning an office",
       "signature": "Hope Signature team in uniform: porter, housekeeper, butler, concierge and chef",
-      "conciergerie": "Butler in a gold-embroidered navy uniform preparing room service",
+      "conciergerie": "Chauffeur in a suit opening the door of a black saloon outside a hotel",
       "wavigo": "Three smiling young women on a pirogue ride",
-      "hotesses-accueil": "Smiling hostess in a blue uniform holding a tray"
+      "hotesses-accueil": "Two smiling hostesses in tailored jackets, wearing name badges"
     },
     "slidesLabel": "Choose a photo",
     "showSlide": "Show the {{name}} photo",
@@ -350,7 +350,7 @@
       "group": "A HOPE Groupe company",
       "cardTitle": "Hope Signature",
       "cardText": "From everyday needs to the exceptional, Hope Multiservices is by your side.",
-      "imageAlt": "Champagne being served, bottle wrapped in a white napkin"
+      "imageAlt": "Coffee being served to a guest at a table"
     },
     "audiences": {
       "eyebrow": "Who it is for",
@@ -395,12 +395,12 @@
         "private": {
           "title": "Private concierge",
           "text": "Your daily life and requests, taken care of.",
-          "alt": "Waiter in a suit presenting a tray to guests"
+          "alt": "Smiling staff member presenting a dish under a silver cloche"
         },
         "butler": {
           "title": "Butler and housekeeper",
           "text": "Your home, kept with the utmost care.",
-          "alt": "White-gloved hands arranging a cushion on a bed"
+          "alt": "White-gloved hand adjusting a cushion on a bed"
         },
         "vip": {
           "title": "Delegations and VIPs",
@@ -429,7 +429,7 @@
       "eyebrow": "Hope Multiservices · A HOPE Groupe company",
       "title": "About us",
       "text": "From everyday needs to the exceptional, Hope Multiservices is by your side.",
-      "imageAlt": "Concierge in a blue uniform embroidered with gold behind a reception desk"
+      "imageAlt": "Smiling woman in a beige blazer in front of an ivory facade"
     },
     "intro": {
       "script": "We are",
@@ -457,13 +457,13 @@
     "newsletter": {
       "script": "Stay",
       "title": "up to date with our offers",
-      "text": "Get our offers and news first, straight on WhatsApp.",
+      "text": "Get our offers and news first, straight to your inbox.",
       "firstName": "First name",
-      "email": "Email (optional)",
-      "submit": "Sign up on WhatsApp",
-      "note": "Nothing is stored on this website: your details are only added to the WhatsApp message you send.",
-      "message": "Hello Hope Multiservices, my name is {{name}} and I would like to receive your offers first.",
-      "messageEmail": "Hello Hope Multiservices, my name is {{name}} and I would like to receive your offers first. My email: {{email}}."
+      "email": "Email",
+      "submit": "Sign me up",
+      "note": "Your address is only used to send you our offers. Unsubscribe on request.",
+      "done": "Thank you, you're signed up!",
+      "mailTitle": "I would like to receive your offers first"
     }
   },
   "contact": {
@@ -486,7 +486,7 @@
     "form": {
       "eyebrow": "Quote request",
       "title": "Tell us what you need",
-      "text": "Fill in the form: your request opens in WhatsApp, ready to send to our team.",
+      "text": "Fill in the form: our team replies within 2 business hours.",
       "name": "Full name",
       "phone": "Phone (WhatsApp)",
       "email": "Email",
@@ -500,10 +500,7 @@
       "date": "Preferred date",
       "message": "Your message",
       "consent": "I agree that Hope Multiservices may use my details to answer my request (Benin Law No. 2017-20, Digital Code).",
-      "submit": "Send on WhatsApp",
-      "note": "Nothing is stored on this website: your details are only added to the WhatsApp message you send.",
-      "required": "required",
-      "messageIntro": "Hello Hope Multiservices, here is my request from the “Contact” page of your website:",
+      "submit": "Send my request",
       "labels": {
         "name": "Name",
         "phone": "Phone",
@@ -513,7 +510,8 @@
         "frequency": "Frequency",
         "date": "Preferred date",
         "message": "Message"
-      }
+      },
+      "mailTitle": "here is my request from the “Contact” page of your website"
     },
     "map": {
       "eyebrow": "Find us",
@@ -525,21 +523,27 @@
   "photoSoon": "Photo coming soon",
   "breadcrumbs": "Breadcrumb",
   "form": {
+    "name": "Full name",
+    "phone": "Phone (WhatsApp)",
     "required": "Required field",
     "optional": "optional",
     "consent": "I agree that Hope Multiservices may use this information to process my request (Benin Law No. 2017-20, Digital Code).",
     "sentTitle": "Request received",
     "sentText": "Thank you! We reply within 2 business hours.",
-    "whatsappHint": "WhatsApp didn't open?",
-    "openWhatsapp": "Open WhatsApp",
+    "mailHint": "Your email app didn't open?",
+    "openMail": "Open the email",
     "again": "Send another request",
     "sending": "Sending…",
-    "error": "Sending failed. Please try again or message us on WhatsApp.",
+    "error": "Your request could not be sent. Check your connection and try again.",
     "choose": "Choose…",
     "phoneInvalid": "This number looks incomplete (at least 8 digits).",
     "nameMissing": "Please enter your name.",
     "phoneMissing": "Please enter your phone number.",
-    "consentMissing": "Please tick this box to send your request."
+    "consentMissing": "Please tick this box to send your request.",
+    "reference": "Your request reference: {{reference}}",
+    "sendMail": "Send this request by email",
+    "readyTitle": "Your email is ready",
+    "readyText": "Press \"Send\" in your email app to share your request with us. We reply within 2 business hours."
   },
   "b2b": {
     "hero": {
@@ -599,7 +603,7 @@
             "Transit points and public spaces",
             "One-off or permanent services"
           ],
-          "alt": "Hostess in uniform at the reception desk"
+          "alt": "Hostess and visitor filling in a form at the reception desk"
         }
       },
       "more": "See the services"
@@ -657,7 +661,7 @@
     "form": {
       "eyebrow": "Business quote",
       "title": "Request your business quote",
-      "text": "Fill in this form: your request opens in WhatsApp, ready to send to our team.",
+      "text": "Fill in the form: our team replies within 2 business hours.",
       "company": "Company",
       "name": "Contact name",
       "phone": "Phone (WhatsApp)",
@@ -676,9 +680,7 @@
       "city": "Neighbourhood or town",
       "message": "Your needs",
       "consent": "I agree that Hope Multiservices may use my information to answer my request (Benin Law No. 2017-20, Digital Code).",
-      "submit": "Send on WhatsApp",
-      "note": "Nothing is stored on this website: your information is only added to the WhatsApp message you send.",
-      "messageIntro": "Hello Hope Multiservices, here is a business quote request from the \"Business\" page of your website:",
+      "submit": "Send my request",
       "labels": {
         "company": "Company",
         "name": "Contact",
@@ -689,7 +691,8 @@
         "frequency": "Frequency",
         "city": "Neighbourhood or town",
         "message": "Needs"
-      }
+      },
+      "mailTitle": "here is a business quote request from the \"Business\" page of your website"
     }
   },
   "menu": {

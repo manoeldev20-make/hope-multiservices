@@ -2,24 +2,34 @@
   Hope Conciergerie : catalogue (logements, véhicules) et textes de la page, en français et en anglais.
   Repris de la version v3.
   - Tarifs INDICATIFS en FCFA (par nuit ou par jour), à confirmer par HOPE Groupe (config/pricing.js).
-  - example: true = offre d'exemple ajoutée dans v3 pour montrer la grille, sans photo :
-    à remplacer par le catalogue réel. SHOW_EXAMPLES = false les masque toutes.
+  - example: true = offre d'exemple ajoutée dans v3 pour montrer la grille, avec une photo d'illustration
+    (banque gratuite) : à remplacer par le catalogue réel. SHOW_EXAMPLES = false les masque toutes.
   - fiche : identifiant d'une fiche détaillée (content/fiches.js), sinon la carte ouvre le formulaire.
 */
+import appartementFidjrosse from "~/assets/images/log-appartement-fidjrosse.webp";
+import appartementGanhi from "~/assets/images/log-appartement-ganhi.webp";
 import attiqueLittoral from "~/assets/images/log-attique-littoral.webp";
+import duplexCadjehoun from "~/assets/images/log-duplex-cadjehoun.webp";
 import duplexExecutif from "~/assets/images/log-duplex-executif.webp";
 import residencePalmeraie from "~/assets/images/log-residence-palmeraie.webp";
+import studioCocotiers from "~/assets/images/log-studio-cocotiers.webp";
+import studioHaieVive from "~/assets/images/log-studio-haie-vive.webp";
 import villaDuplex from "~/assets/images/log-villa-duplex-haie-vive.webp";
 import villaOliviers from "~/assets/images/log-villa-les-oliviers.webp";
 import villaOlympe from "~/assets/images/log-villa-olympe.webp";
 import hyundaiTucson from "~/assets/images/veh-hyundai-tucson.webp";
 import mercedesClasseE from "~/assets/images/veh-mercedes-classe-e.webp";
 import peugeot3008 from "~/assets/images/veh-peugeot-3008.webp";
+import toyotaCamry from "~/assets/images/veh-toyota-camry.webp";
+import toyotaCorolla from "~/assets/images/veh-toyota-corolla.webp";
+import toyotaHiace from "~/assets/images/veh-toyota-hiace.webp";
+import toyotaHilux from "~/assets/images/veh-toyota-hilux.webp";
+import toyotaLandCruiser from "~/assets/images/veh-toyota-land-cruiser-v8.webp";
 import toyotaPrado from "~/assets/images/veh-toyota-prado.webp";
 import toyotaRav4 from "~/assets/images/veh-toyota-rav4.webp";
 import keys from "~/assets/images/vodun/keys.webp";
 
-/** Afficher les offres d'exemple (sans photo) de la version v3. */
+/** Afficher les offres d'exemple (photos d'illustration) de la version v3. */
 export const SHOW_EXAMPLES = true;
 
 export const conciergerieImages = { hero: villaDuplex, arrival: keys };
@@ -56,11 +66,11 @@ export const LODGINGS = [
   { id: "duplex-executif", title: L("Duplex Exécutif", "Executive Duplex"), area: "Haie Vive", type: "duplex", details: L("3 chambres · Bureau · Ménage inclus", "3 bedrooms · Study · Cleaning included"), guests: 6, price: 95000, unit: "nuit", image: duplexExecutif, alt: L("Façade moderne d'un duplex sur deux niveaux", "Modern two-storey duplex facade") },
   { id: "residence-palmeraie", title: L("Résidence Palmeraie", "Palmeraie Residence"), area: "Haie Vive", type: "villa", details: L("4 chambres · Jardin · Gardiennage", "4 bedrooms · Garden · Security"), guests: 8, price: 135000, unit: "nuit", image: residencePalmeraie, alt: L("Villa avec jardin tropical et palmiers", "Villa with tropical garden and palm trees") },
   { id: "villa-les-oliviers", title: L("Villa Les Oliviers"), area: "Cadjehoun", type: "villa", details: L("3 chambres · Proche aéroport", "3 bedrooms · Near the airport"), guests: 6, price: 110000, unit: "nuit", image: villaOliviers, alt: L("Terrasse ombragée et table dressée dans un jardin", "Shaded terrace with a table set in a garden") },
-  { id: "appartement-fidjrosse", title: L("Appartement Fidjrossè Plage", "Fidjrossè Beach Apartment"), area: "Fidjrossè", type: "appartement", details: L("2 chambres · À deux pas de la plage", "2 bedrooms · Steps from the beach"), guests: 4, price: 55000, unit: "nuit", image: null, example: true },
-  { id: "duplex-cadjehoun", title: L("Duplex Cadjehoun"), area: "Cadjehoun", type: "duplex", details: L("3 chambres · Climatisation · Parking", "3 bedrooms · Air conditioning · Parking"), guests: 6, price: 85000, unit: "nuit", image: null, example: true },
-  { id: "appartement-ganhi", title: L("Appartement Ganhi", "Ganhi Apartment"), area: "Ganhi", type: "appartement", details: L("1 chambre · Centre-ville · Wi-Fi", "1 bedroom · City centre · Wi-Fi"), guests: 2, price: 40000, unit: "nuit", image: null, example: true },
-  { id: "studio-haie-vive", title: L("Studio Haie Vive"), area: "Haie Vive", type: "appartement", details: L("Studio · Coin bureau · Wi-Fi", "Studio · Work corner · Wi-Fi"), guests: 2, price: 35000, unit: "nuit", image: null, example: true },
-  { id: "studio-cocotiers", title: L("Studio Les Cocotiers"), area: "Cocotiers", type: "appartement", details: L("Studio · Calme · Climatisation", "Studio · Quiet · Air conditioning"), guests: 2, price: 30000, unit: "nuit", image: null, example: true },
+  { id: "appartement-fidjrosse", title: L("Appartement Fidjrossè Plage", "Fidjrossè Beach Apartment"), area: "Fidjrossè", type: "appartement", details: L("2 chambres · À deux pas de la plage", "2 bedrooms · Steps from the beach"), guests: 4, price: 55000, unit: "nuit", image: appartementFidjrosse, alt: L("Séjour lumineux avec canapé en cuir et plantes vertes", "Bright living room with leather sofa and green plants"), example: true },
+  { id: "duplex-cadjehoun", title: L("Duplex Cadjehoun"), area: "Cadjehoun", type: "duplex", details: L("3 chambres · Climatisation · Parking", "3 bedrooms · Air conditioning · Parking"), guests: 6, price: 85000, unit: "nuit", image: duplexCadjehoun, alt: L("Séjour de duplex avec escalier en bois vers l'étage", "Duplex living room with wooden stairs to the upper floor"), example: true },
+  { id: "appartement-ganhi", title: L("Appartement Ganhi", "Ganhi Apartment"), area: "Ganhi", type: "appartement", details: L("1 chambre · Centre-ville · Wi-Fi", "1 bedroom · City centre · Wi-Fi"), guests: 2, price: 40000, unit: "nuit", image: appartementGanhi, alt: L("Séjour avec cuisine ouverte et fauteuil rouge", "Living room with open kitchen and red armchair"), example: true },
+  { id: "studio-haie-vive", title: L("Studio Haie Vive"), area: "Haie Vive", type: "appartement", details: L("Studio · Coin bureau · Wi-Fi", "Studio · Work corner · Wi-Fi"), guests: 2, price: 35000, unit: "nuit", image: studioHaieVive, alt: L("Studio avec canapé, plantes et coin bureau", "Studio with sofa, plants and a work corner"), example: true },
+  { id: "studio-cocotiers", title: L("Studio Les Cocotiers"), area: "Cocotiers", type: "appartement", details: L("Studio · Calme · Climatisation", "Studio · Quiet · Air conditioning"), guests: 2, price: 30000, unit: "nuit", image: studioCocotiers, alt: L("Studio avec lit double, table et cuisine équipée", "Studio with double bed, table and fitted kitchen"), example: true },
 ].filter((item) => SHOW_EXAMPLES || !item.example);
 
 export const VEHICLES = [
@@ -69,11 +79,11 @@ export const VEHICLES = [
   { id: "mercedes-classe-e", title: L("Mercedes-Benz Classe E", "Mercedes-Benz E-Class"), area: "Cotonou", type: "berline", details: L("Intérieur cuir · Avec chauffeur", "Leather interior · With driver"), seats: 4, driver: ["avec"], price: 90000, unit: "jour", image: mercedesClasseE, alt: L("Mercedes Classe E noire", "Black Mercedes E-Class") },
   { id: "hyundai-tucson", title: L("Hyundai Tucson"), area: "Cotonou", type: "suv", details: L("Boîte auto · Climatisation · Essence", "Automatic · Air conditioning · Petrol"), seats: 5, driver: ["avec", "sans"], price: 50000, unit: "jour", image: hyundaiTucson, alt: L("Hyundai Tucson gris", "Grey Hyundai Tucson") },
   { id: "peugeot-3008", title: L("Peugeot 3008"), area: "Cotonou", type: "suv", details: L("Boîte auto · Climatisation · Essence", "Automatic · Air conditioning · Petrol"), seats: 5, driver: ["avec", "sans"], price: 55000, unit: "jour", image: peugeot3008, alt: L("Peugeot 3008 bleu sur la route", "Blue Peugeot 3008 on the road") },
-  { id: "toyota-corolla", title: L("Toyota Corolla"), area: "Cotonou", type: "berline", details: L("Boîte auto · Climatisation · Économique", "Automatic · Air conditioning · Economical"), seats: 5, driver: ["avec", "sans"], price: 35000, unit: "jour", image: null, example: true },
-  { id: "toyota-camry", title: L("Toyota Camry"), area: "Cotonou", type: "berline", details: L("Boîte auto · Climatisation · Confort", "Automatic · Air conditioning · Comfort"), seats: 5, driver: ["avec", "sans"], price: 45000, unit: "jour", image: null, example: true },
-  { id: "toyota-hilux", title: L("Toyota Hilux"), area: "Cotonou", type: "4x4", details: L("Double cabine · Pistes et chantiers", "Double cab · Tracks and sites"), seats: 5, driver: ["avec", "sans"], price: 60000, unit: "jour", image: null, example: true },
-  { id: "toyota-land-cruiser-v8", title: L("Toyota Land Cruiser V8"), area: "Cotonou", type: "4x4", details: L("7 places · Délégations · Longs trajets", "7 seats · Delegations · Long journeys"), seats: 7, driver: ["avec"], price: 100000, unit: "jour", image: null, example: true },
-  { id: "toyota-hiace", title: L("Toyota Hiace"), area: "Cotonou", type: "minibus", details: L("14 places · Groupes et transferts", "14 seats · Groups and transfers"), seats: 14, driver: ["avec"], price: 85000, unit: "jour", image: null, example: true },
+  { id: "toyota-corolla", title: L("Toyota Corolla"), area: "Cotonou", type: "berline", details: L("Boîte auto · Climatisation · Économique", "Automatic · Air conditioning · Economical"), seats: 5, driver: ["avec", "sans"], price: 35000, unit: "jour", image: toyotaCorolla, alt: L("Toyota Corolla blanche garée au bord de la mer", "White Toyota Corolla parked by the sea"), example: true },
+  { id: "toyota-camry", title: L("Toyota Camry"), area: "Cotonou", type: "berline", details: L("Boîte auto · Climatisation · Confort", "Automatic · Air conditioning · Comfort"), seats: 5, driver: ["avec", "sans"], price: 45000, unit: "jour", image: toyotaCamry, alt: L("Toyota Camry grise", "Grey Toyota Camry"), example: true },
+  { id: "toyota-hilux", title: L("Toyota Hilux"), area: "Cotonou", type: "4x4", details: L("Double cabine · Pistes et chantiers", "Double cab · Tracks and sites"), seats: 5, driver: ["avec", "sans"], price: 60000, unit: "jour", image: toyotaHilux, alt: L("Toyota Hilux blanc à double cabine sur une piste", "White double-cab Toyota Hilux on a dirt track"), example: true },
+  { id: "toyota-land-cruiser-v8", title: L("Toyota Land Cruiser V8"), area: "Cotonou", type: "4x4", details: L("7 places · Délégations · Longs trajets", "7 seats · Delegations · Long journeys"), seats: 7, driver: ["avec"], price: 100000, unit: "jour", image: toyotaLandCruiser, alt: L("Toyota Land Cruiser V8 gris foncé", "Dark grey Toyota Land Cruiser V8"), example: true },
+  { id: "toyota-hiace", title: L("Toyota Hiace"), area: "Cotonou", type: "minibus", details: L("14 places · Groupes et transferts", "14 seats · Groups and transfers"), seats: 14, driver: ["avec"], price: 85000, unit: "jour", image: toyotaHiace, alt: L("Minibus Toyota Hiace gris argent", "Silver Toyota Hiace minibus"), example: true },
 ].filter((item) => SHOW_EXAMPLES || !item.example);
 
 export const LODGING_AREAS = [...new Set(LODGINGS.map((l) => l.area))].sort();
@@ -184,6 +194,7 @@ const fr = {
     eyebrow: "Réservation",
     title: "Exprimez votre besoin",
     text: "Sans paiement en ligne : notre équipe vous recontacte pour confirmer la disponibilité.",
+    need: "Besoin",
     tabs: { logement: "Logement", vehicule: "Véhicule", conciergerie: "Service de conciergerie" },
     tabsShort: { conciergerie: "Conciergerie" }, // libellé court sur mobile
     specifics: { logement: "Votre logement", vehicule: "Votre véhicule", conciergerie: "Votre service" },
@@ -207,7 +218,7 @@ const fr = {
     },
     submit: "Envoyer ma demande",
     note: "Réponse de l'équipe par WhatsApp ou par e-mail.",
-    waTitle: (tab) => `je souhaite faire une demande Hope Conciergerie (${tab})`,
+    mailTitle: (tab) => `je souhaite faire une demande Hope Conciergerie (${tab})`,
     success: { title: "Demande bien transmise", text: "Notre équipe vous recontacte pour confirmer la disponibilité." },
   },
   faq: {
@@ -324,6 +335,7 @@ const en = {
     eyebrow: "Booking",
     title: "Tell us what you need",
     text: "No online payment: our team contacts you to confirm availability.",
+    need: "Need",
     tabs: { logement: "Home", vehicule: "Vehicle", conciergerie: "Concierge service" },
     tabsShort: { conciergerie: "Concierge" },
     specifics: { logement: "Your home", vehicule: "Your vehicle", conciergerie: "Your service" },
@@ -347,7 +359,7 @@ const en = {
     },
     submit: "Send my request",
     note: "Our team replies by WhatsApp or email.",
-    waTitle: (tab) => `I would like to make a Hope Conciergerie request (${tab})`,
+    mailTitle: (tab) => `I would like to make a Hope Conciergerie request (${tab})`,
     success: { title: "Request sent", text: "Our team will contact you to confirm availability." },
   },
   faq: {

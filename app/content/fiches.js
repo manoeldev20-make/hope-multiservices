@@ -263,6 +263,7 @@ export const ficheLabels = {
     conditions: "Conditions",
     photo: (n) => `Voir la photo ${n}`,
     booking: {
+      listing: "Fiche",
       formula: "Formule",
       withDriver: "Avec chauffeur",
       withoutDriver: "Sans chauffeur",
@@ -272,7 +273,7 @@ export const ficheLabels = {
       sent: "Merci ! Votre demande a bien été transmise.",
       question: "Une question ? Écrivez-nous",
       questionMessage: (title, ref) => `j'ai une question sur ${title} (réf. ${ref}).`,
-      waTitle: (title, ref) => `je souhaite réserver : ${title} (réf. ${ref})`,
+      mailTitle: (title, ref) => `je souhaite réserver : ${title} (réf. ${ref})`,
     },
     bar: "Réserver",
     barFrom: "dès",
@@ -289,6 +290,7 @@ export const ficheLabels = {
     conditions: "Terms",
     photo: (n) => `View photo ${n}`,
     booking: {
+      listing: "Listing",
       formula: "Option",
       withDriver: "With driver",
       withoutDriver: "Self-drive",
@@ -298,7 +300,7 @@ export const ficheLabels = {
       sent: "Thank you! Your request has been sent.",
       question: "A question? Message us",
       questionMessage: (title, ref) => `I have a question about ${title} (ref. ${ref}).`,
-      waTitle: (title, ref) => `I would like to book: ${title} (ref. ${ref})`,
+      mailTitle: (title, ref) => `I would like to book: ${title} (ref. ${ref})`,
     },
     bar: "Book",
     barFrom: "from",

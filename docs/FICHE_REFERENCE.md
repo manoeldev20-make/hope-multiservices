@@ -137,7 +137,7 @@ Toutes les photos ci-dessous sont sous licence Unsplash (gratuite, usage commerc
 |---|---|---|
 | Hope Care & Clean | `hero-care-clean-*.webp` | Unsplash, « webseoweb », photo `CVcIMnH_7so` |
 | Hope Signature | `hero-signature-*.webp` | Unsplash, Filipp Romanovski, photo `qWYy3WwUtmM` |
-| Hope Conciergerie | `hero-conciergerie-*.webp` | Pexels, cottonbro studio, photo 5371566 (licence Pexels, gratuite) : majordome en uniforme bleu brodé d'or avec un service en chambre. Affichée inversée horizontalement |
+| Hope Conciergerie | `hero-conciergerie-*.webp` | Pexels, Pavel Danilyuk, photo 8425042 (licence Pexels, gratuite) : chauffeur au parapluie ouvrant une berline devant un hôtel (inscription du parapluie effacée) |
 
 | Wavigo | `hero-wavigo-*.webp` | Pexels, photo 17027968 (licence Pexels, gratuite) : trois jeunes femmes en balade sur une pirogue, Accra (Ghana) |
 
@@ -145,7 +145,7 @@ Section « Pourquoi nous choisir » (09/12/2026), licence Pexels (gratuite, usag
 
 | Emplacement | Fichier | Source |
 |---|---|---|
-| Grande photo « Nos intervenants » | `why-team.webp` | Pexels, photo 6195121 : trois agents en salopette orange (recadrée sur l’agent central) |
+| Grande photo « Nos intervenants » | `why-team.webp` | Pexels, photo 6195121 : deux agents en salopette rouge (recadrée, inversée) |
 | « Formés par Hope Academy » | `why-training.webp` | Pexels, Aristide Ouedraogo, photo 31820972 : session de formation au Ghana |
 | « Sur le terrain » | `why-field.webp` | Pexels, photo 6195198 : femme nettoyant une table à domicile |
 
@@ -153,15 +153,15 @@ Page Hope Signature (09/12/2026), licence Pexels (gratuite, usage commercial aut
 
 | Emplacement | Fichier | Source |
 |---|---|---|
-| Présentation (photo encadrée) | `sig-intro.webp` | Pexels, photo 3217956 : service de champagne, serviette blanche |
+| Présentation (photo encadrée) | `sig-intro.webp` | Pexels, Ken Mwaura, photo 29006840 : café servi à une cliente |
 | « Pour qui » (grande photo) | `sig-dining.webp` | Pexels, photo 28059305 : table dressée à la bougie |
 | Vignette « Particuliers et familles » | `sig-home.webp` | Pexels, photo 27010261 : intérieur de villa |
-| Vignette « Ambassades et entreprises » | `sig-arrival.webp` | Pexels, photo 8425027 : chauffeur ouvrant la portière |
+| Vignette « Ambassades et entreprises » | `sig-arrival.webp` | Pexels, Pavel Danilyuk, photo 8425056 : homme en costume ouvrant la portière |
 | Vignette « Organisateurs d’événements » | `sig-flowers.webp` | Pexels, photo 41041825 : table de fête fleurie |
 | Carte « Devis confidentiel » | `sig-detail.webp` | Pexels, photo 29775270 : détail de table |
 | Carte « Entièrement sur mesure » | `sig-space.webp` | Pexels, photo 40808025 : salon contemporain |
-| Service « Conciergerie privée » | `sig-private.webp` | Pexels, Ron Lach, photo 8921574 : service à table |
-| Service « Majordome et gouvernante » | `sig-butler.webp` | Pexels, photo 6466478 : mains gantées de blanc |
+| Service « Conciergerie privée » | `sig-private.webp` | Pexels, Ken Mwaura, photo 29006839 : employée présentant un plat sous cloche |
+| Service « Majordome et gouvernante » | `sig-butler.webp` | Pexels, photo 6466478 : main gantée de blanc (recadrée) |
 | Service « Délégations et VIP » | `sig-vip.webp` | Pexels, photo 36377051 : chauffeur devant une berline |
 | Service « Événements privés » | `sig-events.webp` | Pexels, photo 40705387 : table aux bougies dorées |
 
@@ -169,7 +169,7 @@ Page « Qui sommes-nous » (09/12/2026), licence Pexels (gratuite, usage commerc
 
 | Emplacement | Fichier | Source |
 |---|---|---|
-| Bandeau | `about-banner.webp` | Pexels, cottonbro studio, photo 5371676 : concierge en uniforme bleu brodé d’or au comptoir (même série que la photo Conciergerie de l’accueil) |
+| Bandeau | `about-banner.webp` | Pexels, Ono Kosuki, photo 5999900 : femme en blazer beige devant une façade ivoire |
 | « Nous sommes Hope Multiservices » | `about-intro.webp` | Pexels, photo 4868310 : femme faisant la vaisselle dans une cuisine |
 | « Notre engagement qualité » | `about-approach.webp` | Pexels, photo 29006838 : gouvernante faisant un lit |
 
@@ -186,11 +186,39 @@ Page Hope Welcome, « Hôtesses & Services d’accueil » (26/12/2026), licence 
 
 | Emplacement | Fichier | Source |
 |---|---|---|
-| Bandeau, accueil, « Nos services », devis | `hotesses-hero.webp`, `hotesses-960.webp` | Pexels, RDNE Stock project, photo 5778258 : hôtesse en uniforme bleu avec un plateau (fond uni prolongé à gauche, insigne de compagnie aérienne retiré) |
-| Hôtesses en entreprise, offre Entreprises | `hotesses-entreprise.webp` | Pexels, Mads Terkelsen, photo 6300613 : réceptionniste en uniforme à Accra (Ghana) |
+| Bandeau, accueil, « Nos services », devis | `hotesses-hero.webp`, `hotesses-960.webp` | Montage : deux hôtesses en tailleur (Pexels, Pavel Danilyuk, photo 8761682) devant la façade ivoire de la photo 5999900 (Pexels, Ono Kosuki) |
+| Hôtesses en entreprise, offre Entreprises | `hotesses-entreprise.webp` | Pexels, Ken Mwaura, photo 29006843 : fiche remplie au comptoir d’accueil |
 | Hôtesses événementielles | `hotesses-evenement.webp` | Pexels, Pavel Danilyuk, photo 8761679 : femme et homme avec badge à une conférence |
-| Points de passage et espaces publics | `hotesses-passage.webp` | Pexels, RDNE Stock project, photo 5778268 : hôtesse en uniforme bleu (insigne retiré) |
+| Points de passage et espaces publics | `hotesses-passage.webp` | Pexels, Ono Kosuki, photo 5999962 : femme en manteau camel avec badge devant un immeuble |
 | Personnel d’accueil et d’orientation | `hotesses-orientation.webp` | Pexels, Emmy E, photo 2381094 : femme avec une tablette dans un hall |
+
+Autres photos remplacées le 26/12/2026, à la demande du client (davantage de personnes noires et métisses) :
+
+| Emplacement | Fichier | Source |
+|---|---|---|
+| Care & Clean, « Fin de chantier » | `care-chantier.webp` | Pexels, Tima Miroshnichenko, photo 6195115 (licence Pexels) |
+| Tourisme et pack arrivée, remise des clés | `vodun/keys.webp` | Pexels, Thirdman, photo 8470845 (licence Pexels) |
+| Tourisme, forêt sacrée de Kpassè | `vodun/kpasse.webp` | Wikimedia Commons, Rachad Sanoussi, « Une des statues à la Forêt Sacrée de Kpassè », **CC BY-SA 4.0 : crédit obligatoire**, affiché dans les mentions légales |
+
+À remplacer : `care-industriel.webp` porte un filigrane Freepik (droits à vérifier).
+
+Photos ajoutées le 26/12/2026 pour les emplacements encore vides (`app/content/careClean.js`, `app/content/conciergerie.js`). **Les logements et les véhicules sont des illustrations** : à remplacer par les vraies photos de HOPE avant l'ouverture au public. Plaques d'immatriculation effacées.
+
+| Emplacement | Fichier | Source |
+|---|---|---|
+| Care & Clean, « Garde d'enfants » | `care-garde-enfants.webp` | Pexels, photo 7328447 (licence Pexels) |
+| Appartement Fidjrossè Plage | `log-appartement-fidjrosse.webp` | Unsplash, image `photo-1600210492486-724fe5c67fb0` |
+| Duplex Cadjehoun | `log-duplex-cadjehoun.webp` | Unsplash, image `photo-1600566753086-00f18fb6b3ea` |
+| Appartement Ganhi | `log-appartement-ganhi.webp` | Unsplash, image `photo-1522708323590-d24dbb6b0267` |
+| Studio Haie Vive | `log-studio-haie-vive.webp` | Unsplash, image `photo-1502672260266-1c1ef2d93688` |
+| Studio Les Cocotiers | `log-studio-cocotiers.webp` | Unsplash, Aquilion Property, image `photo-1702014862053-946a122b920d` |
+| Toyota Corolla | `veh-toyota-corolla.webp` | Unsplash, Bestami Sarıkaya, image `photo-1623869675781-80aa31012a5a` |
+| Toyota Camry | `veh-toyota-camry.webp` | Unsplash, Kevin Bonilla, image `photo-1621007947382-bb3c3994e3fb` (éclaircie, enseigne effacée) |
+| Toyota Hilux | `veh-toyota-hilux.webp` | Unsplash, image `photo-1759213281196-6c5e463b3021` |
+| Toyota Land Cruiser V8 | `veh-toyota-land-cruiser-v8.webp` | Unsplash, Tim Vegas, image `photo-1650530579355-7ad9d4766043` |
+| Toyota Hiace | `veh-toyota-hiace.webp` | Wikimedia Commons, Ethan Llamas, « Toyota Hiace 3.0 Commuter 2020 », **CC BY-SA 4.0 : crédit obligatoire**, affiché dans les mentions légales |
+
+Image des partages WhatsApp et Facebook : `public/partage-hope-multiservices.png` (logo et signature, 1200 × 630), réglée dans `app/config/site.js` (`url`, `shareImage`). Changer `url` avec le vrai nom de domaine.
 
 Depuis le 11/11/2026, le diaporama montre 4 marques, à la demande du client : Signature, Care & Clean, Conciergerie, Wavigo. Hope Location en est retiré.
 
@@ -287,23 +315,22 @@ Les pages de la version v3 ont été reconstruites dans le design de ce projet. 
 - Informations légales (RCCM, IFU, siège, représentant, déclaration APDP, hébergeur) : `app/config/legal.js`. Tant qu'elles valent `null`, les pages légales affichent « à compléter ».
 - Coordonnées : `app/config/site.js`. Elles sont reprises de v3 et restent **à valider**.
 - Envoi des formulaires : `site.apiBaseUrl`.
-  - Vide : la demande s'ouvre dans WhatsApp.
-  - Renseigné : envoi en JSON sur `/demandes`.
+  - Vide : la messagerie du visiteur s'ouvre avec un e-mail prêt à partir vers l'entreprise.
+  - Renseigné : le serveur enregistre l'envoi (`/requests`, `/applications` avec CV, `/newsletter`) et l'adresse à la boîte mail de l'entreprise.
 - Tarifs : `app/config/pricing.js`.
   - Montants **indicatifs** en FCFA, avec l'équivalent en euros au taux fixe de 655,957.
   - `SHOW_DRAFT_PRICES = false` affiche « Tarif sur demande » partout.
-- Offres d'exemple de v3, sans photo : `SHOW_EXAMPLES` dans `app/content/conciergerie.js`.
+- Offres d'exemple de v3, avec photos d'illustration : `SHOW_EXAMPLES` dans `app/content/conciergerie.js`.
 - Campagne Vodun Days : `app/config/campaign.js` (date de fin).
 
 **Photos fournies le 18/12/2026** (`app/assets/images`, préfixes `care-`, `log-`, `veh-`, `lieu-`).
 
 **Photos encore à fournir.** Les emplacements affichent « Photo à venir » ; l'image se branche dans le fichier de contenu indiqué.
-- Care & Clean : garde d'enfants (`content/careClean.js`).
 - Fiche villa Haie Vive : séjour et chambre (`content/fiches.js`). Piscine et cuisine reçues.
 - Fiche Toyota RAV4 : galerie complète (résidence, profil, intérieur, tableau de bord, coffre, studio).
 - Les 7 photos reçues pour ces galeries font 512 px de large : il faudrait des versions d'au moins 1600 px.
 - Réserver un guide : Pendjari / Tata Somba (`content/guide.js`).
-- Offres d'exemple : 5 logements et 5 véhicules (`content/conciergerie.js`).
+- Offres d'exemple : vraies photos des 5 logements et des 5 véhicules, à la place des illustrations (`content/conciergerie.js`).
 - Plusieurs photos reçues sont petites (236 px) : Hyundai Tucson, Peugeot 3008, Villa Les Oliviers, aide aux seniors, lac Ahémé. Il faudrait des versions d'au moins 1200 px.
 
 **Contenus à valider** : voir les mentions « À VALIDER » dans `app/content` (conditions des fiches, FAQ, avantages du recrutement…). La réponse à « Puis-je postuler à plusieurs postes ? » est attendue ; la question reste masquée d'ici là.

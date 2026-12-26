@@ -5,6 +5,10 @@
  */
 export const site = {
   name: "Hope Multiservices",
+  // Adresse publique du site, sans / final : à changer avec le vrai nom de domaine
+  url: "https://hope-multiservices.vercel.app",
+  // Image des partages WhatsApp et Facebook (dossier public/, 1200 × 630)
+  shareImage: "/partage-hope-multiservices.png",
   // Accroche principale de l'accueil (TDR §1.2)
   headline: "Nous nous occupons de tout.",
   // Promesse (TDR §1.2)
@@ -25,11 +29,11 @@ export const site = {
     responseTime: { fr: "2 h ouvrées", en: "2 business hours" },
   },
   /**
-   * Envoi des formulaires (lib/forms.js).
-   * Vide : la demande s'ouvre dans WhatsApp avec un message récapitulatif.
-   * Renseignée : POST JSON sur `${apiBaseUrl}/demandes` (back-office à venir).
+   * Adresse de l'API (backend/), lue dans le fichier .env du site : VITE_API_URL.
+   * Renseignée : le serveur enregistre les envois et les adresse à la boîte mail de l'entreprise (lib/forms.js).
+   * Vide : la messagerie du visiteur s'ouvre avec un e-mail prêt à partir vers contact.email.
    */
-  apiBaseUrl: "",
+  apiBaseUrl: (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, ""),
   locales: ["fr", "en"],
   defaultLocale: "fr",
 };

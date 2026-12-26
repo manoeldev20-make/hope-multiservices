@@ -1,15 +1,13 @@
 import { LegalPage } from "~/components/pages/LegalPage";
 import { legalPages } from "~/content/legal";
 import { stripLocale } from "~/lib/links";
+import { pageTags } from "~/lib/meta";
 
 export function meta({ location }) {
   const lng = location.pathname.startsWith("/en") ? "en" : "fr";
   const slug = stripLocale(location.pathname).replace(/^\/|\/$/g, "");
   const page = legalPages[lng].pages[slug] ?? legalPages[lng].pages.cgv;
-  return [
-    { title: `${page.title} ${page.highlight} · Hope Multiservices` },
-    { name: "description", content: page.intro },
-  ];
+  return pageTags(`${page.title} ${page.highlight} · Hope Multiservices`, page.intro);
 }
 
 /** Conditions générales de vente (/cgv) et politique de confidentialité (/confidentialite), FR et EN. */

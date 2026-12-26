@@ -1,11 +1,12 @@
 import { useId, useState } from "react";
 import { ArrowRight, Car, Check, ChevronDown, ChevronLeft, ChevronRight, LockKeyhole, MapPin } from "lucide-react";
 import { Link, useParams } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { CatalogueCard } from "~/components/pages/conciergerie/CatalogueCard";
 import { ButtonLink } from "~/components/ui/Button";
-import { Field, Input, SubmitButton } from "~/components/ui/Form";
+import { Consent, Field, FormError, Input, SubmitButton, Trap } from "~/components/ui/Form";
 import { iconFor } from "~/components/ui/icons";
 import { Breadcrumbs, Photo, Section } from "~/components/ui/Page";
 import { euro, fcfa, fcfaWithEuro, priceLabel, SHOW_DRAFT_PRICES, unit } from "~/config/pricing";
@@ -15,8 +16,9 @@ import { ficheLabels, FICHES } from "~/content/fiches";
 import { useSetActionBarMain } from "~/hooks/useActionBar";
 import { tr } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
+import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
-import { formatDate, greeting, submitRequest, todayIso } from "~/lib/forms";
+import { formatDate, greeting, todayIso } from "~/lib/forms";
 import { localePath, whatsappUrl } from "~/lib/links";
 
 /*
@@ -377,24 +379,30 @@ function BookingCard({ fiche, f, L }) {
   const [end, setEnd] = useState("");
   const [withDriver, setWithDriver] = useState(true);
   const [options, setOptions] = useState([]);
-  const [sent, setSent] = useState(false);
+  const [contact, setContact] = useState({ name: "", phone: "" });
+  const request = useRequestForm();
+  const { t } = useTranslation();
+  const setField = (key) => (e) => setContact((v) => ({ ...v, [key]: e.target.value }));
   const toggle = (o) => setOptions((list) => (list.includes(o) ? list.filter((x) => x !== o) : [...list, o]));
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
-    const result = await submitRequest({
-      kind: `conciergerie-${fiche.kind}`,
+    request.send({
+      type: "conciergerie",
+      form: e.currentTarget,
       locale,
-      title: B.waTitle(f.title, fiche.ref),
+      title: B.mailTitle(f.title, fiche.ref),
+      details: [["listing", B.listing, `${f.title} (${L.ref} ${fiche.ref})`]],
       fields: [
-        [f.startLabel, formatDate(start)],
-        [f.endLabel, formatDate(end)],
-        ...(booking.driverChoice ? [[B.formula, withDriver ? B.withDriver : B.withoutDriver]] : []),
-        [B.options, options.map((o) => f.options[o]).join(", ")],
-        [priceLabel("from", locale), `${fcfaWithEuro(booking.price, locale)} ${unit(booking.unit, locale)}`],
+        ["start", f.startLabel, formatDate(start)],
+        ["end", f.endLabel, formatDate(end)],
+        ...(booking.driverChoice ? [["formula", B.formula, withDriver ? B.withDriver : B.withoutDriver]] : []),
+        ["options", B.options, options.map((o) => f.options[o]).join(", ")],
+        ["price", priceLabel("from", locale), `${fcfaWithEuro(booking.price, locale)} ${unit(booking.unit, locale)}`],
+        ["name", t("form.name"), contact.name.trim()],
+        ["phone", t("form.phone"), contact.phone.trim()],
       ],
     });
-    if (result.ok) setSent(true);
   };
 
   return (
@@ -451,15 +459,35 @@ function BookingCard({ fiche, f, L }) {
         </ul>
       </fieldset>
 
-      <SubmitButton className="mt-6 w-full" data-track="booking_submit" data-service={fiche.id}>
+      {site.apiBaseUrl && (
+        <div className="mt-5 grid gap-4">
+          <Field label={t("form.name")} required htmlFor={`${id}-name`}>
+            <Input id={`${id}-name`} required autoComplete="name" value={contact.name} onChange={setField("name")} />
+          </Field>
+          <Field label={t("form.phone")} required htmlFor={`${id}-phone`}>
+            <Input id={`${id}-phone`} type="tel" inputMode="tel" required autoComplete="tel" placeholder="+229 01 00 00 00 00" value={contact.phone} onChange={setField("phone")} />
+          </Field>
+          <Consent />
+          <Trap />
+        </div>
+      )}
+
+      <SubmitButton disabled={request.sending} className="mt-6 w-full" data-track="booking_submit" data-service={fiche.id}>
         {B.submit}
       </SubmitButton>
       <p className="mt-3 text-center text-xs text-muted">{B.note}</p>
-      {sent && (
+      {request.status === "done" && (
         <p role="status" className="mt-4 rounded-xl bg-brand-soft px-4 py-3 text-center text-sm font-medium text-brand">
-          {B.sent}
+          {request.link ? t("form.readyText") : B.sent}{" "}
+          {request.reference && t("form.reference", { reference: request.reference })}
+          {request.link && (
+            <a href={request.link} className="underline underline-offset-4">
+              {t("form.openMail")}
+            </a>
+          )}
         </p>
       )}
+      {request.status === "error" && <FormError {...request} className="mt-4 text-center" />}
       <a
         href={whatsappUrl(site.contact.whatsapp, `${greeting(locale)}${B.questionMessage(f.title, fiche.ref)}`)}
         target="_blank"

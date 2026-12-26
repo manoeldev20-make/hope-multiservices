@@ -5,15 +5,16 @@ import { useTranslation } from "react-i18next";
 
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { ButtonLink } from "~/components/ui/Button";
-import { Consent, Field, FormCard, FormSuccess, Input, Select, SubmitButton, Textarea } from "~/components/ui/Form";
+import { Consent, Field, FormCard, FormError, FormSuccess, Input, Select, SubmitButton, Textarea, Trap } from "~/components/ui/Form";
 import { iconFor } from "~/components/ui/icons";
 import { Heading, PageHero, Photo, scrollToId, Section } from "~/components/ui/Page";
 import { site } from "~/config/site";
 import { hostessImages, hostessPlans, hostessServices, hotesses } from "~/content/hotesses";
 import { useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
+import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
-import { formatDate, greeting, isValidPhone, submitRequest, todayIso } from "~/lib/forms";
+import { formatDate, greeting, isValidPhone, todayIso } from "~/lib/forms";
 import { localePath, whatsappUrl } from "~/lib/links";
 
 /*
@@ -56,7 +57,9 @@ export default function HotessesPage() {
         text={c.hero.text}
         image={hostessImages.hero}
         imageAlt={c.hero.alt}
-        imagePosition="72% 20%"
+        imagePosition="100% 20%"
+        imageClassName="max-lg:origin-[100%_20%] max-lg:scale-[1.35] lg:max-[1150px]:translate-x-[10%]"
+        shortFade
         badge={{ icon: Repeat, ...c.hero.badge }}
         trust={c.hero.trust.map((label, i) => ({ label, icon: TRUST_ICONS[i] }))}
         actions={
@@ -215,14 +218,13 @@ function QuoteSection({ c, services, pick }) {
   const firstRef = useRef(null);
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | done | error
-  const [link, setLink] = useState("");
+  const { reset, ...request } = useRequestForm();
   const f = c.fields;
 
   // Reprend la prestation ou la formule choisie avec un bouton de la page, puis place le curseur
   useEffect(() => {
     if (!pick.tick) return;
-    setStatus("idle");
+    reset();
     setValues((v) => ({ ...v, service: pick.service || v.service, plan: pick.plan || v.plan }));
     if (pick.service) setErrors((er) => ({ ...er, service: undefined }));
     const timer = setTimeout(() => firstRef.current?.focus({ preventScroll: true }), 500);
@@ -236,7 +238,7 @@ function QuoteSection({ c, services, pick }) {
   const oneOff = values.plan === "ponctuelle";
   const field = (key) => ({ id: `${id}-${key}`, value: values[key], onChange: set(key), error: errors[key] });
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
     const er = {};
     if (!values.service) er.service = c.errors.service;
@@ -250,27 +252,25 @@ function QuoteSection({ c, services, pick }) {
       document.getElementById(`${id}-${Object.keys(er)[0]}`)?.focus();
       return;
     }
-    setStatus("sending");
-    const result = await submitRequest({
-      kind: "hotesses-accueil",
+    request.send({
+      type: "hotesses-accueil",
+      form: e.currentTarget,
       locale,
-      title: c.waTitle,
+      title: c.mailTitle,
       fields: [
-        [f.service, services[values.service]?.title ?? f.several],
-        [f.plan, c.plans[values.plan]],
-        [f.count, values.count],
-        [f.place, values.place.trim()],
-        [f.start, formatDate(values.start)],
-        [f.end, oneOff ? formatDate(values.end) : ""],
-        [f.company, values.company.trim()],
-        [f.name, values.name.trim()],
-        [f.phone, values.phone.trim()],
-        [f.email, values.email.trim()],
-        [f.message, values.message.trim()],
+        ["service", f.service, services[values.service]?.title ?? f.several],
+        ["plan", f.plan, c.plans[values.plan]],
+        ["count", f.count, values.count],
+        ["place", f.place, values.place.trim()],
+        ["start", f.start, formatDate(values.start)],
+        ["end", f.end, oneOff ? formatDate(values.end) : ""],
+        ["company", f.company, values.company.trim()],
+        ["name", f.name, values.name.trim()],
+        ["phone", f.phone, values.phone.trim()],
+        ["email", f.email, values.email.trim()],
+        ["message", f.message, values.message.trim()],
       ],
     });
-    setLink(result.link ?? "");
-    setStatus(result.ok ? "done" : "error");
   };
 
   return (
@@ -290,14 +290,15 @@ function QuoteSection({ c, services, pick }) {
           </ul>
         </div>
 
-        {status === "done" ? (
+        {request.status === "done" ? (
           <FormSuccess
             title={c.success.title}
             text={c.success.text}
-            link={link}
+            link={request.link}
+            reference={request.reference}
             onReset={() => {
               setValues(EMPTY);
-              setStatus("idle");
+              reset();
             }}
           />
         ) : (
@@ -372,18 +373,14 @@ function QuoteSection({ c, services, pick }) {
                 <Textarea id={`${id}-message`} rows={3} placeholder={f.messagePlaceholder} value={values.message} onChange={set("message")} />
               </Field>
 
+              <Trap />
               <Consent id={`${id}-consent`} error={errors.consent} className="sm:col-span-2" />
               <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-5">
-                <SubmitButton disabled={status === "sending"} data-track="quote_submit" data-service="hotesses-accueil">
+                <SubmitButton disabled={request.sending} data-track="quote_submit" data-service="hotesses-accueil">
                   {c.submit}
                 </SubmitButton>
-                {!site.apiBaseUrl && <p className="text-xs leading-relaxed text-muted">{c.note}</p>}
               </div>
-              {status === "error" && (
-                <p role="alert" className="text-sm text-red-700 sm:col-span-2">
-                  {t("form.error")}
-                </p>
-              )}
+              {request.status === "error" && <FormError {...request} className="sm:col-span-2" />}
             </form>
           </FormCard>
         )}

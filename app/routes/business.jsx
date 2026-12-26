@@ -9,14 +9,12 @@ import {
 } from "~/components/sections/BusinessPageSections";
 import { PartnersMarquee } from "~/components/sections/PartnersMarquee";
 import { i18nInstances } from "~/i18n";
+import { pageTags } from "~/lib/meta";
 
 export function meta({ location }) {
   const lng = location.pathname.startsWith("/en") ? "en" : "fr";
   const t = i18nInstances[lng].t;
-  return [
-    { title: t("meta.businessTitle") },
-    { name: "description", content: t("meta.businessDescription") },
-  ];
+  return pageTags(t("meta.businessTitle"), t("meta.businessDescription"));
 }
 
 const EMPTY = {
@@ -44,7 +42,7 @@ export default function Business() {
       <BusinessWhy />
       <BusinessSteps />
       <PartnersMarquee />
-      <BusinessQuoteForm values={values} setValues={setValues} />
+      <BusinessQuoteForm values={values} setValues={setValues} onReset={() => setValues(EMPTY)} />
     </>
   );
 }

@@ -33,9 +33,8 @@ const fr = {
     highlight: "Hope Multiservices.",
     text: "Vous avez le sens du service ? Postulez en 2 minutes, avec ou sans CV, et rejoignez un cadre professionnel, formateur et structuré.",
     cta: "Voir les postes",
-    whatsapp: "Postuler par WhatsApp",
     trust: ["Contrats déclarés", "Insertion rapide", "Formation continue"],
-    alt: "Équipe d'intervenants Hope Multiservices en tenue de travail",
+    alt: "Deux agents en salopette rouge, prêts à intervenir",
     badge: { title: "Formation d'intégration", text: "Tenue et équipements fournis" },
   },
   why: {
@@ -72,7 +71,7 @@ const fr = {
     highlight: "le recrutement ?",
     text: "Un parcours clair, respectueux et rapide, en 4 étapes.",
     steps: [
-      { icon: "MessageSquareText", title: "Vous postulez", text: "En ligne avec le formulaire, ou en 2 minutes par WhatsApp." },
+      { icon: "MessageSquareText", title: "Vous postulez", text: "En ligne avec le formulaire, en 2 minutes, avec ou sans CV." },
       { icon: "PhoneCall", title: "Nous vous contactons", text: "Un premier échange et un rendez-vous, en général sous 48 à 72 h." },
       { icon: "UserCheck", title: "Entretien et vérification", text: "Une rencontre dans nos locaux de Cotonou et la vérification des pièces." },
       { icon: "GraduationCap", title: "Formation d'intégration", text: "Remise de la tenue Hope, signature du contrat et formation pratique." },
@@ -104,9 +103,7 @@ const fr = {
     eyebrow: "Candidature",
     title: "Envoyez votre",
     highlight: "candidature.",
-    text: "Remplissez simplement le formulaire. Si vous préférez, notre équipe est aussi disponible sur WhatsApp.",
-    whatsapp: "Postuler directement sur WhatsApp",
-    whatsappHint: "Message prêt à envoyer : « Bonjour, je souhaite postuler… »",
+    text: "Remplissez simplement le formulaire. Votre candidature arrive directement à notre équipe recrutement.",
     privacy: "Vous pouvez demander la suppression de votre candidature à tout moment, par e-mail ou par WhatsApp.",
     selected: "Poste choisi",
     none: "Aucun poste choisi",
@@ -145,10 +142,10 @@ const fr = {
     submit: "Envoyer ma candidature",
     note: "Votre candidature n'est consultée que par notre équipe recrutement.",
     chooseOne: "Choisissez au moins une option.",
-    sentWithCv: "Votre candidature est prête dans WhatsApp : joignez-y votre CV avant d'envoyer.",
+    mailWithCv: "Joignez votre CV à l'e-mail qui vient de s'ouvrir, puis appuyez sur « Envoyer ».",
     sent: "Votre candidature a bien été transmise. Notre équipe vous contacte.",
-    labels: { role: "Poste", notSet: "Non précisé", experience: "Expérience", days: "Jours disponibles", hours: "Horaires", languages: "Langues", licence: "Permis", licenceSince: "Permis depuis", cv: "CV", cvSent: (name) => `${name} (je vous l'envoie sur WhatsApp)`, noCv: "Pas de CV" },
-    waTitle: "je souhaite postuler",
+    labels: { role: "Poste", notSet: "Non précisé", experience: "Expérience", availability: "Disponibilités", languages: "Langues", licence: "Permis", licenceSince: "Permis depuis", cv: "CV", cvToAttach: (name) => `${name} (en pièce jointe)`, noCv: "Pas de CV" },
+    mailTitle: "je souhaite postuler",
   },
   faq: {
     eyebrow: "Questions fréquentes",
@@ -156,7 +153,7 @@ const fr = {
     highlight: "de postuler.",
     items: [
       { q: "Dois-je avoir un CV ?", a: "Non, le CV est facultatif. Nous évaluons avant tout votre sérieux, votre ponctualité, votre état d'esprit et votre envie d'apprendre, lors de l'entretien." },
-      { q: "Puis-je postuler directement par WhatsApp ?", a: "Oui. Utilisez le bouton « Postuler directement sur WhatsApp » : le message est prêt à envoyer." },
+      { q: "Puis-je postuler directement par WhatsApp ?", a: "Non, les candidatures passent par le formulaire de cette page : il prend 2 minutes et vous pouvez y joindre votre CV. WhatsApp reste ouvert pour vos questions." },
       { q: "Combien de temps pour avoir une réponse ?", a: "Notre équipe vous contacte en général sous 48 à 72 h." },
       { q: "Puis-je postuler à plusieurs postes à la fois ?", a: null },
       { q: "Le recrutement ou la formation sont-ils payants ?", a: "Non. Hope Multiservices ne demande jamais d'argent pour un recrutement ou une formation." },
@@ -170,7 +167,7 @@ const fr = {
     cta: "Voir les postes",
     whatsapp: "Poser une question sur WhatsApp",
   },
-  whatsappMessage: "je souhaite postuler chez Hope Multiservices.",
+  whatsappMessage: "j'ai une question sur le recrutement chez Hope Multiservices.",
 };
 
 const en = {
@@ -186,9 +183,8 @@ const en = {
     highlight: "Hope Multiservices teams.",
     text: "Do you have a sense of service? Apply in 2 minutes, with or without a CV, and join a professional, supportive and well-organised workplace.",
     cta: "See the jobs",
-    whatsapp: "Apply on WhatsApp",
     trust: ["Declared contracts", "Fast onboarding", "Ongoing training"],
-    alt: "Team of Hope Multiservices staff in work uniforms",
+    alt: "Two staff members in red overalls, ready to start",
     badge: { title: "Onboarding training", text: "Uniform and equipment provided" },
   },
   why: {
@@ -225,7 +221,7 @@ const en = {
     highlight: "recruitment work?",
     text: "A clear, respectful and quick process, in 4 steps.",
     steps: [
-      { icon: "MessageSquareText", title: "You apply", text: "Online with the form, or in 2 minutes on WhatsApp." },
+      { icon: "MessageSquareText", title: "You apply", text: "Online with the form, in 2 minutes, with or without a CV." },
       { icon: "PhoneCall", title: "We contact you", text: "A first chat and an appointment, usually within 48 to 72 hours." },
       { icon: "UserCheck", title: "Interview and checks", text: "A meeting at our Cotonou office and a check of your documents." },
       { icon: "GraduationCap", title: "Onboarding training", text: "Your Hope uniform, your contract and hands-on training." },
@@ -257,9 +253,7 @@ const en = {
     eyebrow: "Application",
     title: "Send your",
     highlight: "application.",
-    text: "Just fill in the form. If you prefer, our team is also available on WhatsApp.",
-    whatsapp: "Apply directly on WhatsApp",
-    whatsappHint: "Ready-to-send message: \"Hello, I would like to apply…\"",
+    text: "Just fill in the form. Your application goes straight to our recruitment team.",
     privacy: "You can ask for your application to be deleted at any time, by email or WhatsApp.",
     selected: "Chosen position",
     none: "No position chosen",
@@ -298,10 +292,10 @@ const en = {
     submit: "Send my application",
     note: "Your application is only seen by our recruitment team.",
     chooseOne: "Please choose at least one option.",
-    sentWithCv: "Your application is ready in WhatsApp: attach your CV before sending.",
+    mailWithCv: "Attach your CV to the email that has just opened, then press \"Send\".",
     sent: "Your application has been sent. Our team will contact you.",
-    labels: { role: "Position", notSet: "Not specified", experience: "Experience", days: "Days available", hours: "Hours", languages: "Languages", licence: "Licence", licenceSince: "Licence held for", cv: "CV", cvSent: (name) => `${name} (I'll send it to you on WhatsApp)`, noCv: "No CV" },
-    waTitle: "I would like to apply",
+    labels: { role: "Position", notSet: "Not specified", experience: "Experience", availability: "Availability", languages: "Languages", licence: "Licence", licenceSince: "Licence held for", cv: "CV", cvToAttach: (name) => `${name} (attached)`, noCv: "No CV" },
+    mailTitle: "I would like to apply",
   },
   faq: {
     eyebrow: "Frequently asked questions",
@@ -309,7 +303,7 @@ const en = {
     highlight: "you apply.",
     items: [
       { q: "Do I need a CV?", a: "No, a CV is optional. Above all, we assess your reliability, punctuality, attitude and willingness to learn during the interview." },
-      { q: "Can I apply directly on WhatsApp?", a: "Yes. Use the \"Apply directly on WhatsApp\" button: the message is ready to send." },
+      { q: "Can I apply directly on WhatsApp?", a: "No, applications go through the form on this page: it takes 2 minutes and you can attach your CV. WhatsApp is still open for your questions." },
       { q: "How long until I hear back?", a: "Our team usually contacts you within 48 to 72 hours." },
       { q: "Can I apply for several positions at once?", a: null },
       { q: "Do I have to pay for recruitment or training?", a: "No. Hope Multiservices never asks for money for recruitment or training." },
@@ -323,7 +317,7 @@ const en = {
     cta: "See the jobs",
     whatsapp: "Ask a question on WhatsApp",
   },
-  whatsappMessage: "I would like to apply to Hope Multiservices.",
+  whatsappMessage: "I have a question about recruitment at Hope Multiservices.",
 };
 
 export const careers = { fr, en };

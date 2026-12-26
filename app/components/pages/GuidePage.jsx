@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router";
 import { CalendarDays, Car, Check, ChevronLeft, ChevronRight, Clock, Info, LockKeyhole, Minus, Plus, X } from "lucide-react";
 
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
-import { Field, FormSuccess, Input, SubmitButton } from "~/components/ui/Form";
+import { Field, FormError, FormSuccess, Input, SubmitButton, Trap } from "~/components/ui/Form";
 import { Breadcrumbs, PhotoSoon } from "~/components/ui/Page";
 import { site } from "~/config/site";
 import { BUILD_TIME, festivalDays } from "~/config/tourism";
@@ -12,8 +12,9 @@ import { GUIDE_PLACES, guideContent } from "~/content/guide";
 import { useSetActionBarMain } from "~/hooks/useActionBar";
 import { useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
+import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
-import { greeting, submitRequest } from "~/lib/forms";
+import { greeting } from "~/lib/forms";
 import { whatsappUrl } from "~/lib/links";
 
 /*
@@ -70,8 +71,7 @@ export default function GuidePage() {
     setDays([dateParam]);
     setView({ y: Number(dateParam.slice(0, 4)), m: Number(dateParam.slice(5, 7)) - 1 });
   }, [dateParam]);
-  const [status, setStatus] = useState("idle");
-  const [link, setLink] = useState("");
+  const request = useRequestForm();
 
   const togglePlace = (pid) => setPlaces((list) => (list.includes(pid) ? list.filter((p) => p !== pid) : [...list, pid]));
   const dayLabel = (iso) => {
@@ -107,7 +107,7 @@ export default function GuidePage() {
   const slotSummary = duration === "demi-journee" ? c.duration.slots[slot] : duration === "journee" ? c.duration.fullDay : c.duration.multi;
   const set = (key) => (e) => setContact((v) => ({ ...v, [key]: e.target.value }));
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
     if (days.length === 0) {
       setDateError(true);
@@ -120,28 +120,26 @@ export default function GuidePage() {
       return;
     }
     setPhoneError(false);
-    setStatus("sending");
     const L = c.labels;
-    const result = await submitRequest({
-      kind: "guide-tourisme",
+    request.send({
+      type: "tourisme",
+      form: e.currentTarget,
       locale,
-      title: c.waTitle,
+      title: c.mailTitle,
       fields: [
-        [L.duration, c.duration.options[duration].summary],
-        [L.slot, slotSummary],
-        [L.date, datesText],
-        [L.places, [...places.map((p) => c.places.items[p].full), customPlace.trim()].filter(Boolean).join(", ")],
-        [L.people, String(travelers)],
-        [L.language, language],
-        [L.driver, withDriver ? L.yes : L.no],
-        [L.name, contact.name],
-        [L.phone, contact.phone],
-        [L.email, contact.email],
-        [L.wish, contact.message],
+        ["duration", L.duration, c.duration.options[duration].summary],
+        ["slot", L.slot, slotSummary],
+        ["dates", L.date, datesText],
+        ["places", L.places, [...places.map((p) => c.places.items[p].full), customPlace.trim()].filter(Boolean).join(", ")],
+        ["people", L.people, String(travelers)],
+        ["language", L.language, language],
+        ["driver", L.driver, withDriver ? L.yes : L.no],
+        ["name", L.name, contact.name],
+        ["phone", L.phone, contact.phone],
+        ["email", L.email, contact.email],
+        ["message", L.wish, contact.message],
       ],
     });
-    setLink(result.link ?? "");
-    setStatus(result.ok ? "done" : "error");
   };
 
   return (
@@ -345,8 +343,8 @@ export default function GuidePage() {
 
               {/* 4. Contact */}
               <Step n={4} id="guide-contact" title={c.contact.title} note={c.contact.note} className="max-lg:order-2">
-                {status === "done" ? (
-                  <FormSuccess title={c.contact.sentTitle} text={c.contact.sentText} link={link} onReset={() => setStatus("idle")} />
+                {request.status === "done" ? (
+                  <FormSuccess title={c.contact.sentTitle} text={c.contact.sentText} link={request.link} reference={request.reference} onReset={request.reset} />
                 ) : (
                   <>
                     <div className="grid gap-4 sm:grid-cols-2">
@@ -411,9 +409,11 @@ export default function GuidePage() {
                         <input type="checkbox" required className="mt-1 size-4 shrink-0 accent-[#013183]" />
                         <span>{c.contact.consent}</span>
                       </label>
-                      <SubmitButton disabled={status === "sending"} className="sm:col-span-2" data-track="guide_submit">
+                      <Trap />
+                      <SubmitButton disabled={request.sending} className="sm:col-span-2" data-track="guide_submit">
                         {c.contact.submit}
                       </SubmitButton>
+                      {request.status === "error" && <FormError {...request} className="sm:col-span-2" />}
                     </form>
                   </>
                 )}

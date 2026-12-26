@@ -108,6 +108,7 @@ export function Eyebrow({ children, dark = false, line = true, className }) {
  * texte à gauche sur fond blanc cassé, photo fondue à droite (ordinateur),
  * photo en carte sous le texte (mobile).
  * - title / highlight : titre sur deux lignes, la seconde en bleu
+ * - shortFade : fondu plus court, quand le sujet de la photo est près du texte
  * - actions : boutons ; trust : [{ icon, label }] ; badge : carte flottante sur la photo
  */
 export function PageHero({
@@ -120,6 +121,8 @@ export function PageHero({
   image,
   imageAlt = "",
   imagePosition = "center",
+  imageClassName,
+  shortFade = false,
   actions,
   note,
   trust,
@@ -189,14 +192,19 @@ export function PageHero({
               alt={imageAlt}
               fetchPriority="high"
               style={{ objectPosition: imagePosition }}
-              className="size-full object-cover motion-safe:animate-hero-zoom"
+              className={cx("size-full object-cover motion-safe:animate-hero-zoom", imageClassName)}
             />
           ) : (
             <PhotoSoon />
           )}
           <div
             aria-hidden="true"
-            className="absolute inset-0 hidden bg-[linear-gradient(90deg,#f2f2ef_0%,#f2f2ef_16%,rgba(242,242,239,0.88)_34%,rgba(242,242,239,0)_62%)] lg:block"
+            className={cx(
+              "absolute inset-0 hidden lg:block",
+              shortFade
+                ? "bg-[linear-gradient(90deg,#f2f2ef_0%,#f2f2ef_10%,rgba(242,242,239,0.85)_20%,rgba(242,242,239,0)_40%)]"
+                : "bg-[linear-gradient(90deg,#f2f2ef_0%,#f2f2ef_16%,rgba(242,242,239,0.88)_34%,rgba(242,242,239,0)_62%)]",
+            )}
           />
           {badge && (
             <figcaption className="absolute right-3 bottom-3 z-20 flex items-center gap-3 rounded-2xl bg-white/92 py-3 pr-5 pl-3 shadow-[0_12px_32px_-12px_rgba(1,49,131,0.35)] backdrop-blur-md lg:right-8 lg:bottom-8">

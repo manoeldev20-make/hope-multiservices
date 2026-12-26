@@ -41,7 +41,7 @@ const fr = {
     cta: "Demander un devis",
     whatsapp: "Écrire sur WhatsApp",
     whatsappMessage: "je souhaite des informations sur Hope Welcome (hôtesses et services d'accueil)",
-    alt: "Hôtesse d'accueil souriante en uniforme bleu, un plateau à la main",
+    alt: "Deux hôtesses d'accueil souriantes, en tailleur, badge autour du cou",
     badge: { title: "Ponctuel ou permanent", text: "Selon vos besoins" },
     trust: ["Profils sélectionnés", "Formés à l'accueil", "Relation client"],
   },
@@ -59,7 +59,7 @@ const fr = {
           "Information et accompagnement des clients",
           "Gestion des espaces de réception",
         ],
-        alt: "Hôtesse en uniforme à son poste, à la réception",
+        alt: "Hôtesse et visiteuse remplissant une fiche au comptoir d'accueil",
       },
       evenement: {
         title: "Hôtesses événementielles",
@@ -81,7 +81,7 @@ const fr = {
           "Gares, terminaux et espaces de transport",
           "Points d'information et espaces d'accueil du public",
         ],
-        alt: "Hôtesse en uniforme bleu et gants blancs, le regard au loin",
+        alt: "Hôtesse en manteau camel, badge autour du cou, devant un immeuble moderne",
       },
       orientation: {
         title: "Personnel d'accueil et d'orientation",
@@ -132,8 +132,7 @@ const fr = {
     plans: { ponctuelle: "Ponctuelle", permanente: "Permanente" },
     errors: { service: "Choisissez une prestation.", end: "La date de fin doit suivre la date de début." },
     submit: "Envoyer ma demande",
-    note: "Votre demande s'ouvre dans WhatsApp, prête à envoyer.",
-    waTitle: "je souhaite un devis Hope Welcome (hôtesses et services d'accueil)",
+    mailTitle: "je souhaite un devis Hope Welcome (hôtesses et services d'accueil)",
     success: { title: "Demande bien reçue", text: "Nous vous répondons sous 2 h ouvrées." },
   },
   more: [
@@ -157,7 +156,7 @@ const en = {
     cta: "Request a quote",
     whatsapp: "Chat on WhatsApp",
     whatsappMessage: "I would like some information about Hope Welcome (hostess and reception services)",
-    alt: "Smiling hostess in a blue uniform holding a tray",
+    alt: "Two smiling hostesses in tailored jackets, wearing name badges",
     badge: { title: "One-off or permanent", text: "According to your needs" },
     trust: ["Selected profiles", "Trained in reception", "Customer relations"],
   },
@@ -175,7 +174,7 @@ const en = {
           "Informing and assisting customers",
           "Managing reception areas",
         ],
-        alt: "Hostess in uniform at the reception desk",
+        alt: "Hostess and visitor filling in a form at the reception desk",
       },
       evenement: {
         title: "Event hostesses",
@@ -197,7 +196,7 @@ const en = {
           "Stations, terminals and transport hubs",
           "Information points and public reception areas",
         ],
-        alt: "Hostess in a blue uniform and white gloves looking into the distance",
+        alt: "Hostess in a camel coat, wearing a name badge, outside a modern building",
       },
       orientation: {
         title: "Reception and guidance staff",
@@ -248,8 +247,7 @@ const en = {
     plans: { ponctuelle: "One-off", permanente: "Permanent" },
     errors: { service: "Choose a service.", end: "The end date must be after the start date." },
     submit: "Send my request",
-    note: "Your request opens in WhatsApp, ready to send.",
-    waTitle: "I would like a Hope Welcome quote (hostess and reception services)",
+    mailTitle: "I would like a Hope Welcome quote (hostess and reception services)",
     success: { title: "Request received", text: "We reply within 2 business hours." },
   },
   more: [

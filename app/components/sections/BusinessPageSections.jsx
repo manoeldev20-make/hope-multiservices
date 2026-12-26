@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Wrench,
 } from "lucide-react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import cleaningImage from "~/assets/images/b2b-cleaning.webp";
@@ -21,11 +22,13 @@ import heroImage from "~/assets/images/b2b-hero.webp";
 import hostessImage from "~/assets/images/hotesses-entreprise.webp";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { ButtonLink } from "~/components/ui/Button";
+import { Consent, Field, FormCard, FormError, FormSuccess, Input, Select, SubmitButton, Textarea, Trap } from "~/components/ui/Form";
 import { SectionHeading } from "~/components/ui/SectionHeading";
 import { getBrand } from "~/config/brands";
 import { site } from "~/config/site";
 import { useLocale } from "~/hooks/useLocale";
-import { cx } from "~/lib/cx";
+import { useRequestForm } from "~/hooks/useRequestForm";
+import { isValidPhone } from "~/lib/forms";
 import { localePath, whatsappUrl } from "~/lib/links";
 
 /*
@@ -319,45 +322,44 @@ export function BusinessSteps() {
   );
 }
 
-/* ───────────── 5. Formulaire de devis entreprise (vers WhatsApp) ───────────── */
+/* ───────────── 5. Formulaire de devis entreprise ───────────── */
 
-const fieldClass =
-  "w-full rounded-xl border border-line bg-brand-soft/60 px-4 text-[15px] text-ink transition-colors focus:border-brand focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand/40";
-
-function Field({ label, required, className, children }) {
-  return (
-    <label className={cx("block", className)}>
-      <span className="mb-1.5 block text-sm font-medium text-ink">
-        {label}
-        {required && <span className="text-gold-dark"> *</span>}
-      </span>
-      {children}
-    </label>
-  );
-}
-
-export function BusinessQuoteForm({ values, setValues }) {
+export function BusinessQuoteForm({ values, setValues, onReset }) {
   const { t } = useTranslation();
-  const set = (key) => (event) => setValues((v) => ({ ...v, [key]: event.target.value }));
+  const locale = useLocale();
+  const id = useId();
+  const [phoneError, setPhoneError] = useState("");
+  const request = useRequestForm();
   const offers = OFFERS.map(({ key }) => t(`b2b.offers.items.${key}.title`));
+
+  const field = (key) => ({
+    id: `${id}-${key}`,
+    value: values[key],
+    onChange: (event) => setValues((v) => ({ ...v, [key]: event.target.value })),
+  });
+  const label = (key) => ({ label: t(`b2b.form.${key}`), htmlFor: `${id}-${key}` });
 
   const onSubmit = (event) => {
     event.preventDefault();
-    const lines = Object.entries(values)
-      .filter(([, value]) => value.trim())
-      .map(([key, value]) => `${t(`b2b.form.labels.${key}`)} : ${value.trim()}`);
-    const message = [t("b2b.form.messageIntro"), "", ...lines].join("\n");
-    window.open(whatsappUrl(site.contact.whatsapp, message), "_blank", "noopener,noreferrer");
+    if (!isValidPhone(values.phone)) {
+      setPhoneError(t("form.phoneInvalid"));
+      document.getElementById(`${id}-phone`)?.focus();
+      return;
+    }
+    setPhoneError("");
+    request.send({
+      type: "entreprise",
+      form: event.currentTarget,
+      locale,
+      title: t("b2b.form.mailTitle"),
+      fields: Object.entries(values).map(([key, value]) => [key, t(`b2b.form.labels.${key}`), value.trim()]),
+    });
   };
-
-  const input = (key, props = {}) => (
-    <input value={values[key]} onChange={set(key)} className={cx(fieldClass, "h-12")} {...props} />
-  );
 
   return (
     <section id={FORM_ID} aria-labelledby="b2b-form-title" className="scroll-mt-24 px-1 py-1">
       <div className="rounded-[28px] bg-white px-4 py-16 sm:px-8 sm:py-20 xl:rounded-[34px]">
-        <div className="mx-auto max-w-4xl rounded-3xl bg-gold-soft/60 p-6 shadow-[0_24px_60px_-30px_rgba(1,49,131,0.3)] ring-1 ring-gold/20 sm:p-10 lg:p-12">
+        <FormCard className="mx-auto max-w-4xl">
           <p className="text-xs font-bold tracking-[0.22em] text-gold-dark uppercase">
             {t("b2b.form.eyebrow")}
           </p>
@@ -371,99 +373,76 @@ export function BusinessQuoteForm({ values, setValues }) {
             {t("b2b.form.text")}
           </p>
 
-          <form onSubmit={onSubmit} className="mt-8 grid gap-4 sm:grid-cols-2">
-            <Field label={t("b2b.form.company")} required>
-              {input("company", { type: "text", required: true, autoComplete: "organization" })}
-            </Field>
-            <Field label={t("b2b.form.name")} required>
-              {input("name", { type: "text", required: true, autoComplete: "name" })}
-            </Field>
-            <Field label={t("b2b.form.phone")} required>
-              {input("phone", {
-                type: "tel",
-                required: true,
-                autoComplete: "tel",
-                inputMode: "tel",
-              })}
-            </Field>
-            <Field label={t("b2b.form.email")}>
-              {input("email", { type: "email", autoComplete: "email" })}
-            </Field>
-            <Field label={t("b2b.form.service")} required>
-              <select
-                required
-                value={values.service}
-                onChange={set("service")}
-                className={cx(fieldClass, "h-12 pr-10")}
-              >
-                <option value="" disabled>
-                  {t("b2b.form.servicePlaceholder")}
-                </option>
-                {offers.map((offer) => (
-                  <option key={offer} value={offer}>
-                    {offer}
-                  </option>
-                ))}
-                <option value={t("b2b.form.several")}>{t("b2b.form.several")}</option>
-              </select>
-            </Field>
-            <Field label={t("b2b.form.surface")}>
-              {input("surface", { type: "number", min: 0, inputMode: "numeric" })}
-            </Field>
-            <Field label={t("b2b.form.frequency")}>
-              <select
-                value={values.frequency}
-                onChange={set("frequency")}
-                className={cx(fieldClass, "h-12 pr-10")}
-              >
-                <option value="">—</option>
-                {t("b2b.form.frequencies", { returnObjects: true }).map((f) => (
-                  <option key={f} value={f}>
-                    {f}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field label={t("b2b.form.city")}>
-              {input("city", { type: "text", autoComplete: "address-level2" })}
-            </Field>
-            <Field label={t("b2b.form.message")} className="sm:col-span-2">
-              <textarea
-                rows={5}
-                value={values.message}
-                onChange={set("message")}
-                className={cx(fieldClass, "resize-y py-3")}
+          {request.status === "done" ? (
+            <div className="mt-8">
+              <FormSuccess
+                link={request.link}
+                reference={request.reference}
+                onReset={() => {
+                  onReset();
+                  request.reset();
+                }}
               />
-            </Field>
-
-            <label className="flex items-start gap-3 text-sm leading-relaxed text-muted sm:col-span-2">
-              <input type="checkbox" required className="mt-1 size-4 shrink-0 accent-[#013183]" />
-              <span>{t("b2b.form.consent")}</span>
-            </label>
-
-            <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-5">
-              <button
-                type="submit"
-                data-track="quote_click"
-                data-service="b2b-form"
-                className="group inline-flex shrink-0 items-center justify-between gap-4 self-start rounded-full bg-brand py-1.5 pr-1.5 pl-6 text-[15px] font-semibold whitespace-nowrap text-white shadow-[0_10px_24px_-12px_rgba(1,49,131,0.6)] transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              >
-                <span className="flex items-center gap-2.5">
-                  <WhatsAppIcon className="size-5" />
-                  {t("b2b.form.submit")}
-                </span>
-                <span className="grid size-10 place-items-center rounded-full bg-white text-brand">
-                  <ArrowUpRight
-                    className="size-[18px] transition-transform duration-300 group-hover:rotate-45"
-                    strokeWidth={2.25}
-                    aria-hidden="true"
-                  />
-                </span>
-              </button>
-              <p className="text-xs leading-relaxed text-muted">{t("b2b.form.note")}</p>
             </div>
-          </form>
-        </div>
+          ) : (
+            <form onSubmit={onSubmit} className="mt-8 grid gap-4 sm:grid-cols-2">
+              <Field {...label("company")} required>
+                <Input {...field("company")} required autoComplete="organization" />
+              </Field>
+              <Field {...label("name")} required>
+                <Input {...field("name")} required autoComplete="name" />
+              </Field>
+              <Field {...label("phone")} required error={phoneError}>
+                <Input {...field("phone")} type="tel" inputMode="tel" required autoComplete="tel" error={phoneError} />
+              </Field>
+              <Field {...label("email")}>
+                <Input {...field("email")} type="email" autoComplete="email" />
+              </Field>
+              <Field {...label("service")} required>
+                <Select {...field("service")} required>
+                  <option value="" disabled>
+                    {t("b2b.form.servicePlaceholder")}
+                  </option>
+                  {offers.map((offer) => (
+                    <option key={offer} value={offer}>
+                      {offer}
+                    </option>
+                  ))}
+                  <option value={t("b2b.form.several")}>{t("b2b.form.several")}</option>
+                </Select>
+              </Field>
+              <Field {...label("surface")}>
+                <Input {...field("surface")} type="number" min={0} inputMode="numeric" />
+              </Field>
+              <Field {...label("frequency")}>
+                <Select {...field("frequency")}>
+                  <option value="">—</option>
+                  {t("b2b.form.frequencies", { returnObjects: true }).map((f) => (
+                    <option key={f} value={f}>
+                      {f}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <Field {...label("city")}>
+                <Input {...field("city")} autoComplete="address-level2" />
+              </Field>
+              <Field {...label("message")} className="sm:col-span-2">
+                <Textarea {...field("message")} rows={5} />
+              </Field>
+
+              <Trap />
+              <Consent className="sm:col-span-2">{t("b2b.form.consent")}</Consent>
+
+              <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-5">
+                <SubmitButton disabled={request.sending} className="whitespace-nowrap" data-track="quote_click" data-service="b2b-form">
+                  {t("b2b.form.submit")}
+                </SubmitButton>
+              </div>
+              {request.status === "error" && <FormError {...request} className="sm:col-span-2" />}
+            </form>
+          )}
+        </FormCard>
       </div>
     </section>
   );
