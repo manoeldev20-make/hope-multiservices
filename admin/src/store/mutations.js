@@ -264,24 +264,6 @@ export function bookingNote(db, { id, text }, ctx) {
   find(db.bookings, id).notes.push({ by: ctx.user.name, at: stampOf(ctx), text });
 }
 
-/* ---------- Planning : /admin/calendar ---------- */
-
-export function blockAdd(db, data, ctx) {
-  need(ctx, "planning.edit");
-  required(data, { itemId: "Bien", from: "Début", to: "Fin" });
-  if (data.to <= data.from) throw new Error("La fin doit être après le début.");
-  const taken = data.kind === "logement" ? !lodgingFree(db, data.itemId, data) : !vehicleFree(db, data.itemId, data);
-  if (taken) throw new Error("Une réservation ou un blocage occupe déjà ces dates.");
-  db.blocks.push({ ...data, id: ctx.id("k") });
-  ctx.log("Dates bloquées", data.name, "", `${formatDay(data.from)} → ${formatDay(data.to)}`);
-}
-export function blockRemove(db, { id, name }, ctx) {
-  need(ctx, "planning.edit");
-  const block = find(db.blocks, id);
-  db.blocks = db.blocks.filter((b) => b !== block);
-  ctx.log("Dates libérées", name, `${formatDay(block.from)} → ${formatDay(block.to)}`);
-}
-
 /* ---------- Paiements : /admin/payment-links, /admin/payments ---------- */
 
 export function linkCreate(db, { customerId, label, amount, hours }, ctx) {
@@ -406,46 +388,11 @@ export function subscriptionRemind(db, { id, dueId }, ctx) {
   ctx.log("Échéance relancée", s.service, "", formatDay(due.date));
 }
 
-/* ---------- Catalogue : /admin/listings, /admin/vehicle-categories, /admin/vehicles ---------- */
+/* ---------- Tarifs et règles : /admin/pricing ---------- */
 
 const positive = (data, labels) => {
   for (const [key, label] of Object.entries(labels)) if (!(Number.isInteger(data[key]) && data[key] >= 0)) throw new Error(`« ${label} » doit être un nombre entier positif.`);
 };
-export function listingSave(db, data, ctx) {
-  need(ctx, "listings.edit");
-  required({ title: data.title.fr, area: data.area, partnerId: data.partnerId }, { title: "Titre français", area: "Quartier", partnerId: "Partenaire" });
-  positive(data, { price: "Prix par nuit", caution: "Caution", cleaningFee: "Frais de ménage", extraGuestFee: "Personne en plus", guests: "Capacité", includedGuests: "Personnes incluses", bedrooms: "Chambres" });
-  if (!data.price || !data.guests) throw new Error("Le prix et la capacité doivent être supérieurs à 0.");
-  if (data.published && !data.photos.length) throw new Error("Ajoutez au moins une photo avant de publier.");
-  return upsert(db.listings, data, ctx, "log", data.title.fr);
-}
-export function listingPublish(db, { id, published }, ctx) {
-  need(ctx, "listings.edit");
-  const l = find(db.listings, id);
-  if (published && !l.photos.length) throw new Error("Ajoutez au moins une photo avant de publier.");
-  l.published = published;
-  ctx.log(published ? "Logement publié" : "Logement masqué", l.title.fr);
-}
-export function categorySave(db, data, ctx) {
-  need(ctx, "vehicles.edit");
-  required(data, { name: "Nom" });
-  positive(data, { price: "Prix par jour", driverPrice: "Prix du chauffeur", deliveryFee: "Livraison", caution: "Caution", seats: "Places" });
-  if (!data.drivers.length) throw new Error("Choisissez au moins une option : avec ou sans chauffeur.");
-  upsert(db.categories, data, ctx, "cat", data.name);
-}
-export function vehicleSave(db, data, ctx) {
-  need(ctx, "vehicles.edit");
-  required(data, { model: "Modèle", plate: "Immatriculation", categoryId: "Catégorie", partnerId: "Partenaire" });
-  upsert(db.vehicles, data, ctx, "v", data.model);
-}
-export function vehicleAvailable(db, { id, available }, ctx) {
-  need(ctx, "vehicles.edit");
-  const v = find(db.vehicles, id);
-  v.available = available;
-  ctx.log(available ? "Véhicule disponible" : "Véhicule indisponible", `${v.model} (${v.plate})`);
-}
-
-/* ---------- Tarifs et règles : /admin/pricing ---------- */
 
 export function settingsSave(db, { changes, effective }, ctx) {
   need(ctx, "pricing.edit");
@@ -540,43 +487,6 @@ export function applicationRemove(db, { id }, ctx) {
   db.applications = db.applications.filter((x) => x !== a);
   db.log = db.log.map((l) => (l.object.includes(a.name) ? { ...l, object: "Candidature supprimée" } : l));
   ctx.log("Candidature supprimée", `Candidature ${id}`);
-}
-
-/* ---------- Contenus : /admin/content, /admin/offers, /admin/faq ---------- */
-
-export function pageSave(db, { id, blocks, published }, ctx) {
-  need(ctx, "content.edit");
-  const page = find(db.pages, id);
-  Object.assign(page, { blocks, published, updatedAt: stampOf(ctx) });
-  ctx.log(published ? "Page publiée" : "Brouillon enregistré", page.name);
-}
-export function offerSave(db, data, ctx) {
-  need(ctx, "content.edit");
-  required({ title: data.title.fr }, { title: "Titre français" });
-  if (data.to < data.from) throw new Error("La fin doit être après le début.");
-  upsert(db.offers, data, ctx, "o", data.title.fr);
-}
-export function faqSave(db, data, ctx) {
-  need(ctx, "content.edit");
-  required({ q: data.question.fr, a: data.answer.fr }, { q: "Question en français", a: "Réponse en français" });
-  upsert(db.faq, data, ctx, "f", data.question.fr);
-}
-export function faqRemove(db, { id }, ctx) {
-  need(ctx, "content.edit");
-  ctx.log("Question supprimée", find(db.faq, id).question.fr);
-  db.faq = db.faq.filter((f) => f.id !== id);
-}
-export function faqMove(db, { id, step }, ctx) {
-  need(ctx, "content.edit");
-  const i = db.faq.findIndex((f) => f.id === id);
-  let j = i + step;
-  while (db.faq[j] && db.faq[j].brand !== db.faq[i].brand) j += step;
-  if (db.faq[j]) [db.faq[i], db.faq[j]] = [db.faq[j], db.faq[i]];
-}
-export function vodunToggle(db, { on }, ctx) {
-  need(ctx, "content.edit");
-  ctx.log(on ? "Page Tourisme activée" : "Page Tourisme désactivée", "Site");
-  db.vodunPage = on;
 }
 
 /* ---------- Administration : /admin/users, /admin/settings, /admin/terms ---------- */

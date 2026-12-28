@@ -1,0 +1,413 @@
+{
+ "id": "mentions-legales",
+ "name": "Mentions légales",
+ "path": "/mentions-legales",
+ "photos": [],
+ "sections": [
+  {
+   "label": "En-tête",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.eyebrow",
+      "en": "textes-legaux:en.pages.mentions-legales.eyebrow"
+     },
+     "values": {
+      "fr": "Informations légales",
+      "en": "Legal information"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.title",
+      "en": "textes-legaux:en.pages.mentions-legales.title"
+     },
+     "values": {
+      "fr": "Mentions",
+      "en": "Legal"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.highlight",
+      "en": "textes-legaux:en.pages.mentions-legales.highlight"
+     },
+     "values": {
+      "fr": "légales",
+      "en": "notice"
+     }
+    },
+    {
+     "label": "Introduction",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.intro",
+      "en": "textes-legaux:en.pages.mentions-legales.intro"
+     },
+     "values": {
+      "fr": "Les informations ci-dessous présentent l'éditeur du site, son hébergeur et les règles qui encadrent son utilisation.",
+      "en": "The information below sets out who publishes this website, who hosts it and the rules governing its use."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Éditeur du site",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.0.title",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.0.title"
+     },
+     "values": {
+      "fr": "1. Éditeur du site",
+      "en": "1. Publisher"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.0.blocks.0",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.0.blocks.0"
+     },
+     "values": {
+      "fr": "Le site est édité par {companyName}, filiale de HOPE Groupe, holding panafricaine basée à Cotonou (Bénin). HOPE Groupe se porte garant des engagements de sa filiale.",
+      "en": "This website is published by {companyName}, a subsidiary of HOPE Groupe, a pan-African holding company based in Cotonou (Benin). HOPE Groupe guarantees its subsidiary's commitments."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.0.blocks.1",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.0.blocks.1"
+     },
+     "values": {
+      "fr": "Forme juridique : {legalForm}.",
+      "en": "Legal form: {legalForm}."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.0.blocks.2",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.0.blocks.2"
+     },
+     "values": {
+      "fr": "RCCM : {rccm} · IFU : {ifu}.",
+      "en": "RCCM: {rccm} · IFU: {ifu}."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.0.blocks.3",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.0.blocks.3"
+     },
+     "values": {
+      "fr": "Siège social : {address}.",
+      "en": "Registered office: {address}."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.0.blocks.4",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.0.blocks.4"
+     },
+     "values": {
+      "fr": "Téléphone et WhatsApp : {phone} · E-mail : {email}.",
+      "en": "Phone and WhatsApp: {phone} · Email: {email}."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Directeur de la publication",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.1.title",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.1.title"
+     },
+     "values": {
+      "fr": "2. Directeur de la publication",
+      "en": "2. Publication director"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.1.blocks.0",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.1.blocks.0"
+     },
+     "values": {
+      "fr": "{director}, en qualité de représentant légal de {companyName}.",
+      "en": "{director}, as legal representative of {companyName}."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Hébergement",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.2.title",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.2.title"
+     },
+     "values": {
+      "fr": "3. Hébergement",
+      "en": "3. Hosting"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.2.blocks.0",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.2.blocks.0"
+     },
+     "values": {
+      "fr": "Le site est hébergé aux États-Unis par {host}.",
+      "en": "The website is hosted in the United States by {host}."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Propriété intellectuelle",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.3.title",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.3.title"
+     },
+     "values": {
+      "fr": "4. Propriété intellectuelle",
+      "en": "4. Intellectual property"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.3.blocks.0",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.3.blocks.0"
+     },
+     "values": {
+      "fr": "Les textes, visuels, logos et la présentation du site sont la propriété de {companyName} et de HOPE Groupe, ou sont utilisés avec l'accord de leurs auteurs. Les marques Hope Multiservices, Hope Care & Clean, Hope Conciergerie et Hope Signature appartiennent à HOPE Groupe.",
+      "en": "The texts, images, logos and layout of this website belong to {companyName} and HOPE Groupe, or are used with their authors' consent. The Hope Multiservices, Hope Care & Clean, Hope Conciergerie and Hope Signature brands belong to HOPE Groupe."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.3.blocks.1",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.3.blocks.1"
+     },
+     "values": {
+      "fr": "Les logos des clients et partenaires, ainsi que la marque Wavigo, restent la propriété de leurs titulaires. Le programme des Vodun Days est repris du programme officiel publié par les organisateurs (vodundays.bj).",
+      "en": "Client and partner logos, and the Wavigo brand, remain the property of their owners. The Vodun Days programme is taken from the official programme published by the organisers (vodundays.bj)."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.3.blocks.2",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.3.blocks.2"
+     },
+     "values": {
+      "fr": "Photo de la forêt sacrée de Kpassè (Ouidah) : « Une des statues à la Forêt Sacrée de Kpassè », Rachad Sanoussi, Wikimedia Commons, licence CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), image recadrée.",
+      "en": "Photo of the Kpassè sacred forest (Ouidah): \"Une des statues à la Forêt Sacrée de Kpassè\", Rachad Sanoussi, Wikimedia Commons, CC BY-SA 4.0 licence (creativecommons.org/licenses/by-sa/4.0), cropped."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.3.blocks.3",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.3.blocks.3"
+     },
+     "values": {
+      "fr": "Photo du minibus Toyota Hiace (Hope Conciergerie) : « Toyota Hiace 3.0 Commuter 2020 », Ethan Llamas, Wikimedia Commons, licence CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), image recadrée, plaque effacée.",
+      "en": "Photo of the Toyota Hiace minibus (Hope Conciergerie): \"Toyota Hiace 3.0 Commuter 2020\", Ethan Llamas, Wikimedia Commons, CC BY-SA 4.0 licence (creativecommons.org/licenses/by-sa/4.0), cropped, number plate removed."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.3.blocks.4",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.3.blocks.4"
+     },
+     "values": {
+      "fr": "Toute reproduction, totale ou partielle, sans autorisation écrite préalable est interdite.",
+      "en": "Any full or partial reproduction without prior written permission is prohibited."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Informations publiées",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.4.title",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.4.title"
+     },
+     "values": {
+      "fr": "5. Informations publiées",
+      "en": "5. Published information"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.4.blocks.0",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.4.blocks.0"
+     },
+     "values": {
+      "fr": "Les prix affichés sont indicatifs, en francs CFA, avec leur équivalent en euros donné pour information. Seul le devis ou la confirmation écrite fait foi.",
+      "en": "Prices shown are indicative, in CFA francs, with a euro equivalent for information. Only the quote or written confirmation is binding."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.4.blocks.1",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.4.blocks.1"
+     },
+     "values": {
+      "fr": "Le programme des Vodun Days est donné sous réserve de modification par les organisateurs. Hope Multiservices met à jour le site dès qu'elle a connaissance d'un changement.",
+      "en": "The Vodun Days programme is subject to change by the organisers. Hope Multiservices updates the website as soon as it learns of a change."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Liens externes",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.5.title",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.5.title"
+     },
+     "values": {
+      "fr": "6. Liens externes",
+      "en": "6. External links"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.5.blocks.0",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.5.blocks.0"
+     },
+     "values": {
+      "fr": "Le site renvoie vers des services tiers (WhatsApp, la plateforme partenaire Wavigo, le site officiel des Vodun Days). Hope Multiservices n'est pas responsable de leur contenu ni de leurs conditions d'utilisation.",
+      "en": "The website links to third-party services (WhatsApp, the partner platform Wavigo, the official Vodun Days website). Hope Multiservices is not responsible for their content or terms of use."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Données personnelles",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.6.title",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.6.title"
+     },
+     "values": {
+      "fr": "7. Données personnelles",
+      "en": "7. Personal data"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.6.blocks.0",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.6.blocks.0"
+     },
+     "values": {
+      "fr": "Les informations transmises par les formulaires ou par WhatsApp sont traitées selon notre politique de confidentialité, conformément au Code du numérique (loi n° 2017-20). Pour exercer vos droits : {privacyEmail}. Vous pouvez aussi saisir l'Autorité de protection des données personnelles (APDP), www.apdp.bj.",
+      "en": "Information sent through the forms or WhatsApp is handled under our privacy policy, in line with the Digital Code (Law no. 2017-20). To exercise your rights: {privacyEmail}. You can also contact the Personal Data Protection Authority (APDP), www.apdp.bj."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.6.blocks.1",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.6.blocks.1"
+     },
+     "values": {
+      "fr": "Le site n'utilise que les éléments techniques nécessaires à son fonctionnement et ne dépose pas de cookie publicitaire.",
+      "en": "The website only uses the technical elements it needs to work and does not set advertising cookies."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Droit applicable",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.7.title",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.7.title"
+     },
+     "values": {
+      "fr": "8. Droit applicable",
+      "en": "8. Governing law"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.mentions-legales.sections.7.blocks.0",
+      "en": "textes-legaux:en.pages.mentions-legales.sections.7.blocks.0"
+     },
+     "values": {
+      "fr": "Le site et les présentes mentions sont soumis au droit béninois. En cas de litige, et à défaut de solution amiable, les tribunaux compétents de Cotonou sont seuls compétents.",
+      "en": "This website and this notice are governed by the law of Benin. In the event of a dispute, and failing an amicable solution, the competent courts of Cotonou have sole jurisdiction."
+     }
+    }
+   ]
+  }
+ ]
+}

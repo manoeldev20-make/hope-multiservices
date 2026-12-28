@@ -13,6 +13,12 @@ return [
     // Adresse du tableau de bord, utilisée dans les e-mails
     'admin_url' => env('HOPE_ADMIN_URL', 'http://localhost:5180'),
 
+    // Adresse du site public : boutons « Voir la page » du tableau de bord
+    'site_url' => rtrim((string) env('HOPE_SITE_URL', 'http://localhost:5173'), '/'),
+
+    // Vercel, Settings, Git, Deploy Hooks : adresse qui reconstruit le site (facultatif, à garder secrète)
+    'deploy_hook' => env('HOPE_DEPLOY_HOOK'),
+
     // Autres destinataires, séparés par des virgules (vide : la boîte de l'entreprise) : demandes, candidatures
     'alert_emails' => $emails('HOPE_ALERT_EMAILS') ?: [$company],
     'job_alert_emails' => $emails('HOPE_JOB_ALERT_EMAILS') ?: [$company],

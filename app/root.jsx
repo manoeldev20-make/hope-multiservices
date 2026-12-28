@@ -14,9 +14,11 @@ import { Footer } from "./components/layout/Footer";
 import { Header } from "./components/layout/Header";
 import { MobileActionBar } from "./components/layout/MobileActionBar";
 import { WhatsAppFloat } from "./components/layout/WhatsAppFloat";
+import { PopupGate } from "./components/popup/PopupGate";
 import { site } from "./config/site";
 import { i18nInstances } from "./i18n";
 import { useLocale } from "./hooks/useLocale";
+import { refreshContent } from "./lib/editable";
 import { rememberVisit } from "./lib/visit";
 
 export const links = () => [{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }];
@@ -51,6 +53,10 @@ export function Layout({ children }) {
 export default function App() {
   const { t } = useTranslation();
   useEffect(rememberVisit, []);
+  // Contenu modifié depuis le tableau de bord après la dernière mise en ligne
+  useEffect(() => {
+    refreshContent();
+  }, []);
   return (
     <>
       <a
@@ -68,6 +74,7 @@ export default function App() {
       <div aria-hidden="true" className="h-[84px] xl:hidden" />
       <WhatsAppFloat />
       <MobileActionBar />
+      <PopupGate />
     </>
   );
 }

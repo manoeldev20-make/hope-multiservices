@@ -1,0 +1,402 @@
+{
+ "id": "a-propos",
+ "name": "À propos",
+ "path": "/qui-sommes-nous",
+ "photos": [
+  {
+   "key": "photo:/qui-sommes-nous:about-banner",
+   "label": "Bandeau",
+   "file": "about-banner"
+  },
+  {
+   "key": "photo:/qui-sommes-nous:about-intro",
+   "label": "Nous sommes Hope Multiservices",
+   "file": "about-intro"
+  },
+  {
+   "key": "photo:/qui-sommes-nous:about-approach",
+   "label": "Notre engagement qualité",
+   "file": "about-approach"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Bandeau",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.banner.eyebrow",
+      "en": "textes:en.about.banner.eyebrow"
+     },
+     "values": {
+      "fr": "Hope Multiservices · Filiale de HOPE Groupe",
+      "en": "Hope Multiservices · A HOPE Groupe company"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.banner.title",
+      "en": "textes:en.about.banner.title"
+     },
+     "values": {
+      "fr": "À propos",
+      "en": "About us"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.about.banner.text",
+      "en": "textes:en.about.banner.text"
+     },
+     "values": {
+      "fr": "Du quotidien à l’exceptionnel, Hope Multiservices vous accompagne.",
+      "en": "From everyday needs to the exceptional, Hope Multiservices is by your side."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.banner.imageAlt",
+      "en": "textes:en.about.banner.imageAlt"
+     },
+     "values": {
+      "fr": "Femme souriante en blazer beige devant une façade ivoire",
+      "en": "Smiling woman in a beige blazer in front of an ivory facade"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Présentation",
+   "fields": [
+    {
+     "label": "Petit titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.intro.script",
+      "en": "textes:en.about.intro.script"
+     },
+     "values": {
+      "fr": "Nous sommes",
+      "en": "We are"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.intro.title",
+      "en": "textes:en.about.intro.title"
+     },
+     "values": {
+      "fr": "Hope Multiservices",
+      "en": "Hope Multiservices"
+     }
+    },
+    {
+     "label": "Texte, premier paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.about.intro.p1",
+      "en": "textes:en.about.intro.p1"
+     },
+     "values": {
+      "fr": "Hope Multiservices est la filiale de HOPE Groupe dédiée aux services du quotidien et aux services premium, pour les particuliers comme pour les entreprises, à Cotonou.",
+      "en": "Hope Multiservices is the HOPE Groupe company dedicated to everyday and premium services, for individuals and businesses alike, in Cotonou."
+     }
+    },
+    {
+     "label": "Texte, second paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.about.intro.p2",
+      "en": "textes:en.about.intro.p2"
+     },
+     "values": {
+      "fr": "Ménage et aide à domicile avec Hope Care & Clean, intendance, logements et véhicules avec Hope Conciergerie, services sur mesure avec Hope Signature, hôtesses et agents d’accueil avec Hope Welcome, sorties en pirogue avec Wavigo : nos marques répondent à vos besoins, du quotidien à l’exceptionnel. Notre promesse tient en une phrase : nous nous occupons de tout.",
+      "en": "Cleaning and home help with Hope Care & Clean, household management, homes and vehicles with Hope Conciergerie, tailor-made services with Hope Signature, hostesses and reception staff with Hope Welcome, canoe trips with Wavigo: our brands meet your needs, from the everyday to the exceptional. Our promise fits in one sentence: we take care of everything."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.intro.imageAlt",
+      "en": "textes:en.about.intro.imageAlt"
+     },
+     "values": {
+      "fr": "Femme faisant la vaisselle dans une cuisine lumineuse",
+      "en": "Woman washing dishes in a bright kitchen"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Notre différence",
+   "fields": [
+    {
+     "label": "Petit titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.unique.script",
+      "en": "textes:en.about.unique.script"
+     },
+     "values": {
+      "fr": "Ce qui",
+      "en": "What"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.unique.title",
+      "en": "textes:en.about.unique.title"
+     },
+     "values": {
+      "fr": "fait notre différence",
+      "en": "sets us apart"
+     }
+    },
+    {
+     "label": "Personnel",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.unique.items.staff",
+      "en": "textes:en.about.unique.items.staff"
+     },
+     "values": {
+      "fr": "Un personnel formé, vérifié et encadré",
+      "en": "Trained, vetted and supervised staff"
+     }
+    },
+    {
+     "label": "Type de contrat",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.unique.items.contract",
+      "en": "textes:en.about.unique.items.contract"
+     },
+     "values": {
+      "fr": "Des contrats clairs et des interventions assurées",
+      "en": "Clear contracts and insured services"
+     }
+    },
+    {
+     "label": "Mention du groupe",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.unique.items.group",
+      "en": "textes:en.about.unique.items.group"
+     },
+     "values": {
+      "fr": "La solidité d’un groupe : HOPE Groupe et ses 8 filiales",
+      "en": "The strength of a group: HOPE Groupe and its 8 companies"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Notre approche",
+   "fields": [
+    {
+     "label": "Petit titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.approach.script",
+      "en": "textes:en.about.approach.script"
+     },
+     "values": {
+      "fr": "Notre",
+      "en": "Our"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.approach.title",
+      "en": "textes:en.about.approach.title"
+     },
+     "values": {
+      "fr": "engagement qualité",
+      "en": "commitment to quality"
+     }
+    },
+    {
+     "label": "Texte, premier paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.about.approach.p1",
+      "en": "textes:en.about.approach.p1"
+     },
+     "values": {
+      "fr": "Nos intervenants ont été formés à leur métier dans les meilleures structures. Ils sont vérifiés avant toute intervention chez vous, et chaque prestation est encadrée par un contrat qui précise engagements, modalités et tarifs.",
+      "en": "Our staff have been trained in their trade at the best institutions. They are vetted before any service in your home, and every service is covered by a contract setting out commitments, terms and prices."
+     }
+    },
+    {
+     "label": "Texte, second paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.about.approach.p2",
+      "en": "textes:en.about.approach.p2"
+     },
+     "values": {
+      "fr": "Hope Multiservices s’appuie aussi sur les autres filiales du groupe, comme Hope Tech, avec qui nous avons développé la plateforme Wavigo. HOPE Groupe est une holding panafricaine basée à Cotonou : là où les projets prennent de la hauteur.",
+      "en": "Hope Multiservices also works with the group’s other companies, such as Hope Tech, with whom we built the Wavigo platform. HOPE Groupe is a pan-African holding company based in Cotonou."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.approach.imageAlt",
+      "en": "textes:en.about.approach.imageAlt"
+     },
+     "values": {
+      "fr": "Gouvernante faisant un lit avec soin",
+      "en": "Housekeeper carefully making a bed"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Lettre d'information",
+   "fields": [
+    {
+     "label": "Petit titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.newsletter.script",
+      "en": "textes:en.about.newsletter.script"
+     },
+     "values": {
+      "fr": "Restez",
+      "en": "Stay"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.newsletter.title",
+      "en": "textes:en.about.newsletter.title"
+     },
+     "values": {
+      "fr": "informé(e) de nos offres",
+      "en": "up to date with our offers"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.about.newsletter.text",
+      "en": "textes:en.about.newsletter.text"
+     },
+     "values": {
+      "fr": "Recevez nos offres et nouveautés en avant-première, directement par e-mail.",
+      "en": "Get our offers and news first, straight to your inbox."
+     }
+    },
+    {
+     "label": "Champ prénom",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.newsletter.firstName",
+      "en": "textes:en.about.newsletter.firstName"
+     },
+     "values": {
+      "fr": "Prénom",
+      "en": "First name"
+     }
+    },
+    {
+     "label": "Champ e-mail",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.newsletter.email",
+      "en": "textes:en.about.newsletter.email"
+     },
+     "values": {
+      "fr": "E-mail",
+      "en": "Email"
+     }
+    },
+    {
+     "label": "Bouton d'envoi",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.newsletter.submit",
+      "en": "textes:en.about.newsletter.submit"
+     },
+     "values": {
+      "fr": "Je m’inscris",
+      "en": "Sign me up"
+     }
+    },
+    {
+     "label": "Précision",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.about.newsletter.note",
+      "en": "textes:en.about.newsletter.note"
+     },
+     "values": {
+      "fr": "Votre adresse sert uniquement à vous envoyer nos offres. Désinscription sur simple demande.",
+      "en": "Your address is only used to send you our offers. Unsubscribe on request."
+     }
+    },
+    {
+     "label": "Message de confirmation",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.about.newsletter.done",
+      "en": "textes:en.about.newsletter.done"
+     },
+     "values": {
+      "fr": "Merci, votre inscription est bien reçue !",
+      "en": "Thank you, you're signed up!"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.meta.aboutTitle",
+      "en": "textes:en.meta.aboutTitle"
+     },
+     "values": {
+      "fr": "À propos · Hope Multiservices, filiale de HOPE Groupe",
+      "en": "About us · Hope Multiservices, a HOPE Groupe company"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.meta.aboutDescription",
+      "en": "textes:en.meta.aboutDescription"
+     },
+     "values": {
+      "fr": "Hope Multiservices, filiale de HOPE Groupe à Cotonou : services du quotidien et premium pour les particuliers et les entreprises. Personnel formé dans les meilleures structures, vérifié et assuré.",
+      "en": "Hope Multiservices, a HOPE Groupe company in Cotonou: everyday and premium services for individuals and businesses. Staff trained at the best institutions, vetted and insured."
+     }
+    }
+   ]
+  }
+ ]
+}

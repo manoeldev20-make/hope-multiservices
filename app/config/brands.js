@@ -8,9 +8,8 @@ import { ConciergeBell, Gem, IdCardLanyard, Sailboat, Sparkles } from "lucide-re
  *
  * - slug : segment d'URL de la page de la marque
  * - premium : traitement visuel plus sobre (Hope Signature)
- * - showPrices : Signature n'affiche aucun prix (TDR §5)
- * - priceFrom / priceUnit : tarif indicatif « à partir de », en FCFA (config/pricing.js)
- * - freeQuote : prix sur devis gratuit (aucun prix factice affiché)
+ * Les prix des cartes de l'accueil sont dans config/pricing.js (« accueil-… »).
+ * - freeQuote : sans prix, la carte de l'accueil affiche « Devis gratuit » (sinon « Sur devis »)
  * - external : Wavigo est une plateforme partenaire : le site renvoie vers elle (nouvel onglet)
  */
 export const brands = [
@@ -20,7 +19,6 @@ export const brands = [
     slug: "care-clean",
     icon: Sparkles,
     premium: false,
-    showPrices: true,
     freeQuote: true,
   },
   {
@@ -29,9 +27,6 @@ export const brands = [
     slug: "conciergerie",
     icon: ConciergeBell,
     premium: false,
-    showPrices: true,
-    priceFrom: 50000, // INDICATIF : véhicule le moins cher du catalogue (content/conciergerie.js)
-    priceUnit: "jour",
   },
   {
     id: "signature",
@@ -39,7 +34,6 @@ export const brands = [
     slug: "signature",
     icon: Gem,
     premium: true,
-    showPrices: false,
   },
   {
     // Hôtesses & Services d'accueil, demandé par HOPE Groupe le 26/12/2026. Nom de marque proposé
@@ -49,7 +43,6 @@ export const brands = [
     slug: "hotesses-accueil",
     icon: IdCardLanyard,
     premium: false,
-    showPrices: false,
   },
   {
     id: "wavigo",
@@ -57,7 +50,6 @@ export const brands = [
     slug: "wavigo",
     icon: Sailboat,
     premium: false,
-    showPrices: false,
     external: true,
     partner: true,
     // Plateforme Wavigo (en ligne) : le site Hope Multiservices présente et renvoie

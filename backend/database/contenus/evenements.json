@@ -1,0 +1,362 @@
+[
+ {
+  "id": "vodun-days",
+  "name": {
+   "fr": "Vodun Days",
+   "en": "Vodun Days"
+  },
+  "place": {
+   "fr": "Ouidah",
+   "en": "Ouidah"
+  },
+  "period": {
+   "fr": "2 au 9 janvier 2027",
+   "en": "2 to 9 January 2027"
+  },
+  "text": {
+   "fr": "Huit jours de célébrations du patrimoine vodun : cérémonies, spectacles à l'Arène, couvents et places en fête.",
+   "en": "Eight days celebrating Vodun heritage: ceremonies, shows at the Arena, convents and squares in celebration."
+  },
+  "month": 1,
+  "start": "2027-01-02",
+  "end": "2027-01-09",
+  "source": "https://vodundays.bj",
+  "image": "site:hero",
+  "icon": "Drum",
+  "featured": true,
+  "lead": 75,
+  "ambiance": "vodun",
+  "hero": {
+   "image": "site:hero#50,55",
+   "countdown": true,
+   "badge": {
+    "fr": "4e édition · Ouidah · du 2 au 9 janvier 2027",
+    "en": "4th edition · Ouidah · 2–9 January 2027"
+   },
+   "title": {
+    "fr": "Venez vivre les Vodun Days.",
+    "en": "Come and live Vodun Days."
+   },
+   "highlight": {
+    "fr": "Hope s'occupe du reste.",
+    "en": "Hope takes care of the rest."
+   },
+   "text": {
+    "fr": "Logement, véhicule, guide local : réservez dès maintenant votre séjour pour vivre le festival sereinement.",
+    "en": "Home, vehicle, local guide: book your stay now and enjoy the festival with peace of mind."
+   },
+   "alt": {
+    "fr": "Zangbéto de raphia jaune au centre de l'arène des Vodun Days, tribunes pleines tout autour",
+    "en": "Yellow raffia Zangbeto in the centre of the Vodun Days arena, packed stands all around"
+   },
+   "cta": {
+    "fr": "J'organise mon séjour",
+    "en": "Plan my stay"
+   },
+   "message": {
+    "fr": "je souhaite organiser mon séjour pour les Vodun Days 2027",
+    "en": "I would like to plan my stay for Vodun Days 2027"
+   },
+   "countdownLabel": {
+    "fr": "Début du festival dans",
+    "en": "Festival starts in"
+   },
+   "live": {
+    "fr": "Les Vodun Days ont commencé : bon festival !",
+    "en": "Vodun Days have begun: enjoy the festival!"
+   }
+  },
+  "highlights": {
+   "eyebrow": {
+    "fr": "Immersion et célébrations",
+    "en": "Immersion and celebrations"
+   },
+   "title": {
+    "fr": "Les temps forts",
+    "en": "The highlights"
+   },
+   "highlight": {
+    "fr": "des Vodun Days.",
+    "en": "of Vodun Days."
+   },
+   "link": {
+    "fr": "Voir le programme officiel sur vodundays.bj",
+    "en": "See the official programme on vodundays.bj"
+   },
+   "items": [
+    {
+     "image": "site:ceremony#50,30",
+     "icon": "Landmark",
+     "tag": {
+      "fr": "Cérémonie sacrée",
+      "en": "Sacred ceremony"
+     },
+     "title": {
+      "fr": "La grande cérémonie Vodun",
+      "en": "The great Vodun ceremony"
+     },
+     "text": {
+      "fr": "Un moment solennel, en présence de hauts dignitaires et des gardiens des traditions.",
+      "en": "A solemn moment, attended by high dignitaries and the keepers of tradition."
+     },
+     "place": {
+      "fr": "Ouidah sacré",
+      "en": "Sacred Ouidah"
+     },
+     "alt": {
+      "fr": "Danseuse Vodun en tenue bleu ciel bordée de rose, parée de perles",
+      "en": "Vodun dancer in sky-blue dress trimmed with pink, adorned with beads"
+     }
+    },
+    {
+     "image": "site:stage#50,22",
+     "icon": "Music",
+     "tag": {
+      "fr": "Spectacles et musique",
+      "en": "Shows and music"
+     },
+     "title": {
+      "fr": "La scène artistique",
+      "en": "The arts stage"
+     },
+     "text": {
+      "fr": "Chaque soir à l'Arène, du Vodun Sunset d'ouverture à l'Apothéose de clôture, et des percussions traditionnelles sur les places.",
+      "en": "Every evening at the Arena, from the opening Vodun Sunset to the closing Apotheosis, plus traditional drumming in the squares."
+     },
+     "place": {
+      "fr": "L'Arène, chaque soir",
+      "en": "The Arena, every evening"
+     },
+     "alt": {
+      "fr": "Artiste sur scène, turban orange et tenue brodée noire, micro à la main",
+      "en": "Artist on stage in an orange turban and black embroidered outfit, holding a microphone"
+     }
+    },
+    {
+     "image": "site:masquerade#50,40",
+     "icon": "Drum",
+     "tag": {
+      "fr": "Traditions vivantes",
+      "en": "Living traditions"
+     },
+     "title": {
+      "fr": "Ouidah en fête",
+      "en": "Ouidah celebrates"
+     },
+     "text": {
+      "fr": "Places historiques animées, sorties des couvents, Zangbétos protecteurs et Egungun ancestraux.",
+      "en": "Lively historic squares, convent processions, protective Zangbetos and ancestral Egungun."
+     },
+     "place": {
+      "fr": "Cœur historique",
+      "en": "Historic centre"
+     },
+     "alt": {
+      "fr": "Egungun géant, grande cape brune et rouge, dansant devant le public",
+      "en": "Giant Egungun in a large brown and red cape, dancing in front of the crowd"
+     }
+    }
+   ]
+  },
+  "program": {
+   "official": "vodun-2027",
+   "days": []
+  }
+ },
+ {
+  "id": "finab",
+  "name": {
+   "fr": "FInAB, Festival international des arts du Bénin",
+   "en": "FInAB, International Arts Festival of Benin"
+  },
+  "place": {
+   "fr": "Cotonou",
+   "en": "Cotonou"
+  },
+  "period": {
+   "fr": "Fin février · début mars",
+   "en": "Late February · early March"
+  },
+  "text": {
+   "fr": "Arts de la scène, musiques et expositions : le grand rendez-vous artistique de Cotonou.",
+   "en": "Performing arts, music and exhibitions: Cotonou's major arts festival."
+  },
+  "month": 2,
+  "start": null,
+  "end": null,
+  "source": null,
+  "image": null,
+  "icon": "Palette",
+  "featured": false,
+  "lead": 75,
+  "ambiance": "scene"
+ },
+ {
+  "id": "nonvitcha",
+  "name": {
+   "fr": "Nonvitcha",
+   "en": "Nonvitcha"
+  },
+  "place": {
+   "fr": "Grand-Popo",
+   "en": "Grand-Popo"
+  },
+  "period": {
+   "fr": "Week-end de Pentecôte",
+   "en": "Pentecost weekend"
+  },
+  "text": {
+   "fr": "La plus ancienne fête de retrouvailles du Bénin, celle des communautés Xwla et Xwéla, au bord de l'océan.",
+   "en": "Benin's oldest reunion festival, of the Xwla and Xwéla communities, by the ocean."
+  },
+  "month": 5,
+  "start": null,
+  "end": null,
+  "source": null,
+  "image": "site:lieu-grand-popo",
+  "icon": "Waves",
+  "featured": false,
+  "lead": 75,
+  "ambiance": "ocean"
+ },
+ {
+  "id": "masques",
+  "name": {
+   "fr": "Festival des Masques",
+   "en": "Festival des Masques"
+  },
+  "place": {
+   "fr": "Porto-Novo",
+   "en": "Porto-Novo"
+  },
+  "period": {
+   "fr": "Fin juillet",
+   "en": "Late July"
+  },
+  "text": {
+   "fr": "Deux jours autour des traditions du masque dans la capitale : Egungun, Gèlèdè, Zangbéto et invités du monde entier.",
+   "en": "Two days celebrating mask traditions in the capital: Egungun, Gèlèdè, Zangbéto and guests from around the world."
+  },
+  "month": 7,
+  "start": null,
+  "end": null,
+  "source": null,
+  "image": "site:masquerade",
+  "icon": "Sparkles",
+  "featured": false,
+  "lead": 75,
+  "ambiance": "vodun"
+ },
+ {
+  "id": "igname",
+  "name": {
+   "fr": "Fête de l'igname",
+   "en": "Yam Festival"
+  },
+  "place": {
+   "fr": "Savalou, Dassa-Zoumè, Bassila",
+   "en": "Savalou, Dassa-Zoumè, Bassila"
+  },
+  "period": {
+   "fr": "Chaque 15 août",
+   "en": "Every 15 August"
+  },
+  "text": {
+   "fr": "La fête des prémices qui lance la nouvelle récolte : cérémonies royales, danses et cuisine autour de l'igname.",
+   "en": "The first-fruits festival that opens the new harvest: royal ceremonies, dances and yam-based cuisine."
+  },
+  "month": 8,
+  "start": "2027-08-15",
+  "end": "2027-08-15",
+  "source": null,
+  "image": null,
+  "icon": "Sprout",
+  "featured": false,
+  "lead": 75,
+  "ambiance": "savane"
+ },
+ {
+  "id": "gaani",
+  "name": {
+   "fr": "Gaani",
+   "en": "Gaani"
+  },
+  "place": {
+   "fr": "Nikki",
+   "en": "Nikki"
+  },
+  "period": {
+   "fr": "Fin août",
+   "en": "Late August"
+  },
+  "text": {
+   "fr": "La grande fête identitaire des Baatombu au royaume de Nikki : cavaliers, tambours sacrés et défilés royaux.",
+   "en": "The great identity festival of the Baatombu in the kingdom of Nikki: horsemen, sacred drums and royal parades."
+  },
+  "month": 8,
+  "start": null,
+  "end": null,
+  "source": null,
+  "image": null,
+  "icon": "Drum",
+  "featured": false,
+  "lead": 75,
+  "ambiance": "savane"
+ },
+ {
+  "id": "kaleta",
+  "name": {
+   "fr": "Carnaval Kaleta et arts agoudas",
+   "en": "Kaleta Carnival and Agouda arts"
+  },
+  "place": {
+   "fr": "Ouidah",
+   "en": "Ouidah"
+  },
+  "period": {
+   "fr": "Décembre",
+   "en": "December"
+  },
+  "text": {
+   "fr": "Masques, costumes et défilés dans les rues de Ouidah, avec l'héritage afro-brésilien des Agoudas.",
+   "en": "Masks, costumes and parades in the streets of Ouidah, with the Afro-Brazilian heritage of the Agoudas."
+  },
+  "month": 12,
+  "start": null,
+  "end": null,
+  "source": null,
+  "image": null,
+  "icon": "Sparkles",
+  "featured": false,
+  "lead": 75,
+  "ambiance": "vodun"
+ },
+ {
+  "id": "weloveya",
+  "name": {
+   "fr": "WeLovEya",
+   "en": "WeLovEya"
+  },
+  "place": {
+   "fr": "Cotonou, place de l'Amazone",
+   "en": "Cotonou, Place de l'Amazone"
+  },
+  "period": {
+   "fr": "26 et 27 décembre 2026",
+   "en": "26 and 27 December 2026"
+  },
+  "text": {
+   "fr": "Le festival des musiques urbaines et de l'afrobeat qui clôture l'année à Cotonou.",
+   "en": "The urban music and afrobeat festival that closes the year in Cotonou."
+  },
+  "month": 12,
+  "start": "2026-12-26",
+  "end": "2026-12-27",
+  "source": null,
+  "image": "site:amazone",
+  "icon": "Music",
+  "featured": false,
+  "lead": 75,
+  "ambiance": "scene"
+ }
+]

@@ -14,9 +14,12 @@ const page = (load, name) => lazy(() => load().then((m) => ({ default: m[name] }
 const requests = () => import("./screens/Requests");
 const bookings = () => import("./screens/Bookings");
 const customers = () => import("./screens/Customers");
-const listings = () => import("./screens/Listings");
+const catalogue = () => import("./screens/Catalogue");
 const partners = () => import("./screens/Partners");
 const jobs = () => import("./screens/Jobs");
+const contents = () => import("./screens/Contents");
+const tourism = () => import("./screens/Tourism");
+const popups = () => import("./screens/Popups");
 const SCREENS = [
   ["/", "home", page(() => import("./screens/Home"), "Home")],
   ["/demandes", "requests.edit", page(requests, "Requests")],
@@ -29,15 +32,21 @@ const SCREENS = [
   ["/clients", "customers.edit", page(customers, "Customers")],
   ["/clients/:id", "customers.edit", page(customers, "CustomerDetail")],
   ["/abonnements", "subscriptions.edit", page(() => import("./screens/Subscriptions"), "Subscriptions")],
-  ["/logements", "listings.edit", page(listings, "Listings")],
-  ["/logements/:id", "listings.edit", page(listings, "ListingEdit")],
-  ["/vehicules", "vehicles.edit", page(() => import("./screens/Vehicles"), "Vehicles")],
+  ["/logements", "listings.edit", page(catalogue, "Lodgings")],
+  ["/logements/:id", "listings.edit", page(catalogue, "LodgingEdit")],
+  ["/vehicules", "vehicles.edit", page(catalogue, "Vehicles")],
+  ["/vehicules/:id", "vehicles.edit", page(catalogue, "VehicleEdit")],
   ["/tarifs", "pricing.edit", page(() => import("./screens/Pricing"), "Pricing")],
   ["/partenaires", "partners.view", page(partners, "Partners")],
   ["/partenaires/:id", "partners.view", page(partners, "PartnerDetail")],
   ["/recrutement", "jobs.edit", page(jobs, "Jobs")],
   ["/recrutement/:id", "jobs.edit", page(jobs, "ApplicationDetail")],
-  ["/contenus", "content.edit", page(() => import("./screens/Contents"), "Contents")],
+  ["/contenus", "content.edit", page(contents, "Contents")],
+  ["/contenus/:id", "content.edit", page(contents, "PageEdit")],
+  ["/tourisme", "content.edit", page(tourism, "Tourism")],
+  ["/tourisme/:key", "content.edit", page(tourism, "EventEdit")],
+  ["/pop-up", "content.edit", page(popups, "Popups")],
+  ["/pop-up/:id", "content.edit", page(popups, "PopupEdit")],
   ["/exports", "exports.view", page(() => import("./screens/Exports"), "Exports")],
   ["/administration", "admin.edit", page(() => import("./screens/Admin"), "Admin")],
 ];

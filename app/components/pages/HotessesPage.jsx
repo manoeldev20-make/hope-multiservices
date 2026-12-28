@@ -8,6 +8,7 @@ import { ButtonLink } from "~/components/ui/Button";
 import { Consent, Field, FormCard, FormError, FormSuccess, Input, Select, SubmitButton, Textarea, Trap } from "~/components/ui/Form";
 import { iconFor } from "~/components/ui/icons";
 import { Heading, PageHero, Photo, scrollToId, Section } from "~/components/ui/Page";
+import { servicePriceText } from "~/config/pricing";
 import { site } from "~/config/site";
 import { hostessImages, hostessPlans, hostessServices, hotesses } from "~/content/hotesses";
 import { useContent } from "~/hooks/useContent";
@@ -102,6 +103,7 @@ export default function HotessesPage() {
 /* ───────────── Les quatre prestations ───────────── */
 
 function Services({ c, onPick }) {
+  const locale = useLocale();
   return (
     <Section id="prestations" labelledBy="hostess-services-title">
       <Heading id="hostess-services-title" eyebrow={c.eyebrow} title={c.title} highlight={c.highlight} />
@@ -109,6 +111,7 @@ function Services({ c, onPick }) {
         {hostessServices.map(({ id, icon }) => {
           const Icon = iconFor(icon);
           const item = c.items[id];
+          const price = servicePriceText(`hotesses-${id}`, locale);
           return (
             <li
               key={id}
@@ -134,6 +137,7 @@ function Services({ c, onPick }) {
                     </li>
                   ))}
                 </ul>
+                {price && <p className="mt-5 text-sm font-bold text-brand">{price}</p>}
                 <button
                   type="button"
                   onClick={() => onPick(id)}
@@ -157,6 +161,7 @@ function Services({ c, onPick }) {
 /* ───────────── Notre engagement : bande bleue, ponctuel ou permanent ───────────── */
 
 function Commitment({ c, onPick }) {
+  const locale = useLocale();
   return (
     <Section id="engagement" labelledBy="hostess-commitment-title" tone="brand">
       <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
@@ -166,11 +171,13 @@ function Commitment({ c, onPick }) {
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {hostessPlans.map(({ id, icon }) => {
               const Icon = iconFor(icon);
+              const price = servicePriceText(`hotesses-formule-${id}`, locale);
               return (
                 <li key={id} className="flex flex-col rounded-2xl bg-white/8 p-6 ring-1 ring-white/12">
                   <Icon className="size-6 text-gold" strokeWidth={1.7} aria-hidden="true" />
                   <h3 className="mt-4 font-sans text-lg font-bold text-white">{c.plans[id].title}</h3>
                   <p className="mt-2 flex-1 text-[15px] leading-relaxed text-white/75">{c.plans[id].text}</p>
+                  {price && <p className="mt-4 text-sm font-bold text-gold">{price}</p>}
                   <button
                     type="button"
                     onClick={() => onPick(id)}

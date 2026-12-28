@@ -1,0 +1,957 @@
+{
+ "id": "recrutement",
+ "name": "Nous rejoindre",
+ "path": "/nous-rejoindre",
+ "hint": "Les postes ouverts se gèrent dans Recrutement.",
+ "photos": [
+  {
+   "key": "photo:/nous-rejoindre:bandeau",
+   "label": "Bandeau",
+   "file": "why-team"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Bandeau",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.hero.eyebrow",
+      "en": "recrutement:en.hero.eyebrow"
+     },
+     "values": {
+      "fr": "Recrutement · Cotonou",
+      "en": "Recruitment · Cotonou"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.hero.title",
+      "en": "recrutement:en.hero.title"
+     },
+     "values": {
+      "fr": "Rejoignez les équipes",
+      "en": "Join the"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.hero.highlight",
+      "en": "recrutement:en.hero.highlight"
+     },
+     "values": {
+      "fr": "Hope Multiservices.",
+      "en": "Hope Multiservices teams."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.hero.text",
+      "en": "recrutement:en.hero.text"
+     },
+     "values": {
+      "fr": "Vous avez le sens du service ? Postulez en 2 minutes, avec ou sans CV, et rejoignez un cadre professionnel, formateur et structuré.",
+      "en": "Do you have a sense of service? Apply in 2 minutes, with or without a CV, and join a professional, supportive and well-organised workplace."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.hero.cta",
+      "en": "recrutement:en.hero.cta"
+     },
+     "values": {
+      "fr": "Voir les postes",
+      "en": "See the jobs"
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.hero.trust.0",
+      "en": "recrutement:en.hero.trust.0"
+     },
+     "values": {
+      "fr": "Contrats déclarés",
+      "en": "Declared contracts"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.hero.trust.1",
+      "en": "recrutement:en.hero.trust.1"
+     },
+     "values": {
+      "fr": "Insertion rapide",
+      "en": "Fast onboarding"
+     }
+    },
+    {
+     "label": "Élément 3",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.hero.trust.2",
+      "en": "recrutement:en.hero.trust.2"
+     },
+     "values": {
+      "fr": "Formation continue",
+      "en": "Ongoing training"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.hero.alt",
+      "en": "recrutement:en.hero.alt"
+     },
+     "values": {
+      "fr": "Deux agents en salopette rouge, prêts à intervenir",
+      "en": "Two staff members in red overalls, ready to start"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Formation d'intégration",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.hero.badge.title",
+      "en": "recrutement:en.hero.badge.title"
+     },
+     "values": {
+      "fr": "Formation d'intégration",
+      "en": "Onboarding training"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Formation d'intégration",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.hero.badge.text",
+      "en": "recrutement:en.hero.badge.text"
+     },
+     "values": {
+      "fr": "Tenue et équipements fournis",
+      "en": "Uniform and equipment provided"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pourquoi nous rejoindre",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.why.eyebrow",
+      "en": "recrutement:en.why.eyebrow"
+     },
+     "values": {
+      "fr": "Pourquoi nous rejoindre",
+      "en": "Why join us"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.why.title",
+      "en": "recrutement:en.why.title"
+     },
+     "values": {
+      "fr": "Un cadre exigeant",
+      "en": "Demanding"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.why.highlight",
+      "en": "recrutement:en.why.highlight"
+     },
+     "values": {
+      "fr": "et bienveillant.",
+      "en": "and caring."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.why.text",
+      "en": "recrutement:en.why.text"
+     },
+     "values": {
+      "fr": "Un environnement professionnel qui récompense le sérieux et l'esprit de service.",
+      "en": "A professional environment that rewards commitment and a sense of service."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Formation d'intégration",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.why.items.0.title",
+      "en": "recrutement:en.why.items.0.title"
+     },
+     "values": {
+      "fr": "Formation d'intégration",
+      "en": "Onboarding training"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Formation d'intégration",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.why.items.0.text",
+      "en": "recrutement:en.why.items.0.text"
+     },
+     "values": {
+      "fr": "Aux standards Hope : service client, hygiène, sécurité et discrétion.",
+      "en": "To Hope standards: customer service, hygiene, safety and discretion."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Tenue fournie",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.why.items.1.title",
+      "en": "recrutement:en.why.items.1.title"
+     },
+     "values": {
+      "fr": "Tenue fournie",
+      "en": "Uniform provided"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Tenue fournie",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.why.items.1.text",
+      "en": "recrutement:en.why.items.1.text"
+     },
+     "values": {
+      "fr": "Tenue et équipements professionnels remis dès l'embauche, pour travailler sereinement.",
+      "en": "Professional uniform and equipment from day one, so you can work with peace of mind."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Une filiale de HOPE Groupe",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.why.items.2.title",
+      "en": "recrutement:en.why.items.2.title"
+     },
+     "values": {
+      "fr": "Une filiale de HOPE Groupe",
+      "en": "Part of HOPE Group"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Une filiale de HOPE Groupe",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.why.items.2.text",
+      "en": "recrutement:en.why.items.2.text"
+     },
+     "values": {
+      "fr": "La stabilité et la reconnaissance d'un groupe de référence à Cotonou et au Bénin.",
+      "en": "The stability and recognition of a leading group in Cotonou and Benin."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Étapes",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.process.eyebrow",
+      "en": "recrutement:en.process.eyebrow"
+     },
+     "values": {
+      "fr": "Recrutement",
+      "en": "Recruitment"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.process.title",
+      "en": "recrutement:en.process.title"
+     },
+     "values": {
+      "fr": "Comment se passe",
+      "en": "How does"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.process.highlight",
+      "en": "recrutement:en.process.highlight"
+     },
+     "values": {
+      "fr": "le recrutement ?",
+      "en": "recruitment work?"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.process.text",
+      "en": "recrutement:en.process.text"
+     },
+     "values": {
+      "fr": "Un parcours clair, respectueux et rapide, en 4 étapes.",
+      "en": "A clear, respectful and quick process, in 4 steps."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vous postulez",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.process.steps.0.title",
+      "en": "recrutement:en.process.steps.0.title"
+     },
+     "values": {
+      "fr": "Vous postulez",
+      "en": "You apply"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vous postulez",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.process.steps.0.text",
+      "en": "recrutement:en.process.steps.0.text"
+     },
+     "values": {
+      "fr": "En ligne avec le formulaire, en 2 minutes, avec ou sans CV.",
+      "en": "Online with the form, in 2 minutes, with or without a CV."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nous vous contactons",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.process.steps.1.title",
+      "en": "recrutement:en.process.steps.1.title"
+     },
+     "values": {
+      "fr": "Nous vous contactons",
+      "en": "We contact you"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nous vous contactons",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.process.steps.1.text",
+      "en": "recrutement:en.process.steps.1.text"
+     },
+     "values": {
+      "fr": "Un premier échange et un rendez-vous, en général sous 48 à 72 h.",
+      "en": "A first chat and an appointment, usually within 48 to 72 hours."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Entretien et vérification",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.process.steps.2.title",
+      "en": "recrutement:en.process.steps.2.title"
+     },
+     "values": {
+      "fr": "Entretien et vérification",
+      "en": "Interview and checks"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Entretien et vérification",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.process.steps.2.text",
+      "en": "recrutement:en.process.steps.2.text"
+     },
+     "values": {
+      "fr": "Une rencontre dans nos locaux de Cotonou et la vérification des pièces.",
+      "en": "A meeting at our Cotonou office and a check of your documents."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Formation d'intégration",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.process.steps.3.title",
+      "en": "recrutement:en.process.steps.3.title"
+     },
+     "values": {
+      "fr": "Formation d'intégration",
+      "en": "Onboarding training"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Formation d'intégration",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.process.steps.3.text",
+      "en": "recrutement:en.process.steps.3.text"
+     },
+     "values": {
+      "fr": "Remise de la tenue Hope, signature du contrat et formation pratique.",
+      "en": "Your Hope uniform, your contract and hands-on training."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Préparer sa candidature",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.eyebrow",
+      "en": "recrutement:en.prepare.eyebrow"
+     },
+     "values": {
+      "fr": "À préparer",
+      "en": "What to prepare"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.title",
+      "en": "recrutement:en.prepare.title"
+     },
+     "values": {
+      "fr": "Ce qu'il faut",
+      "en": "What you need"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.highlight",
+      "en": "recrutement:en.prepare.highlight"
+     },
+     "values": {
+      "fr": "préparer.",
+      "en": "to prepare."
+     }
+    },
+    {
+     "label": "Titre des qualités",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.qualitiesTitle",
+      "en": "recrutement:en.prepare.qualitiesTitle"
+     },
+     "values": {
+      "fr": "Les qualités recherchées",
+      "en": "What we look for"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Ponctualité",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.qualities.0.title",
+      "en": "recrutement:en.prepare.qualities.0.title"
+     },
+     "values": {
+      "fr": "Ponctualité",
+      "en": "Punctuality"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Ponctualité",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.prepare.qualities.0.text",
+      "en": "recrutement:en.prepare.qualities.0.text"
+     },
+     "values": {
+      "fr": "Respect des plannings d'intervention et des engagements pris auprès des clients.",
+      "en": "Respecting schedules and the commitments made to clients."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Discrétion",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.qualities.1.title",
+      "en": "recrutement:en.prepare.qualities.1.title"
+     },
+     "values": {
+      "fr": "Discrétion",
+      "en": "Discretion"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Discrétion",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.prepare.qualities.1.text",
+      "en": "recrutement:en.prepare.qualities.1.text"
+     },
+     "values": {
+      "fr": "Respect de la vie privée, du secret professionnel et des lieux de vie.",
+      "en": "Respect for privacy, professional confidentiality and people's homes."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Sens du service",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.qualities.2.title",
+      "en": "recrutement:en.prepare.qualities.2.title"
+     },
+     "values": {
+      "fr": "Sens du service",
+      "en": "Sense of service"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Sens du service",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.prepare.qualities.2.text",
+      "en": "recrutement:en.prepare.qualities.2.text"
+     },
+     "values": {
+      "fr": "Écoute, courtoisie et souci du travail bien fait.",
+      "en": "Listening, courtesy and care for a job well done."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Honnêteté",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.qualities.3.title",
+      "en": "recrutement:en.prepare.qualities.3.title"
+     },
+     "values": {
+      "fr": "Honnêteté",
+      "en": "Honesty"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Honnêteté",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.prepare.qualities.3.text",
+      "en": "recrutement:en.prepare.qualities.3.text"
+     },
+     "values": {
+      "fr": "Intégrité et transparence au quotidien avec les équipes et les clients.",
+      "en": "Integrity and transparency every day with teams and clients."
+     }
+    },
+    {
+     "label": "Phrase sous les qualités",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.qualitiesNote",
+      "en": "recrutement:en.prepare.qualitiesNote"
+     },
+     "values": {
+      "fr": "Votre savoir-être et votre motivation comptent plus que vos diplômes.",
+      "en": "Your attitude and motivation matter more than your qualifications."
+     }
+    },
+    {
+     "label": "Titre « Bon à savoir »",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.goodTitle",
+      "en": "recrutement:en.prepare.goodTitle"
+     },
+     "values": {
+      "fr": "Bon à savoir",
+      "en": "Good to know"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Une pièce d'identité pour l'entretien",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.good.0.title",
+      "en": "recrutement:en.prepare.good.0.title"
+     },
+     "values": {
+      "fr": "Une pièce d'identité pour l'entretien",
+      "en": "ID for the interview"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Une pièce d'identité pour l'entretien",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.prepare.good.0.text",
+      "en": "recrutement:en.prepare.good.0.text"
+     },
+     "values": {
+      "fr": "Certificat d'identification personnelle (CIP), carte d'identité biométrique ou passeport en cours de validité.",
+      "en": "Personal identification certificate (CIP), biometric ID card or valid passport."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Votre CV si vous en avez un (facultatif)",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.good.1.title",
+      "en": "recrutement:en.prepare.good.1.title"
+     },
+     "values": {
+      "fr": "Votre CV si vous en avez un (facultatif)",
+      "en": "Your CV if you have one (optional)"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Votre CV si vous en avez un (facultatif)",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.prepare.good.1.text",
+      "en": "recrutement:en.prepare.good.1.text"
+     },
+     "values": {
+      "fr": "Aucun CV obligatoire : nous privilégions votre engagement et votre envie d'apprendre.",
+      "en": "No CV required: we value your commitment and your willingness to learn."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Votre permis de conduire (chauffeurs)",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.good.2.title",
+      "en": "recrutement:en.prepare.good.2.title"
+     },
+     "values": {
+      "fr": "Votre permis de conduire (chauffeurs)",
+      "en": "Your driving licence (drivers)"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Votre permis de conduire (chauffeurs)",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.prepare.good.2.text",
+      "en": "recrutement:en.prepare.good.2.text"
+     },
+     "values": {
+      "fr": "Permis valide correspondant à la catégorie du véhicule (B, C ou D).",
+      "en": "A valid licence for the vehicle category (B, C or D)."
+     }
+    },
+    {
+     "label": "Aide",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.help",
+      "en": "recrutement:en.prepare.help"
+     },
+     "values": {
+      "fr": "Besoin d'aide pour préparer vos documents ? Notre équipe vous accompagne.",
+      "en": "Need help preparing your documents? Our team will help you."
+     }
+    },
+    {
+     "label": "Avertissement",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.scam",
+      "en": "recrutement:en.prepare.scam"
+     },
+     "values": {
+      "fr": "Hope Multiservices ne demande jamais d'argent pour un recrutement ou une formation.",
+      "en": "Hope Multiservices never asks for money for recruitment or training."
+     }
+    },
+    {
+     "label": "Avertissement, suite",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.prepare.scamCall",
+      "en": "recrutement:en.prepare.scamCall"
+     },
+     "values": {
+      "fr": "Un doute ? Appelez le",
+      "en": "In doubt? Call"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Questions fréquentes",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.faq.eyebrow",
+      "en": "recrutement:en.faq.eyebrow"
+     },
+     "values": {
+      "fr": "Questions fréquentes",
+      "en": "Frequently asked questions"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.faq.title",
+      "en": "recrutement:en.faq.title"
+     },
+     "values": {
+      "fr": "Avant",
+      "en": "Before"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.faq.highlight",
+      "en": "recrutement:en.faq.highlight"
+     },
+     "values": {
+      "fr": "de postuler.",
+      "en": "you apply."
+     }
+    },
+    {
+     "label": "Questions et réponses",
+     "type": "list",
+     "item": "une question",
+     "title": "q",
+     "keys": {
+      "fr": "recrutement:fr.faq.items",
+      "en": "recrutement:en.faq.items"
+     },
+     "values": {
+      "fr": [
+       {
+        "q": "Dois-je avoir un CV ?",
+        "a": "Non, le CV est facultatif. Nous évaluons avant tout votre sérieux, votre ponctualité, votre état d'esprit et votre envie d'apprendre, lors de l'entretien."
+       },
+       {
+        "q": "Puis-je postuler directement par WhatsApp ?",
+        "a": "Non, les candidatures passent par le formulaire de cette page : il prend 2 minutes et vous pouvez y joindre votre CV. WhatsApp reste ouvert pour vos questions."
+       },
+       {
+        "q": "Combien de temps pour avoir une réponse ?",
+        "a": "Notre équipe vous contacte en général sous 48 à 72 h."
+       },
+       {
+        "q": "Puis-je postuler à plusieurs postes à la fois ?",
+        "a": null
+       },
+       {
+        "q": "Le recrutement ou la formation sont-ils payants ?",
+        "a": "Non. Hope Multiservices ne demande jamais d'argent pour un recrutement ou une formation."
+       },
+       {
+        "q": "Que deviennent mes informations personnelles ?",
+        "a": "Elles servent uniquement à traiter votre candidature et sont conservées 12 mois après le dernier contact, puis supprimées. Vous pouvez demander leur suppression à tout moment."
+       }
+      ],
+      "en": [
+       {
+        "q": "Do I need a CV?",
+        "a": "No, a CV is optional. Above all, we assess your reliability, punctuality, attitude and willingness to learn during the interview."
+       },
+       {
+        "q": "Can I apply directly on WhatsApp?",
+        "a": "No, applications go through the form on this page: it takes 2 minutes and you can attach your CV. WhatsApp is still open for your questions."
+       },
+       {
+        "q": "How long until I hear back?",
+        "a": "Our team usually contacts you within 48 to 72 hours."
+       },
+       {
+        "q": "Can I apply for several positions at once?",
+        "a": null
+       },
+       {
+        "q": "Do I have to pay for recruitment or training?",
+        "a": "No. Hope Multiservices never asks for money for recruitment or training."
+       },
+       {
+        "q": "What happens to my personal information?",
+        "a": "It is only used to process your application and is kept for 12 months after the last contact, then deleted. You can ask for it to be deleted at any time."
+       }
+      ]
+     },
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "i18n": true
+      },
+      {
+       "key": "a",
+       "label": "Réponse",
+       "type": "long",
+       "i18n": true,
+       "optional": true,
+       "hint": "Sans réponse, la question n'est pas affichée."
+      }
+     ],
+     "keep": [],
+     "blank": {
+      "q": "",
+      "a": ""
+     }
+    }
+   ]
+  },
+  {
+   "label": "Fin de page",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.final.title",
+      "en": "recrutement:en.final.title"
+     },
+     "values": {
+      "fr": "Prêt(e) à",
+      "en": "Ready to"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.final.highlight",
+      "en": "recrutement:en.final.highlight"
+     },
+     "values": {
+      "fr": "nous rejoindre ?",
+      "en": "join us?"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.final.text",
+      "en": "recrutement:en.final.text"
+     },
+     "values": {
+      "fr": "Faites le premier pas vers un emploi stable et valorisant chez Hope Multiservices, à Cotonou.",
+      "en": "Take the first step towards a stable, rewarding job at Hope Multiservices in Cotonou."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.final.cta",
+      "en": "recrutement:en.final.cta"
+     },
+     "values": {
+      "fr": "Voir les postes",
+      "en": "See the jobs"
+     }
+    },
+    {
+     "label": "Bouton WhatsApp",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.final.whatsapp",
+      "en": "recrutement:en.final.whatsapp"
+     },
+     "values": {
+      "fr": "Poser une question sur WhatsApp",
+      "en": "Ask a question on WhatsApp"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "recrutement:fr.meta.title",
+      "en": "recrutement:en.meta.title"
+     },
+     "values": {
+      "fr": "Nous rejoindre · Recrutement · Hope Multiservices",
+      "en": "Careers · Join us · Hope Multiservices"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "recrutement:fr.meta.description",
+      "en": "recrutement:en.meta.description"
+     },
+     "values": {
+      "fr": "Agents d'entretien, aides à domicile, cuisiniers, concierges, chauffeurs : postulez chez Hope Multiservices à Cotonou, avec ou sans CV.",
+      "en": "Cleaners, home helpers, cooks, concierges, drivers: apply to Hope Multiservices in Cotonou, with or without a CV."
+     }
+    }
+   ]
+  }
+ ]
+}

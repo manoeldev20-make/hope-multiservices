@@ -13,6 +13,8 @@ const VARIANTS = {
   ghost: "text-brand hover:bg-brand-soft",
   danger: "bg-bad text-white hover:bg-[#86211a]",
   quietDanger: "text-bad hover:bg-bad-soft",
+  gold: "bg-gold text-brand-deep hover:bg-[#e0be4d]",
+  onDark: "text-white hover:bg-white/10",
 };
 export function Button({ variant = "primary", small, icon: Icon, to, className, children, ...props }) {
   const classes = cx(
@@ -211,9 +213,11 @@ export const Select = ({ options, placeholder, className, ...props }) => (
     {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
   </select>
 );
+/** Hauteur du texte saisi. */
+export const GrowingTextarea = (props) => <Textarea rows={2} className="field-sizing-content" {...props} />;
 /** Nombre entier (FCFA, personnes…). onValue reçoit un nombre, ou NaN si le champ est vide. */
 export const NumberInput = ({ value, onValue, ...props }) => (
-  <Input type="number" inputMode="numeric" min="0" value={Number.isNaN(value) ? "" : value} onChange={(e) => onValue(e.target.valueAsNumber)} {...props} />
+  <Input type="number" inputMode="numeric" min="0" value={value == null || Number.isNaN(value) ? "" : value} onChange={(e) => onValue(e.target.valueAsNumber)} {...props} />
 );
 export const Check = ({ label, className, ...props }) => (
   <label className={cx("flex min-h-11 items-center gap-2.5 font-medium", className)}>
@@ -271,8 +275,8 @@ export function Modal({ title, onClose, children, size = "md" }) {
   );
 }
 
-/** Fenêtre avec formulaire. onSubmit renvoie { ok, error } : elle se ferme si l'action réussit. */
-export function FormModal({ title, onClose, onSubmit, action = "Enregistrer", danger, size, children }) {
+/** Fenêtre avec formulaire. onSubmit renvoie { ok, error } : elle se ferme si l'action réussit. aside : autre bouton, à gauche. */
+export function FormModal({ title, onClose, onSubmit, action = "Enregistrer", danger, size, aside, children }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return (
@@ -291,6 +295,7 @@ export function FormModal({ title, onClose, onSubmit, action = "Enregistrer", da
         <div className="grid gap-4 sm:grid-cols-2">{children}</div>
         {error && <p role="alert" className="mt-4 rounded-lg bg-bad-soft px-3 py-2.5 font-medium text-bad">{error}</p>}
         <div className="mt-6 flex flex-wrap justify-end gap-2">
+          {aside && <span className="mr-auto">{aside}</span>}
           <Button variant="secondary" onClick={onClose}>Annuler</Button>
           <Button type="submit" disabled={busy} variant={danger ? "danger" : "primary"}>{action}</Button>
         </div>
@@ -320,13 +325,13 @@ const PAGE = 12;
 /**
  * Tableau sur grand écran, cartes sur téléphone.
  * columns : [{ label, render(ligne), align?: "right", actions?: true }] ; la première colonne sert de titre aux cartes.
- * Pages : découpées ici, ou par le serveur si meta et onPage sont donnés.
+ * Pages : découpées ici (size lignes), ou par le serveur si meta et onPage sont donnés.
  */
-export function DataTable({ columns, rows, empty = "Aucun résultat.", rowKey = (r) => r.id, meta, onPage }) {
+export function DataTable({ columns, rows, empty = "Aucun résultat.", rowKey = (r) => r.id, size: rowsPerPage = PAGE, meta, onPage }) {
   const [page, setPage] = useState(0);
-  const { total, per_page: size, last_page: pages } = meta ?? { total: rows.length, per_page: PAGE, last_page: Math.max(1, Math.ceil(rows.length / PAGE)) };
+  const { total, per_page: size, last_page: pages } = meta ?? { total: rows.length, per_page: rowsPerPage, last_page: Math.max(1, Math.ceil(rows.length / rowsPerPage)) };
   const at = meta ? meta.current_page - 1 : Math.min(page, pages - 1);
-  const visible = meta ? rows : rows.slice(at * PAGE, (at + 1) * PAGE);
+  const visible = meta ? rows : rows.slice(at * size, (at + 1) * size);
   const go = meta ? (n) => onPage(n + 1) : setPage;
   if (!rows.length) return <Empty>{empty}</Empty>;
   const [first, ...rest] = columns;

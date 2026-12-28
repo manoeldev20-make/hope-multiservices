@@ -72,8 +72,6 @@ export const APPLICATION_STATUS = {
 };
 export const METHODS = { mtn: "MTN MoMo", moov: "Moov Money", celtiis: "Celtiis Cash", carte: "Carte bancaire", especes: "Espèces", virement: "Virement" };
 export const ONLINE_METHODS = ["mtn", "moov", "celtiis", "carte"];
-export const LODGING_TYPES = { villa: "Villa", appartement: "Appartement", duplex: "Duplex" };
-export const BLOCK_REASONS = { partenaire: "Partenaire", entretien: "Entretien" };
 export const FREQUENCIES = { hebdomadaire: "Chaque semaine", mensuelle: "Chaque mois", trimestrielle: "Chaque trimestre" };
 
 /** { a: "A" } ou { a: { label: "A" } } → options d'un <select>. */

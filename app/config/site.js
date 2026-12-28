@@ -1,9 +1,12 @@
+import { editable } from "~/lib/editable";
+
 /**
  * Informations générales du site.
- * Coordonnées reprises de la version v3 (maquettes) : À VALIDER par HOPE Groupe.
+ * Coordonnées reprises de la version v3 (maquettes) : À VALIDER par HOPE Groupe, puis à modifier
+ * dans le tableau de bord (Contenus, Coordonnées et mentions).
  * Les valeurs à null ne s'affichent pas tant qu'elles ne sont pas renseignées.
  */
-export const site = {
+export const site = editable("site", {
   name: "Hope Multiservices",
   // Adresse publique du site, sans / final : à changer avec le vrai nom de domaine
   url: "https://hope-multiservices.vercel.app",
@@ -24,7 +27,7 @@ export const site = {
     whatsapp: "2290148647909", // À VALIDER : numéro international sans +
     email: "contact@hope-groupe.com", // À VALIDER
     address: null, // à fournir (la carte de la page Contact apparaît une fois renseignée)
-    hours: null, // à fournir
+    hours: { fr: null, en: null }, // à fournir
     city: { fr: "Cotonou, Bénin", en: "Cotonou, Benin" },
     responseTime: { fr: "2 h ouvrées", en: "2 business hours" },
   },
@@ -36,4 +39,4 @@ export const site = {
   apiBaseUrl: (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, ""),
   locales: ["fr", "en"],
   defaultLocale: "fr",
-};
+});

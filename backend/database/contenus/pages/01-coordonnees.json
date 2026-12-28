@@ -1,0 +1,136 @@
+{
+ "id": "coordonnees",
+ "name": "Coordonnées et mentions de l'entreprise",
+ "path": "/contact",
+ "hint": "Reprises partout sur le site : en-tête, pied de page, contact et textes légaux.",
+ "photos": [],
+ "sections": [
+  {
+   "label": "Coordonnées",
+   "fields": [
+    {
+     "label": "Téléphone",
+     "type": "text",
+     "key": "site:contact.phone",
+     "value": "+229 01 48 64 79 09",
+     "optional": true
+    },
+    {
+     "label": "Numéro WhatsApp",
+     "type": "text",
+     "key": "site:contact.whatsapp",
+     "value": "2290148647909",
+     "optional": true,
+     "hint": "Avec l'indicatif 229."
+    },
+    {
+     "label": "E-mail",
+     "type": "text",
+     "key": "site:contact.email",
+     "value": "contact@hope-groupe.com",
+     "optional": true
+    },
+    {
+     "label": "Adresse des bureaux",
+     "type": "text",
+     "key": "site:contact.address",
+     "value": null,
+     "optional": true
+    },
+    {
+     "label": "Jours et heures d'ouverture",
+     "type": "text",
+     "optional": true,
+     "keys": {
+      "fr": "site:contact.hours.fr",
+      "en": "site:contact.hours.en"
+     },
+     "values": {
+      "fr": null,
+      "en": null
+     }
+    }
+   ]
+  },
+  {
+   "label": "Entreprise",
+   "fields": [
+    {
+     "label": "Raison sociale",
+     "type": "text",
+     "key": "legal:companyName",
+     "value": "Hope Multiservices",
+     "optional": true
+    },
+    {
+     "label": "Forme juridique et capital",
+     "type": "text",
+     "key": "legal:legalForm",
+     "value": null,
+     "optional": true
+    },
+    {
+     "label": "Numéro RCCM",
+     "type": "text",
+     "key": "legal:rccm",
+     "value": null,
+     "optional": true
+    },
+    {
+     "label": "Numéro IFU",
+     "type": "text",
+     "key": "legal:ifu",
+     "value": null,
+     "optional": true
+    },
+    {
+     "label": "Siège social",
+     "type": "text",
+     "key": "legal:address",
+     "value": null,
+     "optional": true
+    },
+    {
+     "label": "Représentant légal",
+     "type": "text",
+     "key": "legal:director",
+     "value": null,
+     "optional": true
+    }
+   ]
+  },
+  {
+   "label": "Données personnelles et hébergement",
+   "fields": [
+    {
+     "label": "E-mail pour les données personnelles",
+     "type": "text",
+     "key": "legal:privacyEmail",
+     "value": "contact@hope-groupe.com",
+     "optional": true
+    },
+    {
+     "label": "Déclaration APDP",
+     "type": "text",
+     "key": "legal:apdpDeclaration",
+     "value": null,
+     "optional": true
+    },
+    {
+     "label": "Hébergeur du site",
+     "type": "text",
+     "key": "legal:host",
+     "value": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723 (vercel.com)",
+     "optional": true
+    },
+    {
+     "label": "Date de mise à jour des textes légaux",
+     "type": "date",
+     "key": "legal:updatedAt",
+     "value": "2026-12-22",
+     "optional": true
+    }
+   ]
+  }
+ ]
+}

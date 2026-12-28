@@ -29,6 +29,9 @@ class AppServiceProvider extends ServiceProvider
             Gate::define($permission->value, fn (User $user) => $user->allows($permission));
         }
 
+        // Photos du site : tous ceux qui modifient des textes, des logements ou des véhicules
+        Gate::define('media.send', fn (User $user) => $user->allows(Permission::EditContent) || $user->allows(Permission::EditListings) || $user->allows(Permission::EditVehicles));
+
         // Formulaires publics. Limites larges : plusieurs clients d'un opérateur mobile partagent la même adresse IP.
         RateLimiter::for('forms', fn (Request $request) => [
             Limit::perMinute(10)->by('minute:'.$request->ip()),

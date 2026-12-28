@@ -23,6 +23,7 @@ import hostessImage from "~/assets/images/hotesses-entreprise.webp";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { ButtonLink } from "~/components/ui/Button";
 import { Consent, Field, FormCard, FormError, FormSuccess, Input, Select, SubmitButton, Textarea, Trap } from "~/components/ui/Form";
+import { Img } from "~/components/ui/Img";
 import { SectionHeading } from "~/components/ui/SectionHeading";
 import { getBrand } from "~/config/brands";
 import { site } from "~/config/site";
@@ -123,7 +124,7 @@ export function BusinessHero() {
         </div>
 
         <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-full">
-          <img
+          <Img
             src={heroImage}
             alt={t("b2b.hero.imageAlt")}
             fetchPriority="high"
@@ -172,7 +173,7 @@ export function BusinessOffers({ onPick }) {
                 className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_48px_-32px_rgba(1,49,131,0.35)]"
               >
                 <div className="relative aspect-[4/3]">
-                  <img
+                  <Img
                     src={image}
                     alt={t(`b2b.offers.items.${key}.alt`)}
                     loading="lazy"

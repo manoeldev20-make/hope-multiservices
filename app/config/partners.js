@@ -29,6 +29,7 @@ import revia from "~/assets/partners/revia.png";
 import tabc from "~/assets/partners/tabc.png";
 import tawalaAdvisory from "~/assets/partners/tawala-advisory.png";
 import wegalSpace from "~/assets/partners/wegal-space.png";
+import { editable } from "~/lib/editable";
 
 export const partners = [
   { name: "Tawala Advisory", logo: tawalaAdvisory },
@@ -47,3 +48,5 @@ export const partners = [
   { name: "Elyom Tech", logo: elyomTech },
   { name: "Africa Invest House", logo: africaInvestHouse },
 ];
+
+editable("partenaires", { items: partners });

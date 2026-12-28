@@ -12,6 +12,7 @@ import signature960 from "~/assets/images/hero-signature-960.webp";
 import signature1920 from "~/assets/images/hero-signature-1920.webp";
 import wavigo960 from "~/assets/images/hero-wavigo-960.webp";
 import wavigo1920 from "~/assets/images/hero-wavigo-1920.webp";
+import { Img } from "~/components/ui/Img";
 import { getBrand } from "~/config/brands";
 import { BrandAnchor } from "~/components/ui/BrandAnchor";
 import { cx } from "~/lib/cx";
@@ -75,7 +76,7 @@ export function HeroSlideshow() {
               i === index ? "opacity-100" : "opacity-0",
             )}
           >
-            <img
+            <Img
               src={src1920}
               srcSet={`${src960} 960w, ${src1920} 1920w`}
               sizes="(min-width: 1024px) 75vw, 100vw"

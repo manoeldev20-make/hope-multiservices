@@ -1,10 +1,11 @@
 /*
-  Page Tourisme (/tourisme) : textes propres à la page (hero hors événement, agenda culturel,
-  séjours et vacances). Le module des Vodun Days garde ses textes dans content/vodunDays.js.
-  Événements et dates : config/tourism.js.
+  Page Tourisme (/tourisme) : textes de la page (bandeau hors événement, agenda culturel, séjours et vacances).
+  Sections communes (guide, galerie, services, FAQ) : content/vodunDays.js. Événements : content/tourismEvents.js.
   Textes rédigés le 22/12/2026, à faire valider par HOPE Groupe.
 */
-export const tourismContent = {
+import { editable } from "~/lib/editable";
+
+export const tourismContent = editable("tourisme-textes", {
   fr: {
     meta: {
       title: "Tourisme au Bénin · Festivals, vacances et séjours · Hope Multiservices",
@@ -29,11 +30,15 @@ export const tourismContent = {
       cta: "J'organise mon séjour",
       whatsapp: "WhatsApp Hope",
       featured: "À la une",
+      countdown: { label: "Début dans", live: "C'est en ce moment : bonne fête !", days: "jours", hours: "heures", minutes: "min", seconds: "s" },
     },
+    highlights: { eyebrow: "À ne pas manquer", title: "Les temps forts", highlight: "de l'événement.", link: "Voir le site officiel" },
+    program: { eyebrow: "Programme", title: "Le programme", highlight: "jour par jour.", guide: "Réserver un guide pour ce jour", stay: "Organiser mon séjour" },
     messages: {
       plan: "je souhaite organiser un séjour au Bénin",
       info: "je souhaite des informations sur vos séjours au Bénin",
       event: (name) => `je souhaite organiser mon séjour pour ${name}`,
+      eventInfo: (name) => `je souhaite des informations sur vos offres pour ${name}`,
       stay: (name) => `je souhaite organiser un séjour « ${name} » au Bénin`,
     },
     subnav: {
@@ -51,56 +56,6 @@ export const tourismContent = {
       program: "Programme jour par jour",
       official: "Site officiel",
       note: "Les dates sont mises à jour dès l'annonce officielle des organisateurs.",
-    },
-    events: {
-      "vodun-days": {
-        name: "Vodun Days",
-        period: "2 au 9 janvier 2027",
-        place: "Ouidah",
-        text: "Huit jours de célébrations du patrimoine vodun : cérémonies, spectacles à l'Arène, couvents et places en fête.",
-      },
-      finab: {
-        name: "FInAB, Festival international des arts du Bénin",
-        period: "Fin février · début mars",
-        place: "Cotonou",
-        text: "Arts de la scène, musiques et expositions : le grand rendez-vous artistique de Cotonou.",
-      },
-      nonvitcha: {
-        name: "Nonvitcha",
-        period: "Week-end de Pentecôte",
-        place: "Grand-Popo",
-        text: "La plus ancienne fête de retrouvailles du Bénin, celle des communautés Xwla et Xwéla, au bord de l'océan.",
-      },
-      masques: {
-        name: "Festival des Masques",
-        period: "Fin juillet",
-        place: "Porto-Novo",
-        text: "Deux jours autour des traditions du masque dans la capitale : Egungun, Gèlèdè, Zangbéto et invités du monde entier.",
-      },
-      igname: {
-        name: "Fête de l'igname",
-        period: "Chaque 15 août",
-        place: "Savalou, Dassa-Zoumè, Bassila",
-        text: "La fête des prémices qui lance la nouvelle récolte : cérémonies royales, danses et cuisine autour de l'igname.",
-      },
-      gaani: {
-        name: "Gaani",
-        period: "Fin août",
-        place: "Nikki",
-        text: "La grande fête identitaire des Baatombu au royaume de Nikki : cavaliers, tambours sacrés et défilés royaux.",
-      },
-      kaleta: {
-        name: "Carnaval Kaleta et arts agoudas",
-        period: "Décembre",
-        place: "Ouidah",
-        text: "Masques, costumes et défilés dans les rues de Ouidah, avec l'héritage afro-brésilien des Agoudas.",
-      },
-      weloveya: {
-        name: "WeLovEya",
-        period: "26 et 27 décembre 2026",
-        place: "Cotonou, place de l'Amazone",
-        text: "Le festival des musiques urbaines et de l'afrobeat qui clôture l'année à Cotonou.",
-      },
     },
     stays: {
       eyebrow: "Hors festivals",
@@ -178,11 +133,15 @@ export const tourismContent = {
       cta: "Plan my stay",
       whatsapp: "WhatsApp Hope",
       featured: "Featured",
+      countdown: { label: "Starts in", live: "It is happening now: enjoy!", days: "days", hours: "hours", minutes: "min", seconds: "s" },
     },
+    highlights: { eyebrow: "Not to be missed", title: "The highlights", highlight: "of the event.", link: "See the official website" },
+    program: { eyebrow: "Programme", title: "The programme", highlight: "day by day.", guide: "Book a guide for this day", stay: "Plan my stay" },
     messages: {
       plan: "I would like to organise a stay in Benin",
       info: "I would like information about your stays in Benin",
       event: (name) => `I would like to organise my stay for ${name}`,
+      eventInfo: (name) => `I would like some information about your offers for ${name}`,
       stay: (name) => `I would like to organise a “${name}” stay in Benin`,
     },
     subnav: {
@@ -200,56 +159,6 @@ export const tourismContent = {
       program: "Day-by-day programme",
       official: "Official website",
       note: "Dates are updated as soon as the organisers announce them.",
-    },
-    events: {
-      "vodun-days": {
-        name: "Vodun Days",
-        period: "2 to 9 January 2027",
-        place: "Ouidah",
-        text: "Eight days celebrating Vodun heritage: ceremonies, shows at the Arena, convents and squares in celebration.",
-      },
-      finab: {
-        name: "FInAB, International Arts Festival of Benin",
-        period: "Late February · early March",
-        place: "Cotonou",
-        text: "Performing arts, music and exhibitions: Cotonou's major arts festival.",
-      },
-      nonvitcha: {
-        name: "Nonvitcha",
-        period: "Pentecost weekend",
-        place: "Grand-Popo",
-        text: "Benin's oldest reunion festival, of the Xwla and Xwéla communities, by the ocean.",
-      },
-      masques: {
-        name: "Festival des Masques",
-        period: "Late July",
-        place: "Porto-Novo",
-        text: "Two days celebrating mask traditions in the capital: Egungun, Gèlèdè, Zangbéto and guests from around the world.",
-      },
-      igname: {
-        name: "Yam Festival",
-        period: "Every 15 August",
-        place: "Savalou, Dassa-Zoumè, Bassila",
-        text: "The first-fruits festival that opens the new harvest: royal ceremonies, dances and yam-based cuisine.",
-      },
-      gaani: {
-        name: "Gaani",
-        period: "Late August",
-        place: "Nikki",
-        text: "The great identity festival of the Baatombu in the kingdom of Nikki: horsemen, sacred drums and royal parades.",
-      },
-      kaleta: {
-        name: "Kaleta Carnival and Agouda arts",
-        period: "December",
-        place: "Ouidah",
-        text: "Masks, costumes and parades in the streets of Ouidah, with the Afro-Brazilian heritage of the Agoudas.",
-      },
-      weloveya: {
-        name: "WeLovEya",
-        period: "26 and 27 December 2026",
-        place: "Cotonou, Place de l'Amazone",
-        text: "The urban music and afrobeat festival that closes the year in Cotonou.",
-      },
     },
     stays: {
       eyebrow: "Beyond festivals",
@@ -303,4 +212,4 @@ export const tourismContent = {
       },
     },
   },
-};
+});

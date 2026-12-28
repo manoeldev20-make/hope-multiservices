@@ -1,10 +1,11 @@
 /*
   Hope Conciergerie : catalogue (logements, véhicules) et textes de la page, en français et en anglais.
   Repris de la version v3.
+  - Catalogue et prix : valeurs de départ, modifiables dans le tableau de bord (écrans Logements, Véhicules et Tarifs).
   - Tarifs INDICATIFS en FCFA (par nuit ou par jour), à confirmer par HOPE Groupe (config/pricing.js).
   - example: true = offre d'exemple ajoutée dans v3 pour montrer la grille, avec une photo d'illustration
     (banque gratuite) : à remplacer par le catalogue réel. SHOW_EXAMPLES = false les masque toutes.
-  - fiche : identifiant d'une fiche détaillée (content/fiches.js), sinon la carte ouvre le formulaire.
+  - page: true = le produit a sa page détaillée (content/fiches.js), sinon la carte ouvre le formulaire.
 */
 import appartementFidjrosse from "~/assets/images/log-appartement-fidjrosse.webp";
 import appartementGanhi from "~/assets/images/log-appartement-ganhi.webp";
@@ -28,6 +29,8 @@ import toyotaLandCruiser from "~/assets/images/veh-toyota-land-cruiser-v8.webp";
 import toyotaPrado from "~/assets/images/veh-toyota-prado.webp";
 import toyotaRav4 from "~/assets/images/veh-toyota-rav4.webp";
 import keys from "~/assets/images/vodun/keys.webp";
+import { DETAILS } from "~/content/fiches";
+import { editable } from "~/lib/editable";
 
 /** Afficher les offres d'exemple (photos d'illustration) de la version v3. */
 export const SHOW_EXAMPLES = true;
@@ -60,7 +63,7 @@ export const DRIVER_OPTIONS = [
 const L = (fr, en = fr) => ({ fr, en });
 
 export const LODGINGS = [
-  { id: "villa-duplex-haie-vive", title: L("Villa duplex avec piscine", "Duplex villa with pool"), area: "Haie Vive", type: "villa", details: L("3 chambres · Piscine privée · Groupe électrogène", "3 bedrooms · Private pool · Generator"), guests: 6, price: 120000, unit: "nuit", image: villaDuplex, alt: L("Villa blanche avec piscine et jardin", "White villa with pool and garden"), fiche: "villa-duplex-haie-vive" },
+  { id: "villa-duplex-haie-vive", title: L("Villa duplex avec piscine", "Duplex villa with pool"), area: "Haie Vive", type: "villa", details: L("3 chambres · Piscine privée · Groupe électrogène", "3 bedrooms · Private pool · Generator"), guests: 6, price: 120000, unit: "nuit", image: villaDuplex, alt: L("Villa blanche avec piscine et jardin", "White villa with pool and garden"), page: true, ...DETAILS["villa-duplex-haie-vive"] },
   { id: "villa-olympe", title: L("Villa Olympe"), area: "Haie Vive", type: "villa", details: L("4 chambres · Piscine privée · Fibre optique", "4 bedrooms · Private pool · Fibre internet"), guests: 8, price: 150000, unit: "nuit", image: villaOlympe, alt: L("Villa contemporaine blanche avec piscine", "Contemporary white villa with pool") },
   { id: "attique-littoral", title: L("Attique Littoral", "Littoral Penthouse"), area: "Fidjrossè", type: "appartement", details: L("2 chambres · Vue mer · Terrasse", "2 bedrooms · Sea view · Terrace"), guests: 4, price: 65000, unit: "nuit", image: attiqueLittoral, alt: L("Résidence blanche entourée de jardins", "White residence surrounded by gardens") },
   { id: "duplex-executif", title: L("Duplex Exécutif", "Executive Duplex"), area: "Haie Vive", type: "duplex", details: L("3 chambres · Bureau · Ménage inclus", "3 bedrooms · Study · Cleaning included"), guests: 6, price: 95000, unit: "nuit", image: duplexExecutif, alt: L("Façade moderne d'un duplex sur deux niveaux", "Modern two-storey duplex facade") },
@@ -74,7 +77,7 @@ export const LODGINGS = [
 ].filter((item) => SHOW_EXAMPLES || !item.example);
 
 export const VEHICLES = [
-  { id: "toyota-rav4", title: L("Toyota RAV4"), area: "Cotonou", type: "suv", details: L("Boîte auto · Climatisation · CarPlay", "Automatic · Air conditioning · CarPlay"), seats: 5, driver: ["avec", "sans"], price: 50000, unit: "jour", image: toyotaRav4, alt: L("Toyota RAV4 blanc", "White Toyota RAV4"), fiche: "toyota-rav4", contain: true },
+  { id: "toyota-rav4", title: L("Toyota RAV4"), area: "Cotonou", type: "suv", details: L("Boîte auto · Climatisation · CarPlay", "Automatic · Air conditioning · CarPlay"), seats: 5, driver: ["avec", "sans"], price: 50000, unit: "jour", image: toyotaRav4, alt: L("Toyota RAV4 blanc", "White Toyota RAV4"), contain: true, page: true, ...DETAILS["toyota-rav4"] },
   { id: "toyota-prado", title: L("Toyota Land Cruiser Prado"), area: "Cotonou", type: "4x4", details: L("7 places · Climatisation · Longs trajets", "7 seats · Air conditioning · Long journeys"), seats: 7, driver: ["avec"], price: 75000, unit: "jour", image: toyotaPrado, alt: L("Toyota Land Cruiser Prado blanc", "White Toyota Land Cruiser Prado") },
   { id: "mercedes-classe-e", title: L("Mercedes-Benz Classe E", "Mercedes-Benz E-Class"), area: "Cotonou", type: "berline", details: L("Intérieur cuir · Avec chauffeur", "Leather interior · With driver"), seats: 4, driver: ["avec"], price: 90000, unit: "jour", image: mercedesClasseE, alt: L("Mercedes Classe E noire", "Black Mercedes E-Class") },
   { id: "hyundai-tucson", title: L("Hyundai Tucson"), area: "Cotonou", type: "suv", details: L("Boîte auto · Climatisation · Essence", "Automatic · Air conditioning · Petrol"), seats: 5, driver: ["avec", "sans"], price: 50000, unit: "jour", image: hyundaiTucson, alt: L("Hyundai Tucson gris", "Grey Hyundai Tucson") },
@@ -86,13 +89,22 @@ export const VEHICLES = [
   { id: "toyota-hiace", title: L("Toyota Hiace"), area: "Cotonou", type: "minibus", details: L("14 places · Groupes et transferts", "14 seats · Groups and transfers"), seats: 14, driver: ["avec"], price: 85000, unit: "jour", image: toyotaHiace, alt: L("Minibus Toyota Hiace gris argent", "Silver Toyota Hiace minibus"), example: true },
 ].filter((item) => SHOW_EXAMPLES || !item.example);
 
-export const LODGING_AREAS = [...new Set(LODGINGS.map((l) => l.area))].sort();
+editable("catalogue", { logements: LODGINGS, vehicules: VEHICLES });
 
-/** Chemins des fiches détaillées. */
-export const FICHE_PATHS = {
-  "villa-duplex-haie-vive": "/conciergerie/logements/villa-duplex-haie-vive",
-  "toyota-rav4": "/conciergerie/vehicules/toyota-rav4",
-};
+/** Quartiers des logements affichés, pour le filtre. */
+export const lodgingAreas = () => [...new Set(LODGINGS.map((l) => l.area))].sort();
+
+/** Produit qui a sa page détaillée : { item, kind }. Masqué ou supprimé : la page n'est plus proposée. */
+export function productPage(id) {
+  const named = (item) => item.page && item.id === id;
+  const lodging = LODGINGS.find(named);
+  if (lodging) return { item: lodging, kind: "logement" };
+  const vehicle = VEHICLES.find(named);
+  return vehicle ? { item: vehicle, kind: "vehicule" } : null;
+}
+
+/** Adresse de la page détaillée d'un produit, ou null : la carte ouvre alors le formulaire. */
+export const productPath = (item, kind) => (item.page ? `/conciergerie/${kind === "vehicule" ? "vehicules" : "logements"}/${item.id}` : null);
 
 const fr = {
   meta: {
@@ -376,4 +388,4 @@ const en = {
   },
 };
 
-export const conciergerie = { fr, en };
+export const conciergerie = editable("conciergerie", { fr, en });

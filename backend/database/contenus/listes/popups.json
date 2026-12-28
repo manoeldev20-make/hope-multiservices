@@ -1,0 +1,490 @@
+{
+ "id": "popups",
+ "right": "content.edit",
+ "path": "/",
+ "field": {
+  "label": "Pop-up",
+  "type": "list",
+  "item": "un pop-up",
+  "title": "title",
+  "photo": "photos",
+  "key": "popups:items",
+  "fields": [
+   {
+    "key": "off",
+    "label": "Masqué sur le site",
+    "type": "bool"
+   },
+   {
+    "key": "title",
+    "label": "Titre",
+    "type": "text",
+    "i18n": true
+   },
+   {
+    "key": "eyebrow",
+    "label": "Petite ligne au-dessus du titre",
+    "type": "text",
+    "i18n": true,
+    "optional": true,
+    "hint": "Ex. le lieu et les dates."
+   },
+   {
+    "key": "text",
+    "label": "Texte",
+    "type": "long",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "until",
+    "label": "Compter les jours jusqu'au",
+    "type": "date",
+    "optional": true,
+    "hint": "Affiche « Dans 5 jours ». Vide : rien."
+   },
+   {
+    "key": "photos",
+    "label": "Photos",
+    "type": "list",
+    "item": "une photo",
+    "title": "alt",
+    "photo": "src",
+    "optional": true,
+    "fields": [
+     {
+      "key": "src",
+      "label": "Photo",
+      "type": "image",
+      "required": true
+     },
+     {
+      "key": "alt",
+      "label": "Description de la photo",
+      "type": "text",
+      "i18n": true,
+      "optional": true
+     },
+     {
+      "key": "contain",
+      "label": "Montrer la photo en entier (objet détouré, affiche)",
+      "type": "bool"
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "src": null,
+     "alt": {
+      "fr": "",
+      "en": ""
+     }
+    },
+    "hint": "Plusieurs photos forment un carrousel. La première s'affiche en premier."
+   },
+   {
+    "key": "every",
+    "label": "Secondes entre deux photos",
+    "type": "number",
+    "hint": "0 : le visiteur fait défiler lui-même."
+   },
+   {
+    "key": "layout",
+    "label": "Présentation",
+    "type": "select",
+    "options": [
+     {
+      "value": "cote",
+      "label": "Photos à côté du texte"
+     },
+     {
+      "value": "affiche",
+      "label": "Affiche : le visuel seul, montré en entier"
+     }
+    ]
+   },
+   {
+    "key": "ambiance",
+    "label": "Couleurs",
+    "type": "select",
+    "options": [
+     {
+      "value": "hope",
+      "label": "Hope : bleu et or"
+     },
+     {
+      "value": "vodun",
+      "label": "Traditions : indigo et or"
+     },
+     {
+      "value": "ocean",
+      "label": "Lagune : bleu et vert d'eau"
+     },
+     {
+      "value": "savane",
+      "label": "Savane : vert et ocre"
+     },
+     {
+      "value": "scene",
+      "label": "Scène : prune et corail"
+     }
+    ]
+   },
+   {
+    "key": "cta",
+    "label": "Bouton principal",
+    "type": "text",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "target",
+    "label": "Il mène à",
+    "type": "select",
+    "options": [
+     {
+      "value": "tourisme",
+      "label": "Page Tourisme"
+     },
+     {
+      "value": "guide",
+      "label": "Réserver un guide"
+     },
+     {
+      "value": "conciergerie",
+      "label": "Hope Conciergerie"
+     },
+     {
+      "value": "logements",
+      "label": "Logements"
+     },
+     {
+      "value": "vehicules",
+      "label": "Véhicules"
+     },
+     {
+      "value": "care-clean",
+      "label": "Hope Care & Clean"
+     },
+     {
+      "value": "hotesses-accueil",
+      "label": "Hope Welcome"
+     },
+     {
+      "value": "signature",
+      "label": "Hope Signature"
+     },
+     {
+      "value": "entreprises",
+      "label": "Entreprises"
+     },
+     {
+      "value": "recrutement",
+      "label": "Nous rejoindre"
+     },
+     {
+      "value": "devis",
+      "label": "Demander un devis"
+     },
+     {
+      "value": "contact",
+      "label": "Contact"
+     },
+     {
+      "value": "whatsapp",
+      "label": "Discussion WhatsApp"
+     },
+     {
+      "value": "url",
+      "label": "Un autre site"
+     }
+    ],
+    "optional": true
+   },
+   {
+    "key": "cta2",
+    "label": "Deuxième bouton",
+    "type": "text",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "target2",
+    "label": "Il mène à",
+    "type": "select",
+    "options": [
+     {
+      "value": "tourisme",
+      "label": "Page Tourisme"
+     },
+     {
+      "value": "guide",
+      "label": "Réserver un guide"
+     },
+     {
+      "value": "conciergerie",
+      "label": "Hope Conciergerie"
+     },
+     {
+      "value": "logements",
+      "label": "Logements"
+     },
+     {
+      "value": "vehicules",
+      "label": "Véhicules"
+     },
+     {
+      "value": "care-clean",
+      "label": "Hope Care & Clean"
+     },
+     {
+      "value": "hotesses-accueil",
+      "label": "Hope Welcome"
+     },
+     {
+      "value": "signature",
+      "label": "Hope Signature"
+     },
+     {
+      "value": "entreprises",
+      "label": "Entreprises"
+     },
+     {
+      "value": "recrutement",
+      "label": "Nous rejoindre"
+     },
+     {
+      "value": "devis",
+      "label": "Demander un devis"
+     },
+     {
+      "value": "contact",
+      "label": "Contact"
+     },
+     {
+      "value": "whatsapp",
+      "label": "Discussion WhatsApp"
+     },
+     {
+      "value": "url",
+      "label": "Un autre site"
+     }
+    ],
+    "optional": true
+   },
+   {
+    "key": "url",
+    "label": "Adresse de l'autre site",
+    "type": "url",
+    "optional": true
+   },
+   {
+    "key": "message",
+    "label": "Message WhatsApp pré-rempli",
+    "type": "text",
+    "i18n": true,
+    "optional": true,
+    "hint": "Commence après « Bonjour Hope Multiservices, »."
+   },
+   {
+    "key": "from",
+    "label": "Visible du",
+    "type": "date",
+    "optional": true
+   },
+   {
+    "key": "to",
+    "label": "Au (inclus)",
+    "type": "date",
+    "optional": true,
+    "hint": "Sans dates, il s'affiche tant qu'il est activé."
+   },
+   {
+    "key": "pages",
+    "label": "Pages où il s'ouvre",
+    "type": "multi",
+    "options": [
+     {
+      "value": "accueil",
+      "label": "Accueil"
+     },
+     {
+      "value": "care-clean",
+      "label": "Hope Care & Clean"
+     },
+     {
+      "value": "conciergerie",
+      "label": "Hope Conciergerie"
+     },
+     {
+      "value": "signature",
+      "label": "Hope Signature"
+     },
+     {
+      "value": "hotesses-accueil",
+      "label": "Hope Welcome"
+     },
+     {
+      "value": "tourisme",
+      "label": "Tourisme"
+     },
+     {
+      "value": "entreprises",
+      "label": "Entreprises"
+     },
+     {
+      "value": "autres",
+      "label": "Autres pages"
+     }
+    ]
+   },
+   {
+    "key": "repeat",
+    "label": "Pour un même visiteur",
+    "type": "select",
+    "options": [
+     {
+      "value": "jour",
+      "label": "Une fois par jour"
+     },
+     {
+      "value": "visite",
+      "label": "Une fois par visite"
+     },
+     {
+      "value": "une-fois",
+      "label": "Une seule fois, jusqu'à la prochaine modification"
+     },
+     {
+      "value": "toujours",
+      "label": "À chaque page"
+     }
+    ]
+   },
+   {
+    "key": "delay",
+    "label": "Secondes avant l'ouverture",
+    "type": "number"
+   }
+  ],
+  "keep": [
+   "id"
+  ],
+  "blank": {
+   "id": "",
+   "off": true,
+   "layout": "cote",
+   "ambiance": "hope",
+   "photos": [],
+   "every": 5,
+   "eyebrow": {
+    "fr": "",
+    "en": ""
+   },
+   "title": {
+    "fr": "",
+    "en": ""
+   },
+   "text": {
+    "fr": "",
+    "en": ""
+   },
+   "until": null,
+   "cta": {
+    "fr": "",
+    "en": ""
+   },
+   "target": null,
+   "cta2": {
+    "fr": "",
+    "en": ""
+   },
+   "target2": null,
+   "url": null,
+   "message": {
+    "fr": "",
+    "en": ""
+   },
+   "from": null,
+   "to": null,
+   "pages": [
+    "accueil"
+   ],
+   "repeat": "jour",
+   "delay": 3
+  }
+ },
+ "value": [
+  {
+   "id": "vodun-days-2027",
+   "layout": "cote",
+   "ambiance": "vodun",
+   "photos": [
+    {
+     "src": "site:hero#50,55",
+     "alt": {
+      "fr": "Zangbéto de raphia jaune au centre de l'arène des Vodun Days",
+      "en": "Yellow raffia Zangbeto in the centre of the Vodun Days arena"
+     }
+    },
+    {
+     "src": "site:ceremony#50,30",
+     "alt": {
+      "fr": "Danseuse Vodun en tenue bleu ciel, parée de perles",
+      "en": "Vodun dancer in sky-blue dress, adorned with beads"
+     }
+    },
+    {
+     "src": "site:stage#50,22",
+     "alt": {
+      "fr": "Artiste sur scène, turban orange, micro à la main",
+      "en": "Artist on stage in an orange turban, holding a microphone"
+     }
+    },
+    {
+     "src": "site:egungun-beach",
+     "alt": {
+      "fr": "Egungun en costume coloré sur la plage de Ouidah",
+      "en": "Egungun in colourful costume on Ouidah beach"
+     }
+    }
+   ],
+   "every": 5,
+   "eyebrow": {
+    "fr": "Ouidah · du 2 au 9 janvier 2027",
+    "en": "Ouidah · 2–9 January 2027"
+   },
+   "title": {
+    "fr": "Vivez les Vodun Days avec Hope",
+    "en": "Experience Vodun Days with Hope"
+   },
+   "text": {
+    "fr": "Logement, véhicule et guide local : nous préparons votre séjour, vous profitez du festival.",
+    "en": "Home, vehicle and local guide: we plan your stay, you enjoy the festival."
+   },
+   "until": "2027-01-02",
+   "cta": {
+    "fr": "Organiser mon séjour",
+    "en": "Plan my stay"
+   },
+   "target": "tourisme",
+   "url": null,
+   "message": null,
+   "cta2": {
+    "fr": "Réserver un guide",
+    "en": "Book a guide"
+   },
+   "target2": "guide",
+   "from": null,
+   "to": "2027-01-09",
+   "pages": [
+    "accueil",
+    "care-clean",
+    "conciergerie",
+    "entreprises",
+    "autres"
+   ],
+   "repeat": "jour",
+   "delay": 4
+  }
+ ]
+}

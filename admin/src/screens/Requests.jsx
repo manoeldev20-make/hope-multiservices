@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, UserCheck } from "lucide-react";
+import { CalendarDays, Mail, MessageCircle, UserCheck } from "lucide-react";
 import { useState } from "react";
 import { useOutletContext, useParams } from "react-router";
 import { useSession } from "~/components/SessionProvider";
@@ -54,7 +54,7 @@ const contactLink = "inline-flex h-9 items-center gap-2 rounded-lg border border
 
 export function RequestDetail() {
   const { id } = useParams();
-  const { user } = useSession();
+  const { user, can } = useSession();
   const run = useAction();
   const dashboard = useOutletContext();
   const { data, error, setData } = useResource(`/requests/${id}`);
@@ -77,6 +77,7 @@ export function RequestDetail() {
     <>
       <PageHeader title={r.name} text={`${r.ref} · ${REQUEST_TYPES[r.type]} · reçue le ${formatStamp(r.createdAt)}`} badge={REQUEST_STATUS[r.status]} back={{ to: "/demandes", label: "Demandes" }}>
         {r.assignedTo?.id !== user.id && <Button icon={UserCheck} onClick={() => change("/take", "POST", undefined, "Demande prise en charge.")}>Prendre en charge</Button>}
+        {r.type === "conciergerie" && can("planning.edit") && <Button variant="secondary" icon={CalendarDays} to="/planning" state={{ name: r.name, phone: r.phone, reference: r.ref }}>Placer au planning</Button>}
         <Button variant="secondary" onClick={() => setLinking(true)}>Créer un lien de paiement</Button>
         <span className="self-center"><DemoBadge /></span>
       </PageHeader>

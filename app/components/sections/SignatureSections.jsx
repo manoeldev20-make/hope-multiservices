@@ -17,6 +17,7 @@ import sigVip from "~/assets/images/sig-vip.webp";
 import monogram from "~/assets/brand/monogramme-hm.svg";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { ButtonLink } from "~/components/ui/Button";
+import { Img } from "~/components/ui/Img";
 import { site } from "~/config/site";
 import { useQuoteLink } from "~/hooks/useQuoteLink";
 import { cx } from "~/lib/cx";
@@ -47,7 +48,7 @@ export function SignatureHero() {
   return (
     <section aria-labelledby="signature-title" className="px-1 pt-1">
       <div className="relative isolate grid min-h-[540px] place-items-center overflow-hidden rounded-[28px] px-6 py-24 text-center sm:min-h-[600px] lg:min-h-[min(80vh,720px)] xl:rounded-[34px]">
-        <img
+        <Img
           src={hero1920}
           srcSet={`${hero960} 960w, ${hero1920} 1920w`}
           sizes="100vw"
@@ -146,7 +147,7 @@ export function SignatureIntro() {
               aria-hidden="true"
               className="absolute top-12 right-0 bottom-0 left-4 rounded-3xl border border-gold sm:top-16"
             />
-            <img
+            <Img
               src={sigIntro}
               alt={t("signature.intro.imageAlt")}
               loading="lazy"
@@ -220,7 +221,7 @@ export function SignatureAudiences() {
 
             {/* Grande photo + liste qui la chevauche (ordinateur) ; empilées sur mobile */}
             <div className="relative lg:min-h-[520px]">
-              <img
+              <Img
                 src={sigDining}
                 alt={t("signature.audiences.imageAlt")}
                 loading="lazy"
@@ -237,7 +238,7 @@ export function SignatureAudiences() {
                         : "border-gold/40 bg-white",
                     )}
                   >
-                    <img
+                    <Img
                       src={thumb}
                       alt=""
                       loading="lazy"
@@ -279,7 +280,7 @@ export function SignatureAudiences() {
                 key={id}
                 className="flex items-center gap-5 rounded-2xl bg-white p-3 pr-6 shadow-[0_22px_48px_-30px_rgba(1,49,131,0.4)] ring-1 ring-line"
               >
-                <img
+                <Img
                   src={image}
                   alt=""
                   loading="lazy"
@@ -358,7 +359,7 @@ export function SignatureServices() {
                     data-service={`signature-${id}`}
                     className="group relative isolate flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-3xl p-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:aspect-[3/4]"
                   >
-                    <img
+                    <Img
                       src={image}
                       alt={t(`signature.services.items.${id}.alt`)}
                       loading="lazy"

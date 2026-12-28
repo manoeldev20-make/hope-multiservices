@@ -1,0 +1,804 @@
+{
+ "id": "entreprises",
+ "name": "Entreprises",
+ "path": "/entreprises",
+ "photos": [
+  {
+   "key": "photo:/entreprises:b2b-hero",
+   "label": "Bandeau",
+   "file": "b2b-hero"
+  },
+  {
+   "key": "photo:/entreprises:b2b-cleaning",
+   "label": "Quatre offres pour votre entreprise : Agent d’entretien devant l’entrée d’un immeuble de bureaux",
+   "file": "b2b-cleaning"
+  },
+  {
+   "key": "photo:/entreprises:b2b-concierge",
+   "label": "Quatre offres pour votre entreprise : Espace d’accueil d’un bureau moderne",
+   "file": "b2b-concierge"
+  },
+  {
+   "key": "photo:/entreprises:b2b-fleet",
+   "label": "Quatre offres pour votre entreprise : Homme d’affaires marchant à côté d’une berline noire",
+   "file": "b2b-fleet"
+  },
+  {
+   "key": "photo:/entreprises:hotesses-entreprise",
+   "label": "Quatre offres pour votre entreprise : Hôtesse et visiteuse remplissant une fiche au comptoir d'accueil",
+   "file": "hotesses-entreprise"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Bandeau",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.hero.eyebrow",
+      "en": "textes:en.b2b.hero.eyebrow"
+     },
+     "values": {
+      "fr": "Espace Entreprises",
+      "en": "Business area"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.hero.titleStart",
+      "en": "textes:en.b2b.hero.titleStart"
+     },
+     "values": {
+      "fr": "Des services pensés pour",
+      "en": "Services designed for"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.hero.titleHighlight",
+      "en": "textes:en.b2b.hero.titleHighlight"
+     },
+     "values": {
+      "fr": "les professionnels",
+      "en": "professionals"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.hero.text",
+      "en": "textes:en.b2b.hero.text"
+     },
+     "values": {
+      "fr": "Bureaux, hôtels, résidences, sites industriels : Hope Multiservices prend en charge l’entretien de vos locaux, l’accueil de vos visiteurs et la mobilité de vos équipes, dans le cadre d’un contrat-cadre.",
+      "en": "Offices, hotels, residences, industrial sites: Hope Multiservices takes care of cleaning your premises, welcoming your visitors and getting your teams around, under a framework contract."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.hero.cta",
+      "en": "textes:en.b2b.hero.cta"
+     },
+     "values": {
+      "fr": "Demander un devis entreprise",
+      "en": "Request a business quote"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.hero.imageAlt",
+      "en": "textes:en.b2b.hero.imageAlt"
+     },
+     "values": {
+      "fr": "Laveur de vitres sur la façade en verre d’un immeuble de bureaux",
+      "en": "Window cleaner on the glass facade of an office building"
+     }
+    },
+    {
+     "label": "Type de contrat",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.hero.trust.contract",
+      "en": "textes:en.b2b.hero.trust.contract"
+     },
+     "values": {
+      "fr": "Contrat-cadre",
+      "en": "Framework contract"
+     }
+    },
+    {
+     "label": "Personnel",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.hero.trust.staff",
+      "en": "textes:en.b2b.hero.trust.staff"
+     },
+     "values": {
+      "fr": "Personnel formé et vérifié",
+      "en": "Trained, vetted staff"
+     }
+    },
+    {
+     "label": "Assurance",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.hero.trust.insured",
+      "en": "textes:en.b2b.hero.trust.insured"
+     },
+     "values": {
+      "fr": "Interventions assurées",
+      "en": "Insured services"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Offres",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.eyebrow",
+      "en": "textes:en.b2b.offers.eyebrow"
+     },
+     "values": {
+      "fr": "Nos offres",
+      "en": "Our offers"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.titleStart",
+      "en": "textes:en.b2b.offers.titleStart"
+     },
+     "values": {
+      "fr": "Quatre offres pour",
+      "en": "Four offers for"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.titleHighlight",
+      "en": "textes:en.b2b.offers.titleHighlight"
+     },
+     "values": {
+      "fr": "votre entreprise",
+      "en": "your business"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.text",
+      "en": "textes:en.b2b.offers.text"
+     },
+     "values": {
+      "fr": "Choisissez une offre ou combinez-les : nous construisons avec vous une prestation adaptée à vos locaux et à votre activité.",
+      "en": "Choose one offer or combine them: we build a service with you that fits your premises and your activity."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.cta",
+      "en": "textes:en.b2b.offers.cta"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Entretien des locaux",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.cleaning.title",
+      "en": "textes:en.b2b.offers.items.cleaning.title"
+     },
+     "values": {
+      "fr": "Entretien des locaux",
+      "en": "Premises cleaning"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Entretien des locaux",
+     "type": "lines",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.cleaning.points",
+      "en": "textes:en.b2b.offers.items.cleaning.points"
+     },
+     "values": {
+      "fr": [
+       "Nettoyage de bureaux",
+       "Entretien d’hôtels et de résidences",
+       "Nettoyage industriel",
+       "Nettoyage après chantier, remise en état"
+      ],
+      "en": [
+       "Office cleaning",
+       "Hotel and residence cleaning",
+       "Industrial cleaning",
+       "Post-construction and deep cleaning"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Entretien des locaux",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.cleaning.alt",
+      "en": "textes:en.b2b.offers.items.cleaning.alt"
+     },
+     "values": {
+      "fr": "Agent d’entretien devant l’entrée d’un immeuble de bureaux",
+      "en": "Cleaner in front of the entrance of an office building"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Conciergerie d’entreprise",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.concierge.title",
+      "en": "textes:en.b2b.offers.items.concierge.title"
+     },
+     "values": {
+      "fr": "Conciergerie d’entreprise",
+      "en": "Corporate concierge"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Conciergerie d’entreprise",
+     "type": "lines",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.concierge.points",
+      "en": "textes:en.b2b.offers.items.concierge.points"
+     },
+     "values": {
+      "fr": [
+       "Intendance et assistance pour vos équipes",
+       "Gestion des démarches et des demandes",
+       "Organisation et coordination de prestations",
+       "Accueil de vos visiteurs"
+      ],
+      "en": [
+       "Household management and assistance for your teams",
+       "Handling errands and requests",
+       "Organising and coordinating services",
+       "Welcoming your visitors"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Conciergerie d’entreprise",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.concierge.alt",
+      "en": "textes:en.b2b.offers.items.concierge.alt"
+     },
+     "values": {
+      "fr": "Espace d’accueil d’un bureau moderne",
+      "en": "Reception area of a modern office"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Location longue durée",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.fleet.title",
+      "en": "textes:en.b2b.offers.items.fleet.title"
+     },
+     "values": {
+      "fr": "Location longue durée",
+      "en": "Long-term rental"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Location longue durée",
+     "type": "lines",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.fleet.points",
+      "en": "textes:en.b2b.offers.items.fleet.points"
+     },
+     "values": {
+      "fr": [
+       "Véhicules et engins roulants",
+       "Avec ou sans chauffeur",
+       "Courte et longue durée"
+      ],
+      "en": [
+       "Vehicles and machinery",
+       "With or without a driver",
+       "Short and long term"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Location longue durée",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.fleet.alt",
+      "en": "textes:en.b2b.offers.items.fleet.alt"
+     },
+     "values": {
+      "fr": "Homme d’affaires marchant à côté d’une berline noire",
+      "en": "Businessman walking beside a black saloon car"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Hôtesses et agents d’accueil",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.hostess.title",
+      "en": "textes:en.b2b.offers.items.hostess.title"
+     },
+     "values": {
+      "fr": "Hôtesses et agents d’accueil",
+      "en": "Hostesses and reception staff"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Hôtesses et agents d’accueil",
+     "type": "lines",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.hostess.points",
+      "en": "textes:en.b2b.offers.items.hostess.points"
+     },
+     "values": {
+      "fr": [
+       "Accueil et orientation des visiteurs",
+       "Hôtesses pour vos événements",
+       "Points de passage et espaces publics",
+       "Prestations ponctuelles ou permanentes"
+      ],
+      "en": [
+       "Welcoming and directing visitors",
+       "Hostesses for your events",
+       "Transit points and public spaces",
+       "One-off or permanent services"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Hôtesses et agents d’accueil",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.items.hostess.alt",
+      "en": "textes:en.b2b.offers.items.hostess.alt"
+     },
+     "values": {
+      "fr": "Hôtesse et visiteuse remplissant une fiche au comptoir d'accueil",
+      "en": "Hostess and visitor filling in a form at the reception desk"
+     }
+    },
+    {
+     "label": "Lien",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.offers.more",
+      "en": "textes:en.b2b.offers.more"
+     },
+     "values": {
+      "fr": "Voir les prestations",
+      "en": "See the services"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pourquoi nous",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.why.eyebrow",
+      "en": "textes:en.b2b.why.eyebrow"
+     },
+     "values": {
+      "fr": "Ce que nous garantissons à votre entreprise",
+      "en": "What we guarantee your business"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.why.titleStart",
+      "en": "textes:en.b2b.why.titleStart"
+     },
+     "values": {
+      "fr": "Un partenaire fiable",
+      "en": "A reliable partner"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.why.titleHighlight",
+      "en": "textes:en.b2b.why.titleHighlight"
+     },
+     "values": {
+      "fr": "pour vos locaux",
+      "en": "for your premises"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Un contrat-cadre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.why.points.contract.title",
+      "en": "textes:en.b2b.why.points.contract.title"
+     },
+     "values": {
+      "fr": "Un contrat-cadre",
+      "en": "A framework contract"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Un contrat-cadre",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.why.points.contract.text",
+      "en": "textes:en.b2b.why.points.contract.text"
+     },
+     "values": {
+      "fr": "Engagements, fréquences, modalités et tarifs sont définis par écrit.",
+      "en": "Commitments, frequency, terms and prices are set out in writing."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Un personnel formé et vérifié",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.why.points.staff.title",
+      "en": "textes:en.b2b.why.points.staff.title"
+     },
+     "values": {
+      "fr": "Un personnel formé et vérifié",
+      "en": "Trained, vetted staff"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Un personnel formé et vérifié",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.why.points.staff.text",
+      "en": "textes:en.b2b.why.points.staff.text"
+     },
+     "values": {
+      "fr": "Formé dans les meilleures structures et vérifié avant toute intervention.",
+      "en": "Trained at the best institutions and vetted before any assignment."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Des interventions assurées",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.why.points.insured.title",
+      "en": "textes:en.b2b.why.points.insured.title"
+     },
+     "values": {
+      "fr": "Des interventions assurées",
+      "en": "Insured services"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Des interventions assurées",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.why.points.insured.text",
+      "en": "textes:en.b2b.why.points.insured.text"
+     },
+     "values": {
+      "fr": "Chaque intervention est couverte par une assurance.",
+      "en": "Every job is covered by insurance."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Une fréquence adaptée",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.why.points.frequency.title",
+      "en": "textes:en.b2b.why.points.frequency.title"
+     },
+     "values": {
+      "fr": "Une fréquence adaptée",
+      "en": "The right frequency"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Une fréquence adaptée",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.why.points.frequency.text",
+      "en": "textes:en.b2b.why.points.frequency.text"
+     },
+     "values": {
+      "fr": "Ponctuelle ou régulière, selon le rythme de votre activité.",
+      "en": "One-off or regular, at the pace of your business."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "La caution d’un groupe",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.why.points.group.title",
+      "en": "textes:en.b2b.why.points.group.title"
+     },
+     "values": {
+      "fr": "La caution d’un groupe",
+      "en": "Backed by a group"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "La caution d’un groupe",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.why.points.group.text",
+      "en": "textes:en.b2b.why.points.group.text"
+     },
+     "values": {
+      "fr": "Une filiale de HOPE Groupe, holding panafricaine basée à Cotonou.",
+      "en": "A subsidiary of HOPE Group, a pan-African holding company based in Cotonou."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Étapes",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.eyebrow",
+      "en": "textes:en.b2b.steps.eyebrow"
+     },
+     "values": {
+      "fr": "Comment ça se passe",
+      "en": "How it works"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.titleStart",
+      "en": "textes:en.b2b.steps.titleStart"
+     },
+     "values": {
+      "fr": "De la demande",
+      "en": "From request"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.titleHighlight",
+      "en": "textes:en.b2b.steps.titleHighlight"
+     },
+     "values": {
+      "fr": "au contrat",
+      "en": "to contract"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Votre demande",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.items.request.title",
+      "en": "textes:en.b2b.steps.items.request.title"
+     },
+     "values": {
+      "fr": "Votre demande",
+      "en": "Your request"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Votre demande",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.items.request.text",
+      "en": "textes:en.b2b.steps.items.request.text"
+     },
+     "values": {
+      "fr": "Décrivez votre besoin : locaux, surface, fréquence.",
+      "en": "Describe your needs: premises, surface area, frequency."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Étude et devis",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.items.study.title",
+      "en": "textes:en.b2b.steps.items.study.title"
+     },
+     "values": {
+      "fr": "Étude et devis",
+      "en": "Assessment and quote"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Étude et devis",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.items.study.text",
+      "en": "textes:en.b2b.steps.items.study.text"
+     },
+     "values": {
+      "fr": "Nous étudions votre besoin et vous adressons un devis adapté.",
+      "en": "We assess your needs and send you a tailored quote."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Le contrat-cadre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.items.contract.title",
+      "en": "textes:en.b2b.steps.items.contract.title"
+     },
+     "values": {
+      "fr": "Le contrat-cadre",
+      "en": "The framework contract"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Le contrat-cadre",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.items.contract.text",
+      "en": "textes:en.b2b.steps.items.contract.text"
+     },
+     "values": {
+      "fr": "Les engagements, la fréquence et les tarifs sont fixés par écrit.",
+      "en": "Commitments, frequency and prices are set out in writing."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Interventions et suivi",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.items.service.title",
+      "en": "textes:en.b2b.steps.items.service.title"
+     },
+     "values": {
+      "fr": "Interventions et suivi",
+      "en": "Service and follow-up"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Interventions et suivi",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.steps.items.service.text",
+      "en": "textes:en.b2b.steps.items.service.text"
+     },
+     "values": {
+      "fr": "Nos équipes interviennent selon le planning convenu, et nous restons à votre écoute.",
+      "en": "Our teams work to the agreed schedule, and we stay in touch."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Formulaire",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.form.eyebrow",
+      "en": "textes:en.b2b.form.eyebrow"
+     },
+     "values": {
+      "fr": "Devis entreprise",
+      "en": "Business quote"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.b2b.form.title",
+      "en": "textes:en.b2b.form.title"
+     },
+     "values": {
+      "fr": "Demandez votre devis entreprise",
+      "en": "Request your business quote"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.b2b.form.text",
+      "en": "textes:en.b2b.form.text"
+     },
+     "values": {
+      "fr": "Remplissez le formulaire : notre équipe vous répond sous 2 h ouvrées.",
+      "en": "Fill in the form: our team replies within 2 business hours."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.meta.businessTitle",
+      "en": "textes:en.meta.businessTitle"
+     },
+     "values": {
+      "fr": "Entreprises · Entretien, conciergerie et location pour les professionnels | Hope Multiservices",
+      "en": "Business · Cleaning, concierge and rental for professionals | Hope Multiservices"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.meta.businessDescription",
+      "en": "textes:en.meta.businessDescription"
+     },
+     "values": {
+      "fr": "Entretien de bureaux, d’hôtels et de résidences, nettoyage industriel, conciergerie d’entreprise et location longue durée à Cotonou. Contrat-cadre, personnel formé et vérifié.",
+      "en": "Office, hotel and residence cleaning, industrial cleaning, corporate concierge and long-term rental in Cotonou. Framework contract, trained and vetted staff."
+     }
+    }
+   ]
+  }
+ ]
+}

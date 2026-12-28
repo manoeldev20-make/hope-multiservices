@@ -8,6 +8,7 @@ import signature from "~/assets/images/hero-signature-960.webp";
 import wavigo from "~/assets/images/hero-wavigo-960.webp";
 import hotesses from "~/assets/images/hotesses-960.webp";
 import offices from "~/assets/images/b2b-concierge.webp";
+import { editable } from "~/lib/editable";
 
 export const hubImages = { "care-clean": careClean, conciergerie, signature, "hotesses-accueil": hotesses, wavigo, offices };
 
@@ -109,43 +110,6 @@ const fr = {
     wavigo: { title: "Pirogue, activité nautique", text: "Sur la plateforme partenaire Wavigo ↗" },
     other: "Un autre besoin ?",
     whatsappMessage: "je souhaite un devis.",
-  },
-  soon: {
-    badge: "Bientôt disponible",
-    pages: {
-      "/faq": {
-        eyebrow: "FAQ",
-        title: "Questions fréquentes",
-        text: "La FAQ générale, regroupée par marque, arrive bientôt. Les réponses existent déjà sur chaque page :",
-        links: [
-          { label: "FAQ Hope Care & Clean", to: "/care-clean#faq", icon: "Sparkles" },
-          { label: "FAQ Hope Conciergerie", to: "/conciergerie#faq", icon: "ConciergeBell" },
-          { label: "Hope Signature", to: "/signature", icon: "Gem" },
-          { label: "Tourisme : avant de partir", to: "/tourisme#faq", icon: "Drum" },
-          { label: "Recrutement", to: "/nous-rejoindre#candidature", icon: "Briefcase" },
-        ],
-      },
-      "/mentions-legales": {
-        eyebrow: "Informations légales",
-        title: "Mentions légales",
-        text: "Les mentions légales seront publiées ici (textes fournis par HOPE Groupe).",
-        links: [{ label: "Nous contacter", to: "/contact", icon: "MessageSquareText" }],
-      },
-      "/cgv": {
-        eyebrow: "Informations légales",
-        title: "Conditions générales de vente",
-        text: "Les conditions générales de vente seront publiées ici (textes fournis par HOPE Groupe).",
-        links: [{ label: "Nous contacter", to: "/contact", icon: "MessageSquareText" }],
-      },
-      "/confidentialite": {
-        eyebrow: "Informations légales",
-        title: "Politique de confidentialité",
-        text: "La politique de confidentialité sera publiée ici (texte fourni par HOPE Groupe). Vos informations ne sont utilisées que pour répondre à vos demandes.",
-        links: [{ label: "Nous contacter", to: "/contact", icon: "MessageSquareText" }],
-      },
-    },
-    whatsapp: "Écrire sur WhatsApp",
-    home: "Retour à l'accueil",
   },
   notFound: {
     title: "Cette page n'existe pas (ou plus).",
@@ -250,43 +214,6 @@ const en = {
     other: "Something else?",
     whatsappMessage: "I would like a quote.",
   },
-  soon: {
-    badge: "Coming soon",
-    pages: {
-      "/faq": {
-        eyebrow: "FAQ",
-        title: "Frequently asked questions",
-        text: "The general FAQ, organised by brand, is coming soon. Answers are already on each page:",
-        links: [
-          { label: "Hope Care & Clean FAQ", to: "/care-clean#faq", icon: "Sparkles" },
-          { label: "Hope Conciergerie FAQ", to: "/conciergerie#faq", icon: "ConciergeBell" },
-          { label: "Hope Signature", to: "/signature", icon: "Gem" },
-          { label: "Tourism: before you go", to: "/tourisme#faq", icon: "Drum" },
-          { label: "Careers", to: "/nous-rejoindre#candidature", icon: "Briefcase" },
-        ],
-      },
-      "/mentions-legales": {
-        eyebrow: "Legal information",
-        title: "Legal notice",
-        text: "The legal notice will be published here (texts provided by HOPE Group).",
-        links: [{ label: "Contact us", to: "/contact", icon: "MessageSquareText" }],
-      },
-      "/cgv": {
-        eyebrow: "Legal information",
-        title: "Terms of sale",
-        text: "The general terms of sale will be published here (texts provided by HOPE Group).",
-        links: [{ label: "Contact us", to: "/contact", icon: "MessageSquareText" }],
-      },
-      "/confidentialite": {
-        eyebrow: "Legal information",
-        title: "Privacy policy",
-        text: "The privacy policy will be published here (text provided by HOPE Group). Your information is only used to answer your requests.",
-        links: [{ label: "Contact us", to: "/contact", icon: "MessageSquareText" }],
-      },
-    },
-    whatsapp: "Chat on WhatsApp",
-    home: "Back to home",
-  },
   notFound: {
     title: "This page doesn't exist (any more).",
     text: "The link may be out of date. Here are the main pages of the site:",
@@ -294,4 +221,4 @@ const en = {
   },
 };
 
-export const hubs = { fr, en };
+export const hubs = editable("orientation", { fr, en });

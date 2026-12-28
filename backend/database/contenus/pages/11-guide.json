@@ -1,0 +1,949 @@
+{
+ "id": "guide",
+ "name": "Réserver un guide",
+ "path": "/tourisme/reserver-un-guide",
+ "photos": [
+  {
+   "key": "photo:/tourisme/reserver-un-guide:egungun-beach",
+   "label": "Costume Egungun sur la plage de Ouidah",
+   "file": "egungun-beach"
+  },
+  {
+   "key": "photo:/tourisme/reserver-un-guide:ganvie",
+   "label": "Piroguier entre les maisons sur pilotis de Ganvié",
+   "file": "ganvie"
+  },
+  {
+   "key": "photo:/tourisme/reserver-un-guide:lieu-abomey",
+   "label": "Entrée décorée des palais royaux d'Abomey",
+   "file": "lieu-abomey"
+  },
+  {
+   "key": "photo:/tourisme/reserver-un-guide:lieu-grand-popo",
+   "label": "Plage de Grand-Popo sous les palmiers",
+   "file": "lieu-grand-popo"
+  },
+  {
+   "key": "photo:/tourisme/reserver-un-guide:lieu-porto-novo-mosquee",
+   "label": "Grande mosquée de Porto-Novo, façade afro-brésilienne",
+   "file": "lieu-porto-novo-mosquee"
+  },
+  {
+   "key": "photo:/tourisme/reserver-un-guide:amazone",
+   "label": "Statue de l'Amazone à Cotonou",
+   "file": "amazone"
+  },
+  {
+   "key": "photo:/tourisme/reserver-un-guide:lieu-possotome",
+   "label": "Rive du lac Ahémé à Possotomè",
+   "file": "lieu-possotome"
+  },
+  {
+   "key": "photo:/tourisme/reserver-un-guide:lieu-tanougou",
+   "label": "Cascade de Tanougou, dans l'Atacora",
+   "file": "lieu-tanougou"
+  }
+ ],
+ "sections": [
+  {
+   "label": "En-tête",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.header.eyebrow",
+      "en": "guide:en.header.eyebrow"
+     },
+     "values": {
+      "fr": "Tourisme au Bénin · toute l'année",
+      "en": "Tourism in Benin · all year round"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.header.title",
+      "en": "guide:en.header.title"
+     },
+     "values": {
+      "fr": "Réservez un",
+      "en": "Book a"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.header.highlight",
+      "en": "guide:en.header.highlight"
+     },
+     "values": {
+      "fr": "guide local.",
+      "en": "local guide."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.header.text",
+      "en": "guide:en.header.text"
+     },
+     "values": {
+      "fr": "Une demi-journée minimum. Choisissez la date et les lieux : votre guide vous accompagne dans le respect des lieux et des traditions.",
+      "en": "Half a day minimum. Choose the date and places: your guide accompanies you with respect for the sites and traditions."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Durée",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.title",
+      "en": "guide:en.duration.title"
+     },
+     "values": {
+      "fr": "Choisissez la durée",
+      "en": "Choose the duration"
+     }
+    },
+    {
+     "label": "Précision",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.note",
+      "en": "guide:en.duration.note"
+     },
+     "values": {
+      "fr": "Pas d'option à l'heure",
+      "en": "No hourly option"
+     }
+    },
+    {
+     "label": "Libellé",
+     "group": "Demi-journée",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.demi-journee.label",
+      "en": "guide:en.duration.options.demi-journee.label"
+     },
+     "values": {
+      "fr": "Demi-journée",
+      "en": "Half day"
+     }
+    },
+    {
+     "label": "Durée",
+     "group": "Demi-journée",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.demi-journee.time",
+      "en": "guide:en.duration.options.demi-journee.time"
+     },
+     "values": {
+      "fr": "Environ 4 h",
+      "en": "About 4 h"
+     }
+    },
+    {
+     "label": "Précision",
+     "group": "Demi-journée",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.demi-journee.hint",
+      "en": "guide:en.duration.options.demi-journee.hint"
+     },
+     "values": {
+      "fr": "Ouidah et alentours",
+      "en": "Ouidah and surroundings"
+     }
+    },
+    {
+     "label": "Rappel dans la demande",
+     "group": "Demi-journée",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.demi-journee.summary",
+      "en": "guide:en.duration.options.demi-journee.summary"
+     },
+     "values": {
+      "fr": "Demi-journée (environ 4 h)",
+      "en": "Half day (about 4 h)"
+     }
+    },
+    {
+     "label": "Libellé",
+     "group": "Journée",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.journee.label",
+      "en": "guide:en.duration.options.journee.label"
+     },
+     "values": {
+      "fr": "Journée",
+      "en": "Full day"
+     }
+    },
+    {
+     "label": "Durée",
+     "group": "Journée",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.journee.time",
+      "en": "guide:en.duration.options.journee.time"
+     },
+     "values": {
+      "fr": "Environ 8 h",
+      "en": "About 8 h"
+     }
+    },
+    {
+     "label": "Précision",
+     "group": "Journée",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.journee.hint",
+      "en": "guide:en.duration.options.journee.hint"
+     },
+     "values": {
+      "fr": "Immersion complète",
+      "en": "Full immersion"
+     }
+    },
+    {
+     "label": "Rappel dans la demande",
+     "group": "Journée",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.journee.summary",
+      "en": "guide:en.duration.options.journee.summary"
+     },
+     "values": {
+      "fr": "Journée entière (environ 8 h)",
+      "en": "Full day (about 8 h)"
+     }
+    },
+    {
+     "label": "Libellé",
+     "group": "2 jours ou plus",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.multi-jours.label",
+      "en": "guide:en.duration.options.multi-jours.label"
+     },
+     "values": {
+      "fr": "2 jours ou plus",
+      "en": "2 days or more"
+     }
+    },
+    {
+     "label": "Durée",
+     "group": "2 jours ou plus",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.multi-jours.time",
+      "en": "guide:en.duration.options.multi-jours.time"
+     },
+     "values": {
+      "fr": "Circuit et festival",
+      "en": "Tour and festival"
+     }
+    },
+    {
+     "label": "Précision",
+     "group": "2 jours ou plus",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.multi-jours.hint",
+      "en": "guide:en.duration.options.multi-jours.hint"
+     },
+     "values": {
+      "fr": "Grand tour du Bénin",
+      "en": "Grand tour of Benin"
+     }
+    },
+    {
+     "label": "Rappel dans la demande",
+     "group": "2 jours ou plus",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.options.multi-jours.summary",
+      "en": "guide:en.duration.options.multi-jours.summary"
+     },
+     "values": {
+      "fr": "2 jours ou plus",
+      "en": "2 days or more"
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.slots.matin",
+      "en": "guide:en.duration.slots.matin"
+     },
+     "values": {
+      "fr": "Matin (8 h 30 – 12 h 30)",
+      "en": "Morning (8:30 am – 12:30 pm)"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.slots.aprem",
+      "en": "guide:en.duration.slots.aprem"
+     },
+     "values": {
+      "fr": "Après-midi (14 h – 18 h)",
+      "en": "Afternoon (2 pm – 6 pm)"
+     }
+    },
+    {
+     "label": "Rappel, journée",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.fullDay",
+      "en": "guide:en.duration.fullDay"
+     },
+     "values": {
+      "fr": "Journée complète (9 h – 17 h 30)",
+      "en": "Full day (9 am – 5:30 pm)"
+     }
+    },
+    {
+     "label": "Rappel, plusieurs jours",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.duration.multi",
+      "en": "guide:en.duration.multi"
+     },
+     "values": {
+      "fr": "Circuit sur mesure de plusieurs jours",
+      "en": "Tailor-made multi-day tour"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Lieux",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.title",
+      "en": "guide:en.places.title"
+     },
+     "values": {
+      "fr": "Lieux à visiter",
+      "en": "Places to visit"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.places.text",
+      "en": "guide:en.places.text"
+     },
+     "values": {
+      "fr": "Choisissez les étapes souhaitées. Les distances sont indiquées depuis Cotonou.",
+      "en": "Choose the stops you'd like. Distances are from Cotonou."
+     }
+    },
+    {
+     "label": "Nom",
+     "group": "Ouidah",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.ouidah.name",
+      "en": "guide:en.places.items.ouidah.name"
+     },
+     "values": {
+      "fr": "Ouidah",
+      "en": "Ouidah"
+     }
+    },
+    {
+     "label": "Nom complet",
+     "group": "Ouidah",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.ouidah.full",
+      "en": "guide:en.places.items.ouidah.full"
+     },
+     "values": {
+      "fr": "Ouidah (Route de l'Esclave)",
+      "en": "Ouidah (Slave Route)"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Ouidah",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.places.items.ouidah.text",
+      "en": "guide:en.places.items.ouidah.text"
+     },
+     "values": {
+      "fr": "Route de l'Esclave, Porte du Non-Retour",
+      "en": "Slave Route, Door of No Return"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Ouidah",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.ouidah.tag",
+      "en": "guide:en.places.items.ouidah.tag"
+     },
+     "values": {
+      "fr": "Histoire et Vodun",
+      "en": "History and Vodun"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Ouidah",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.ouidah.alt",
+      "en": "guide:en.places.items.ouidah.alt"
+     },
+     "values": {
+      "fr": "Costume Egungun sur la plage de Ouidah",
+      "en": "Egungun costume on the beach in Ouidah"
+     }
+    },
+    {
+     "label": "Nom",
+     "group": "Ganvié et lac Nokoué",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.ganvie.name",
+      "en": "guide:en.places.items.ganvie.name"
+     },
+     "values": {
+      "fr": "Ganvié et lac Nokoué",
+      "en": "Ganvié and Lake Nokoué"
+     }
+    },
+    {
+     "label": "Nom complet",
+     "group": "Ganvié et lac Nokoué",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.ganvie.full",
+      "en": "guide:en.places.items.ganvie.full"
+     },
+     "values": {
+      "fr": "Ganvié et lac Nokoué",
+      "en": "Ganvié and Lake Nokoué"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Ganvié et lac Nokoué",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.places.items.ganvie.text",
+      "en": "guide:en.places.items.ganvie.text"
+     },
+     "values": {
+      "fr": "Cité lacustre, marché flottant",
+      "en": "Lake village, floating market"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Ganvié et lac Nokoué",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.ganvie.tag",
+      "en": "guide:en.places.items.ganvie.tag"
+     },
+     "values": {
+      "fr": "Pirogue avec Wavigo",
+      "en": "Pirogue with Wavigo"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Ganvié et lac Nokoué",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.ganvie.alt",
+      "en": "guide:en.places.items.ganvie.alt"
+     },
+     "values": {
+      "fr": "Piroguier entre les maisons sur pilotis de Ganvié",
+      "en": "Boatman between the stilt houses of Ganvié"
+     }
+    },
+    {
+     "label": "Nom",
+     "group": "Abomey",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.abomey.name",
+      "en": "guide:en.places.items.abomey.name"
+     },
+     "values": {
+      "fr": "Abomey",
+      "en": "Abomey"
+     }
+    },
+    {
+     "label": "Nom complet",
+     "group": "Abomey",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.abomey.full",
+      "en": "guide:en.places.items.abomey.full"
+     },
+     "values": {
+      "fr": "Abomey (palais royaux, UNESCO)",
+      "en": "Abomey (royal palaces, UNESCO)"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Abomey",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.places.items.abomey.text",
+      "en": "guide:en.places.items.abomey.text"
+     },
+     "values": {
+      "fr": "Palais royaux du Danxomè, UNESCO",
+      "en": "Royal palaces of Dahomey, UNESCO"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Abomey",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.abomey.tag",
+      "en": "guide:en.places.items.abomey.tag"
+     },
+     "values": {
+      "fr": "Histoire royale",
+      "en": "Royal history"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Abomey",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.abomey.alt",
+      "en": "guide:en.places.items.abomey.alt"
+     },
+     "values": {
+      "fr": "Entrée décorée des palais royaux d'Abomey",
+      "en": "Decorated entrance of the royal palaces of Abomey"
+     }
+    },
+    {
+     "label": "Nom",
+     "group": "Grand-Popo",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.grandpopo.name",
+      "en": "guide:en.places.items.grandpopo.name"
+     },
+     "values": {
+      "fr": "Grand-Popo",
+      "en": "Grand-Popo"
+     }
+    },
+    {
+     "label": "Nom complet",
+     "group": "Grand-Popo",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.grandpopo.full",
+      "en": "guide:en.places.items.grandpopo.full"
+     },
+     "values": {
+      "fr": "Grand-Popo et Bouche du Roy",
+      "en": "Grand-Popo and Bouche du Roy"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Grand-Popo",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.places.items.grandpopo.text",
+      "en": "guide:en.places.items.grandpopo.text"
+     },
+     "values": {
+      "fr": "Plages, mangroves de la Bouche du Roy",
+      "en": "Beaches, Bouche du Roy mangroves"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Grand-Popo",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.grandpopo.tag",
+      "en": "guide:en.places.items.grandpopo.tag"
+     },
+     "values": {
+      "fr": "Estuaire et détente",
+      "en": "Estuary and relaxation"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Grand-Popo",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.grandpopo.alt",
+      "en": "guide:en.places.items.grandpopo.alt"
+     },
+     "values": {
+      "fr": "Plage de Grand-Popo sous les palmiers",
+      "en": "Grand-Popo beach under palm trees"
+     }
+    },
+    {
+     "label": "Nom",
+     "group": "Porto-Novo",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.portonovo.name",
+      "en": "guide:en.places.items.portonovo.name"
+     },
+     "values": {
+      "fr": "Porto-Novo",
+      "en": "Porto-Novo"
+     }
+    },
+    {
+     "label": "Nom complet",
+     "group": "Porto-Novo",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.portonovo.full",
+      "en": "guide:en.places.items.portonovo.full"
+     },
+     "values": {
+      "fr": "Porto-Novo (capitale historique)",
+      "en": "Porto-Novo (historic capital)"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Porto-Novo",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.places.items.portonovo.text",
+      "en": "guide:en.places.items.portonovo.text"
+     },
+     "values": {
+      "fr": "Musée Honmè, architecture afro-brésilienne",
+      "en": "Honmè Museum, Afro-Brazilian architecture"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Porto-Novo",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.portonovo.tag",
+      "en": "guide:en.places.items.portonovo.tag"
+     },
+     "values": {
+      "fr": "Musées et royauté",
+      "en": "Museums and royalty"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Porto-Novo",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.portonovo.alt",
+      "en": "guide:en.places.items.portonovo.alt"
+     },
+     "values": {
+      "fr": "Grande mosquée de Porto-Novo, façade afro-brésilienne",
+      "en": "Great Mosque of Porto-Novo, Afro-Brazilian façade"
+     }
+    },
+    {
+     "label": "Nom",
+     "group": "Cotonou",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.cotonou.name",
+      "en": "guide:en.places.items.cotonou.name"
+     },
+     "values": {
+      "fr": "Cotonou",
+      "en": "Cotonou"
+     }
+    },
+    {
+     "label": "Nom complet",
+     "group": "Cotonou",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.cotonou.full",
+      "en": "guide:en.places.items.cotonou.full"
+     },
+     "values": {
+      "fr": "Cotonou (Dantokpa et galeries)",
+      "en": "Cotonou (Dantokpa and galleries)"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Cotonou",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.places.items.cotonou.text",
+      "en": "guide:en.places.items.cotonou.text"
+     },
+     "values": {
+      "fr": "Marché Dantokpa, statue de l'Amazone, galeries",
+      "en": "Dantokpa market, Amazon statue, galleries"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Cotonou",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.cotonou.tag",
+      "en": "guide:en.places.items.cotonou.tag"
+     },
+     "values": {
+      "fr": "Ville et créativité",
+      "en": "City and creativity"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Cotonou",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.cotonou.alt",
+      "en": "guide:en.places.items.cotonou.alt"
+     },
+     "values": {
+      "fr": "Statue de l'Amazone à Cotonou",
+      "en": "Amazon statue in Cotonou"
+     }
+    },
+    {
+     "label": "Nom",
+     "group": "Possotomè",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.possotome.name",
+      "en": "guide:en.places.items.possotome.name"
+     },
+     "values": {
+      "fr": "Possotomè",
+      "en": "Possotomè"
+     }
+    },
+    {
+     "label": "Nom complet",
+     "group": "Possotomè",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.possotome.full",
+      "en": "guide:en.places.items.possotome.full"
+     },
+     "values": {
+      "fr": "Possotomè (lac Ahémé)",
+      "en": "Possotomè (Lake Ahémé)"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Possotomè",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.places.items.possotome.text",
+      "en": "guide:en.places.items.possotome.text"
+     },
+     "values": {
+      "fr": "Lac Ahémé, forêt sacrée, traditions",
+      "en": "Lake Ahémé, sacred forest, traditions"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Possotomè",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.possotome.tag",
+      "en": "guide:en.places.items.possotome.tag"
+     },
+     "values": {
+      "fr": "Écotourisme",
+      "en": "Eco-tourism"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Possotomè",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.possotome.alt",
+      "en": "guide:en.places.items.possotome.alt"
+     },
+     "values": {
+      "fr": "Rive du lac Ahémé à Possotomè",
+      "en": "Shore of Lake Ahémé in Possotomè"
+     }
+    },
+    {
+     "label": "Nom",
+     "group": "Pendjari et Tata Somba",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.pendjari.name",
+      "en": "guide:en.places.items.pendjari.name"
+     },
+     "values": {
+      "fr": "Pendjari et Tata Somba",
+      "en": "Pendjari and Tata Somba"
+     }
+    },
+    {
+     "label": "Nom complet",
+     "group": "Pendjari et Tata Somba",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.pendjari.full",
+      "en": "guide:en.places.items.pendjari.full"
+     },
+     "values": {
+      "fr": "Pendjari et pays Tata Somba",
+      "en": "Pendjari and Tata Somba country"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Pendjari et Tata Somba",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.places.items.pendjari.text",
+      "en": "guide:en.places.items.pendjari.text"
+     },
+     "values": {
+      "fr": "Monts de l'Atacora, faune du Nord",
+      "en": "Atacora mountains, northern wildlife"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Pendjari et Tata Somba",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.pendjari.tag",
+      "en": "guide:en.places.items.pendjari.tag"
+     },
+     "values": {
+      "fr": "Séjour de plusieurs jours",
+      "en": "Multi-day trip"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Pendjari et Tata Somba",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.items.pendjari.alt",
+      "en": "guide:en.places.items.pendjari.alt"
+     },
+     "values": {
+      "fr": "Cascade de Tanougou, dans l'Atacora",
+      "en": "Tanougou waterfall in the Atacora"
+     }
+    },
+    {
+     "label": "Conseil",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.places.advice",
+      "en": "guide:en.places.advice"
+     },
+     "values": {
+      "fr": "Conseil Hope Conciergerie : une demi-journée permet de voir 1 à 2 lieux proches (Ouidah, Ganvié). Prévoyez une journée entière pour Abomey ou Porto-Novo.",
+      "en": "Hope Conciergerie tip: half a day covers 1 or 2 nearby places (Ouidah, Ganvié). Allow a full day for Abomey or Porto-Novo."
+     }
+    },
+    {
+     "label": "Conseil, début en gras",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.adviceLead",
+      "en": "guide:en.places.adviceLead"
+     },
+     "values": {
+      "fr": "Conseil",
+      "en": "Tip"
+     }
+    },
+    {
+     "label": "Autre lieu",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.places.custom",
+      "en": "guide:en.places.custom"
+     },
+     "values": {
+      "fr": "Un autre lieu en tête ?",
+      "en": "Another place in mind?"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "guide:fr.meta.title",
+      "en": "guide:en.meta.title"
+     },
+     "values": {
+      "fr": "Réserver un guide local au Bénin · Hope Multiservices",
+      "en": "Book a local guide in Benin · Hope Multiservices"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "guide:fr.meta.description",
+      "en": "guide:en.meta.description"
+     },
+     "values": {
+      "fr": "Réservez un guide local au Bénin, toute l'année : durée, dates, lieux à visiter (Ouidah, Ganvié, Abomey…) et langue. Sans paiement en ligne.",
+      "en": "Book a local guide in Benin, all year round: duration, dates, places to visit (Ouidah, Ganvié, Abomey…) and language. No online payment."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,16 +1,12 @@
-import FichePage from "~/components/pages/FichePage";
-import { FICHES } from "~/content/fiches";
+import FichePage, { ficheMeta } from "~/components/pages/FichePage";
 import { pageTags } from "~/lib/meta";
 
 export function meta({ location, params }) {
-  const lng = location.pathname.startsWith("/en") ? "en" : "fr";
-  const fiche = FICHES[params.slug];
-  if (!fiche) return [{ title: "Hope Conciergerie" }];
-  const f = fiche[lng];
-  return pageTags(`${f.title} · Hope Conciergerie`, f.meta);
+  const fiche = ficheMeta(params.slug, location.pathname.startsWith("/en") ? "en" : "fr");
+  return fiche ? pageTags(`${fiche.title} · Hope Conciergerie`, fiche.meta) : [{ title: "Hope Conciergerie" }];
 }
 
-/** Fiche détaillée d'un logement ou d'un véhicule (FR et EN). Contenu : app/content/fiches.js */
+/** Page détaillée d'un logement ou d'un véhicule (FR et EN). Contenu : le produit dans app/content/conciergerie.js */
 export default function ConciergerieFiche() {
   return <FichePage />;
 }

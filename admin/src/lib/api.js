@@ -15,16 +15,17 @@ export const EXPIRED = "hope:session-expiree";
 
 const cookie = (name) => decodeURIComponent(document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))?.[1] ?? "");
 
-/** api("/requests", { params }) ; api("/requests/3", { method: "PATCH", body: { status } }) */
+/** api("/requests", { params }) ; api("/requests/3", { method: "PATCH", body: { status } }) ; body peut être un FormData (fichier). */
 export async function api(path, { method = "GET", body, params = {} } = {}) {
   const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== "" && v != null));
   const url = `/v1/admin${path}${query.size ? `?${query}` : ""}`;
+  const file = body instanceof FormData;
   let response;
   try {
     response = await fetch(url, {
       method,
-      headers: { Accept: "application/json", "X-XSRF-TOKEN": cookie("XSRF-TOKEN"), ...(body && { "Content-Type": "application/json" }) },
-      body: body && JSON.stringify(body),
+      headers: { Accept: "application/json", "X-XSRF-TOKEN": cookie("XSRF-TOKEN"), ...(body && !file && { "Content-Type": "application/json" }) },
+      body: file ? body : body && JSON.stringify(body),
     });
   } catch {
     throw new ApiError(0);

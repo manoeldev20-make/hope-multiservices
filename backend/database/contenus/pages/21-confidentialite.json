@@ -1,0 +1,483 @@
+{
+ "id": "confidentialite",
+ "name": "Politique de confidentialité",
+ "path": "/confidentialite",
+ "photos": [],
+ "sections": [
+  {
+   "label": "En-tête",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.eyebrow",
+      "en": "textes-legaux:en.pages.confidentialite.eyebrow"
+     },
+     "values": {
+      "fr": "Informations légales",
+      "en": "Legal information"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.title",
+      "en": "textes-legaux:en.pages.confidentialite.title"
+     },
+     "values": {
+      "fr": "Politique de",
+      "en": "Privacy"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.highlight",
+      "en": "textes-legaux:en.pages.confidentialite.highlight"
+     },
+     "values": {
+      "fr": "confidentialité",
+      "en": "policy"
+     }
+    },
+    {
+     "label": "Introduction",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.intro",
+      "en": "textes-legaux:en.pages.confidentialite.intro"
+     },
+     "values": {
+      "fr": "Cette politique explique quelles informations nous recueillons quand vous utilisez le site ou nous contactez, pourquoi, combien de temps nous les gardons et comment exercer vos droits.",
+      "en": "This policy explains what information we collect when you use the website or contact us, why, how long we keep it and how to exercise your rights."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Responsable du traitement",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.0.title",
+      "en": "textes-legaux:en.pages.confidentialite.sections.0.title"
+     },
+     "values": {
+      "fr": "1. Responsable du traitement",
+      "en": "1. Data controller"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.0.blocks.0",
+      "en": "textes-legaux:en.pages.confidentialite.sections.0.blocks.0"
+     },
+     "values": {
+      "fr": "Le responsable du traitement est {companyName}, filiale de HOPE Groupe, qui en est garante.",
+      "en": "The data controller is {companyName}, a subsidiary of HOPE Groupe, which acts as its guarantor."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.0.blocks.1",
+      "en": "textes-legaux:en.pages.confidentialite.sections.0.blocks.1"
+     },
+     "values": {
+      "fr": "Pour toute question sur vos données : {privacyEmail}.",
+      "en": "For any question about your data: {privacyEmail}."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Les informations que nous recueillons",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.1.title",
+      "en": "textes-legaux:en.pages.confidentialite.sections.1.title"
+     },
+     "values": {
+      "fr": "2. Les informations que nous recueillons",
+      "en": "2. The information we collect"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.1.blocks.0",
+      "en": "textes-legaux:en.pages.confidentialite.sections.1.blocks.0"
+     },
+     "values": {
+      "fr": "Uniquement celles que vous nous donnez :",
+      "en": "Only what you give us:"
+     }
+    },
+    {
+     "label": "Liste, un point par ligne",
+     "type": "lines",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.1.blocks.1.list",
+      "en": "textes-legaux:en.pages.confidentialite.sections.1.blocks.1.list"
+     },
+     "values": {
+      "fr": [
+       "Demande de devis, de réservation ou de contact : nom, téléphone, e-mail, ville, service souhaité, dates, nombre de personnes, message.",
+       "Location de véhicule ou de logement : pièce d'identité ou passeport, permis de conduire, informations de vol si vous les donnez.",
+       "Candidature (Nous rejoindre) : nom, téléphone, e-mail, ville, poste visé, expérience et disponibilités, CV si vous le joignez.",
+       "Inscription à nos offres (page À propos) : prénom et e-mail.",
+       "Échanges par WhatsApp, téléphone ou e-mail : le contenu de vos messages."
+      ],
+      "en": [
+       "Quote, booking or contact request: name, phone, email, city, service requested, dates, number of people, message.",
+       "Vehicle or home rental: ID card or passport, driving licence, flight details if you provide them.",
+       "Job application (Join us): name, phone, email, city, position, experience and availability, and your CV if you attach it.",
+       "Sign-up for our offers (About page): first name and email.",
+       "Exchanges by WhatsApp, phone or email: the content of your messages."
+      ]
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.1.blocks.2",
+      "en": "textes-legaux:en.pages.confidentialite.sections.1.blocks.2"
+     },
+     "values": {
+      "fr": "Nous ne recueillons pas de coordonnées bancaires sur le site : aucun paiement n'y est effectué.",
+      "en": "We do not collect bank details on the website: no payment is made there."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pourquoi nous les utilisons",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.2.title",
+      "en": "textes-legaux:en.pages.confidentialite.sections.2.title"
+     },
+     "values": {
+      "fr": "3. Pourquoi nous les utilisons",
+      "en": "3. Why we use it"
+     }
+    },
+    {
+     "label": "Liste, un point par ligne",
+     "type": "lines",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.2.blocks.0.list",
+      "en": "textes-legaux:en.pages.confidentialite.sections.2.blocks.0.list"
+     },
+     "values": {
+      "fr": [
+       "Répondre à votre demande, établir un devis et organiser la prestation (exécution du contrat ou mesures préalables à sa demande).",
+       "Vérifier les conditions de location et gérer la caution (exécution du contrat).",
+       "Étudier une candidature (votre consentement, donné dans le formulaire).",
+       "Tenir notre comptabilité et répondre à nos obligations légales (obligation légale).",
+       "Vous envoyer des informations sur nos services, seulement si vous l'avez accepté (consentement, retirable à tout moment)."
+      ],
+      "en": [
+       "To answer your request, prepare a quote and organise the service (performance of a contract or steps taken at your request before one).",
+       "To check rental conditions and manage the deposit (performance of a contract).",
+       "To review a job application (your consent, given in the form).",
+       "To keep our accounts and meet our legal obligations (legal obligation).",
+       "To send you news about our services, only if you agreed (consent, which you can withdraw at any time)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "label": "Qui y a accès",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.3.title",
+      "en": "textes-legaux:en.pages.confidentialite.sections.3.title"
+     },
+     "values": {
+      "fr": "4. Qui y a accès",
+      "en": "4. Who has access"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.3.blocks.0",
+      "en": "textes-legaux:en.pages.confidentialite.sections.3.blocks.0"
+     },
+     "values": {
+      "fr": "Vos informations sont lues par l'équipe Hope Multiservices chargée de votre demande, et le cas échéant par l'intervenant ou le chauffeur affecté à votre prestation. Elles peuvent être partagées au sein de HOPE Groupe pour le traitement de votre demande.",
+      "en": "Your information is read by the Hope Multiservices team handling your request and, where relevant, by the staff member or driver assigned to your service. It may be shared within HOPE Groupe to handle your request."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.3.blocks.1",
+      "en": "textes-legaux:en.pages.confidentialite.sections.3.blocks.1"
+     },
+     "values": {
+      "fr": "Elles ne sont jamais vendues. Elles peuvent être transmises à nos prestataires techniques (hébergement du site, messagerie) et aux autorités lorsque la loi l'exige.",
+      "en": "It is never sold. It may be passed to our technical providers (website hosting, messaging) and to the authorities where the law requires."
+     }
+    }
+   ]
+  },
+  {
+   "label": "WhatsApp et transferts hors du Bénin",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.4.title",
+      "en": "textes-legaux:en.pages.confidentialite.sections.4.title"
+     },
+     "values": {
+      "fr": "5. WhatsApp et transferts hors du Bénin",
+      "en": "5. WhatsApp and transfers outside Benin"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.4.blocks.0",
+      "en": "textes-legaux:en.pages.confidentialite.sections.4.blocks.0"
+     },
+     "values": {
+      "fr": "Quand vous envoyez une demande par WhatsApp, le message passe par les serveurs de WhatsApp (Meta), qui peuvent être situés hors du Bénin. L'hébergement du site peut également se trouver à l'étranger.",
+      "en": "When you send a request by WhatsApp, the message goes through WhatsApp's (Meta) servers, which may be located outside Benin. The website hosting may also be abroad."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.4.blocks.1",
+      "en": "textes-legaux:en.pages.confidentialite.sections.4.blocks.1"
+     },
+     "values": {
+      "fr": "Ces transferts se font dans le respect du Code du numérique ; vous pouvez aussi nous contacter par téléphone ou par e-mail si vous préférez ne pas utiliser WhatsApp.",
+      "en": "These transfers comply with the Digital Code; you can also contact us by phone or email if you prefer not to use WhatsApp."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Combien de temps nous les gardons",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.5.title",
+      "en": "textes-legaux:en.pages.confidentialite.sections.5.title"
+     },
+     "values": {
+      "fr": "6. Combien de temps nous les gardons",
+      "en": "6. How long we keep it"
+     }
+    },
+    {
+     "label": "Liste, un point par ligne",
+     "type": "lines",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.5.blocks.0.list",
+      "en": "textes-legaux:en.pages.confidentialite.sections.5.blocks.0.list"
+     },
+     "values": {
+      "fr": [
+       "Demandes sans suite : 12 mois après le dernier échange.",
+       "Clients : pendant la relation, puis 3 ans après la dernière prestation pour le suivi commercial.",
+       "Copies de pièces d'identité et de permis : jusqu'à la fin de la location et la libération de la caution, sauf litige en cours.",
+       "Candidatures : 12 mois après le dernier contact, puis suppression.",
+       "Factures et pièces comptables : durée exigée par la loi."
+      ],
+      "en": [
+       "Requests that do not lead to a service: 12 months after the last exchange.",
+       "Customers: for the duration of the relationship, then 3 years after the last service for customer follow-up.",
+       "Copies of ID documents and licences: until the end of the rental and the release of the deposit, unless a dispute is ongoing.",
+       "Job applications: 12 months after the last contact, then deleted.",
+       "Invoices and accounting records: as long as the law requires."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "label": "Vos droits",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.6.title",
+      "en": "textes-legaux:en.pages.confidentialite.sections.6.title"
+     },
+     "values": {
+      "fr": "7. Vos droits",
+      "en": "7. Your rights"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.6.blocks.0",
+      "en": "textes-legaux:en.pages.confidentialite.sections.6.blocks.0"
+     },
+     "values": {
+      "fr": "Conformément au Code du numérique (loi n° 2017-20), vous pouvez demander à accéder à vos données, à les faire corriger ou supprimer, vous opposer à leur utilisation pour un motif légitime ou à toute prospection, et retirer votre consentement à tout moment.",
+      "en": "Under the Digital Code (Law no. 2017-20), you can ask to access your data, have it corrected or deleted, object to its use on legitimate grounds or to any marketing, and withdraw your consent at any time."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.6.blocks.1",
+      "en": "textes-legaux:en.pages.confidentialite.sections.6.blocks.1"
+     },
+     "values": {
+      "fr": "Écrivez-nous à {privacyEmail} en précisant votre demande ; une pièce d'identité peut vous être demandée. Nous répondons dans un délai d'un mois au plus.",
+      "en": "Write to {privacyEmail} stating your request; we may ask for proof of identity. We reply within one month at most."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.6.blocks.2",
+      "en": "textes-legaux:en.pages.confidentialite.sections.6.blocks.2"
+     },
+     "values": {
+      "fr": "Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'Autorité de protection des données personnelles (APDP), www.apdp.bj.",
+      "en": "If you believe your rights are not respected, you can contact the Personal Data Protection Authority (APDP), www.apdp.bj."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Sécurité",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.7.title",
+      "en": "textes-legaux:en.pages.confidentialite.sections.7.title"
+     },
+     "values": {
+      "fr": "8. Sécurité",
+      "en": "8. Security"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.7.blocks.0",
+      "en": "textes-legaux:en.pages.confidentialite.sections.7.blocks.0"
+     },
+     "values": {
+      "fr": "Nous limitons l'accès à vos informations aux personnes qui en ont besoin et utilisons des outils protégés (connexion chiffrée HTTPS, comptes nominatifs). Les pièces d'identité ne sont pas conservées au-delà du nécessaire.",
+      "en": "We limit access to your information to the people who need it and use protected tools (encrypted HTTPS connection, named accounts). ID documents are not kept longer than necessary."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Cookies et mesure d'audience",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.8.title",
+      "en": "textes-legaux:en.pages.confidentialite.sections.8.title"
+     },
+     "values": {
+      "fr": "9. Cookies et mesure d'audience",
+      "en": "9. Cookies and audience measurement"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.8.blocks.0",
+      "en": "textes-legaux:en.pages.confidentialite.sections.8.blocks.0"
+     },
+     "values": {
+      "fr": "Le site n'utilise que les éléments techniques nécessaires à son fonctionnement (par exemple la mémorisation de la langue). Il ne dépose pas de cookie publicitaire.",
+      "en": "The website only uses the technical elements it needs to work (for example remembering your language). It does not set advertising cookies."
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.8.blocks.1",
+      "en": "textes-legaux:en.pages.confidentialite.sections.8.blocks.1"
+     },
+     "values": {
+      "fr": "Si un outil de mesure d'audience est ajouté, il ne sera activé qu'avec votre accord, recueilli par un bandeau, et vous pourrez le retirer à tout moment.",
+      "en": "If an audience measurement tool is added, it will only be activated with your consent, collected through a banner, and you will be able to withdraw it at any time."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Modifications",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.9.title",
+      "en": "textes-legaux:en.pages.confidentialite.sections.9.title"
+     },
+     "values": {
+      "fr": "10. Modifications",
+      "en": "10. Changes"
+     }
+    },
+    {
+     "label": "Paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes-legaux:fr.pages.confidentialite.sections.9.blocks.0",
+      "en": "textes-legaux:en.pages.confidentialite.sections.9.blocks.0"
+     },
+     "values": {
+      "fr": "Cette politique peut évoluer. La date de dernière mise à jour figure en haut de la page.",
+      "en": "This policy may change. The date of the last update appears at the top of the page."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,3 +1,5 @@
+import { editable } from "~/lib/editable";
+
 /**
  * Textes des pages « Mentions légales » (/mentions-legales), « Conditions générales de vente » (/cgv)
  * et « Politique de confidentialité » (/confidentialite).
@@ -16,7 +18,7 @@
  * Un paragraphe dont une valeur manque n'est pas affiché (choix du 21/12/2026 : on retire ce qui manque).
  * Version provisoire du 21/12/2026 : HOPE Groupe se porte garant de sa filiale. À faire confirmer par HOPE Groupe.
  */
-export const legalPages = {
+export const legalPages = editable("textes-legaux", {
   fr: {
     updated: "Dernière mise à jour :",
     toc: "Sommaire",
@@ -675,4 +677,4 @@ export const legalPages = {
       },
     },
   },
-};
+});

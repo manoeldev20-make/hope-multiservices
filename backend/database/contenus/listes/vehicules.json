@@ -1,0 +1,1531 @@
+{
+ "id": "vehicules",
+ "right": "vehicles.edit",
+ "path": "/conciergerie",
+ "field": {
+  "label": "Véhicules",
+  "type": "list",
+  "item": "un véhicule",
+  "title": "title",
+  "photo": "image",
+  "key": "catalogue:vehicules",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Nom",
+    "type": "text",
+    "i18n": true
+   },
+   {
+    "key": "type",
+    "label": "Catégorie",
+    "type": "select",
+    "options": [
+     {
+      "value": "suv",
+      "label": "SUV"
+     },
+     {
+      "value": "berline",
+      "label": "Berline"
+     },
+     {
+      "value": "4x4",
+      "label": "4x4"
+     },
+     {
+      "value": "minibus",
+      "label": "Minibus"
+     }
+    ]
+   },
+   {
+    "key": "area",
+    "label": "Ville",
+    "type": "text"
+   },
+   {
+    "key": "seats",
+    "label": "Places",
+    "type": "number"
+   },
+   {
+    "key": "driver",
+    "label": "Proposé",
+    "type": "multi",
+    "options": [
+     {
+      "value": "avec",
+      "label": "Avec chauffeur"
+     },
+     {
+      "value": "sans",
+      "label": "Sans chauffeur"
+     }
+    ]
+   },
+   {
+    "key": "price",
+    "label": "Prix par jour",
+    "type": "number",
+    "optional": true,
+    "hint": "Vide : le site affiche « Tarif sur demande »."
+   },
+   {
+    "key": "driverPrice",
+    "label": "Prix par jour avec chauffeur",
+    "type": "number",
+    "optional": true,
+    "hint": "Vide : même prix avec ou sans chauffeur."
+   },
+   {
+    "key": "details",
+    "label": "Résumé",
+    "type": "text",
+    "i18n": true,
+    "hint": "Affiché sur la carte. Trois points au plus, séparés par « · »."
+   },
+   {
+    "key": "image",
+    "label": "Photo de la carte",
+    "type": "image"
+   },
+   {
+    "key": "alt",
+    "label": "Description de la photo",
+    "type": "text",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "contain",
+    "label": "Photo détourée",
+    "type": "bool"
+   },
+   {
+    "key": "example",
+    "label": "Afficher la mention « Exemple »",
+    "type": "bool"
+   },
+   {
+    "key": "off",
+    "label": "Masqué sur le site",
+    "type": "bool"
+   },
+   {
+    "key": "page",
+    "label": "Page détaillée",
+    "type": "bool"
+   },
+   {
+    "key": "ref",
+    "label": "Référence",
+    "type": "text",
+    "optional": true,
+    "hint": "Ex. HC-V007"
+   },
+   {
+    "key": "pageTitle",
+    "label": "Titre de la page, s'il est différent du nom",
+    "type": "text",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "subtitle",
+    "label": "Ligne sous le titre",
+    "type": "text",
+    "i18n": true,
+    "optional": true,
+    "hint": "Ex. ou véhicule similaire de la même catégorie"
+   },
+   {
+    "key": "meta",
+    "label": "Description pour Google et WhatsApp",
+    "type": "long",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "description",
+    "label": "Description",
+    "type": "long",
+    "i18n": true,
+    "optional": true,
+    "hint": "Allez à la ligne pour commencer un nouveau paragraphe."
+   },
+   {
+    "key": "photos",
+    "label": "Photos",
+    "type": "list",
+    "item": "une photo",
+    "title": "alt",
+    "photo": "src",
+    "optional": true,
+    "fields": [
+     {
+      "key": "src",
+      "label": "Photo",
+      "type": "image",
+      "required": true
+     },
+     {
+      "key": "alt",
+      "label": "Description de la photo",
+      "type": "text",
+      "i18n": true,
+      "optional": true
+     },
+     {
+      "key": "contain",
+      "label": "Montrer la photo en entier (objet détouré, affiche)",
+      "type": "bool"
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "src": null,
+     "alt": {
+      "fr": "",
+      "en": ""
+     }
+    }
+   },
+   {
+    "key": "facts",
+    "label": "Points clés",
+    "type": "list",
+    "item": "un point clé",
+    "title": "label",
+    "optional": true,
+    "fields": [
+     {
+      "key": "label",
+      "label": "Texte",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "icon",
+      "label": "Pictogramme",
+      "type": "select",
+      "options": [
+       {
+        "value": "BedDouble",
+        "label": "Lit"
+       },
+       {
+        "value": "Users",
+        "label": "Personnes"
+       },
+       {
+        "value": "Bath",
+        "label": "Salle de bain"
+       },
+       {
+        "value": "House",
+        "label": "Maison"
+       },
+       {
+        "value": "Building2",
+        "label": "Immeuble"
+       },
+       {
+        "value": "Sparkles",
+        "label": "Éclat"
+       },
+       {
+        "value": "Snowflake",
+        "label": "Climatisation"
+       },
+       {
+        "value": "Wifi",
+        "label": "Wi-Fi"
+       },
+       {
+        "value": "Zap",
+        "label": "Électricité"
+       },
+       {
+        "value": "Waves",
+        "label": "Piscine, mer"
+       },
+       {
+        "value": "UtensilsCrossed",
+        "label": "Cuisine, repas"
+       },
+       {
+        "value": "Shirt",
+        "label": "Linge"
+       },
+       {
+        "value": "Sun",
+        "label": "Soleil, eau chaude"
+       },
+       {
+        "value": "Trees",
+        "label": "Jardin"
+       },
+       {
+        "value": "Star",
+        "label": "Étoile"
+       },
+       {
+        "value": "ShieldCheck",
+        "label": "Sécurité"
+       },
+       {
+        "value": "KeyRound",
+        "label": "Clés"
+       },
+       {
+        "value": "Car",
+        "label": "Voiture"
+       },
+       {
+        "value": "Gauge",
+        "label": "Boîte, compteur"
+       },
+       {
+        "value": "Fuel",
+        "label": "Carburant"
+       },
+       {
+        "value": "Luggage",
+        "label": "Valises"
+       },
+       {
+        "value": "Route",
+        "label": "Route"
+       },
+       {
+        "value": "Baby",
+        "label": "Enfant"
+       },
+       {
+        "value": "UserCheck",
+        "label": "Chauffeur"
+       },
+       {
+        "value": "Wrench",
+        "label": "Entretien"
+       },
+       {
+        "value": "BadgeCheck",
+        "label": "Inclus"
+       },
+       {
+        "value": "CircleCheck",
+        "label": "Coche"
+       },
+       {
+        "value": "Clock",
+        "label": "Horaire"
+       },
+       {
+        "value": "Repeat",
+        "label": "Annulation"
+       },
+       {
+        "value": "FileText",
+        "label": "Document"
+       },
+       {
+        "value": "MapPin",
+        "label": "Lieu"
+       },
+       {
+        "value": "Plane",
+        "label": "Aéroport"
+       },
+       {
+        "value": "Briefcase",
+        "label": "Bureau, commerce"
+       },
+       {
+        "value": "Landmark",
+        "label": "Monument"
+       },
+       {
+        "value": "Phone",
+        "label": "Téléphone"
+       },
+       {
+        "value": "Languages",
+        "label": "Langues"
+       }
+      ]
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "label": {
+      "fr": "",
+      "en": ""
+     },
+     "icon": "CircleCheck"
+    }
+   },
+   {
+    "key": "amenities",
+    "label": "Équipements",
+    "type": "list",
+    "item": "un équipement",
+    "title": "label",
+    "optional": true,
+    "fields": [
+     {
+      "key": "label",
+      "label": "Nom",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "icon",
+      "label": "Pictogramme",
+      "type": "select",
+      "options": [
+       {
+        "value": "BedDouble",
+        "label": "Lit"
+       },
+       {
+        "value": "Users",
+        "label": "Personnes"
+       },
+       {
+        "value": "Bath",
+        "label": "Salle de bain"
+       },
+       {
+        "value": "House",
+        "label": "Maison"
+       },
+       {
+        "value": "Building2",
+        "label": "Immeuble"
+       },
+       {
+        "value": "Sparkles",
+        "label": "Éclat"
+       },
+       {
+        "value": "Snowflake",
+        "label": "Climatisation"
+       },
+       {
+        "value": "Wifi",
+        "label": "Wi-Fi"
+       },
+       {
+        "value": "Zap",
+        "label": "Électricité"
+       },
+       {
+        "value": "Waves",
+        "label": "Piscine, mer"
+       },
+       {
+        "value": "UtensilsCrossed",
+        "label": "Cuisine, repas"
+       },
+       {
+        "value": "Shirt",
+        "label": "Linge"
+       },
+       {
+        "value": "Sun",
+        "label": "Soleil, eau chaude"
+       },
+       {
+        "value": "Trees",
+        "label": "Jardin"
+       },
+       {
+        "value": "Star",
+        "label": "Étoile"
+       },
+       {
+        "value": "ShieldCheck",
+        "label": "Sécurité"
+       },
+       {
+        "value": "KeyRound",
+        "label": "Clés"
+       },
+       {
+        "value": "Car",
+        "label": "Voiture"
+       },
+       {
+        "value": "Gauge",
+        "label": "Boîte, compteur"
+       },
+       {
+        "value": "Fuel",
+        "label": "Carburant"
+       },
+       {
+        "value": "Luggage",
+        "label": "Valises"
+       },
+       {
+        "value": "Route",
+        "label": "Route"
+       },
+       {
+        "value": "Baby",
+        "label": "Enfant"
+       },
+       {
+        "value": "UserCheck",
+        "label": "Chauffeur"
+       },
+       {
+        "value": "Wrench",
+        "label": "Entretien"
+       },
+       {
+        "value": "BadgeCheck",
+        "label": "Inclus"
+       },
+       {
+        "value": "CircleCheck",
+        "label": "Coche"
+       },
+       {
+        "value": "Clock",
+        "label": "Horaire"
+       },
+       {
+        "value": "Repeat",
+        "label": "Annulation"
+       },
+       {
+        "value": "FileText",
+        "label": "Document"
+       },
+       {
+        "value": "MapPin",
+        "label": "Lieu"
+       },
+       {
+        "value": "Plane",
+        "label": "Aéroport"
+       },
+       {
+        "value": "Briefcase",
+        "label": "Bureau, commerce"
+       },
+       {
+        "value": "Landmark",
+        "label": "Monument"
+       },
+       {
+        "value": "Phone",
+        "label": "Téléphone"
+       },
+       {
+        "value": "Languages",
+        "label": "Langues"
+       }
+      ]
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "label": {
+      "fr": "",
+      "en": ""
+     },
+     "icon": "CircleCheck"
+    }
+   },
+   {
+    "key": "highlights",
+    "label": "Inclus dans la location",
+    "type": "list",
+    "item": "une ligne",
+    "title": "title",
+    "optional": true,
+    "fields": [
+     {
+      "key": "title",
+      "label": "Titre",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "text",
+      "label": "Texte",
+      "type": "long",
+      "i18n": true,
+      "optional": true
+     },
+     {
+      "key": "icon",
+      "label": "Pictogramme",
+      "type": "select",
+      "options": [
+       {
+        "value": "BedDouble",
+        "label": "Lit"
+       },
+       {
+        "value": "Users",
+        "label": "Personnes"
+       },
+       {
+        "value": "Bath",
+        "label": "Salle de bain"
+       },
+       {
+        "value": "House",
+        "label": "Maison"
+       },
+       {
+        "value": "Building2",
+        "label": "Immeuble"
+       },
+       {
+        "value": "Sparkles",
+        "label": "Éclat"
+       },
+       {
+        "value": "Snowflake",
+        "label": "Climatisation"
+       },
+       {
+        "value": "Wifi",
+        "label": "Wi-Fi"
+       },
+       {
+        "value": "Zap",
+        "label": "Électricité"
+       },
+       {
+        "value": "Waves",
+        "label": "Piscine, mer"
+       },
+       {
+        "value": "UtensilsCrossed",
+        "label": "Cuisine, repas"
+       },
+       {
+        "value": "Shirt",
+        "label": "Linge"
+       },
+       {
+        "value": "Sun",
+        "label": "Soleil, eau chaude"
+       },
+       {
+        "value": "Trees",
+        "label": "Jardin"
+       },
+       {
+        "value": "Star",
+        "label": "Étoile"
+       },
+       {
+        "value": "ShieldCheck",
+        "label": "Sécurité"
+       },
+       {
+        "value": "KeyRound",
+        "label": "Clés"
+       },
+       {
+        "value": "Car",
+        "label": "Voiture"
+       },
+       {
+        "value": "Gauge",
+        "label": "Boîte, compteur"
+       },
+       {
+        "value": "Fuel",
+        "label": "Carburant"
+       },
+       {
+        "value": "Luggage",
+        "label": "Valises"
+       },
+       {
+        "value": "Route",
+        "label": "Route"
+       },
+       {
+        "value": "Baby",
+        "label": "Enfant"
+       },
+       {
+        "value": "UserCheck",
+        "label": "Chauffeur"
+       },
+       {
+        "value": "Wrench",
+        "label": "Entretien"
+       },
+       {
+        "value": "BadgeCheck",
+        "label": "Inclus"
+       },
+       {
+        "value": "CircleCheck",
+        "label": "Coche"
+       },
+       {
+        "value": "Clock",
+        "label": "Horaire"
+       },
+       {
+        "value": "Repeat",
+        "label": "Annulation"
+       },
+       {
+        "value": "FileText",
+        "label": "Document"
+       },
+       {
+        "value": "MapPin",
+        "label": "Lieu"
+       },
+       {
+        "value": "Plane",
+        "label": "Aéroport"
+       },
+       {
+        "value": "Briefcase",
+        "label": "Bureau, commerce"
+       },
+       {
+        "value": "Landmark",
+        "label": "Monument"
+       },
+       {
+        "value": "Phone",
+        "label": "Téléphone"
+       },
+       {
+        "value": "Languages",
+        "label": "Langues"
+       }
+      ]
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "title": {
+      "fr": "",
+      "en": ""
+     },
+     "text": {
+      "fr": "",
+      "en": ""
+     },
+     "icon": "BadgeCheck"
+    }
+   },
+   {
+    "key": "requirements",
+    "label": "Pièces à fournir",
+    "type": "lines",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "requirementsNote",
+    "label": "Précision sous les pièces",
+    "type": "text",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "conditions",
+    "label": "Conditions",
+    "type": "list",
+    "item": "une condition",
+    "title": "title",
+    "optional": true,
+    "fields": [
+     {
+      "key": "title",
+      "label": "Titre",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "text",
+      "label": "Texte",
+      "type": "long",
+      "i18n": true
+     },
+     {
+      "key": "icon",
+      "label": "Pictogramme",
+      "type": "select",
+      "options": [
+       {
+        "value": "BedDouble",
+        "label": "Lit"
+       },
+       {
+        "value": "Users",
+        "label": "Personnes"
+       },
+       {
+        "value": "Bath",
+        "label": "Salle de bain"
+       },
+       {
+        "value": "House",
+        "label": "Maison"
+       },
+       {
+        "value": "Building2",
+        "label": "Immeuble"
+       },
+       {
+        "value": "Sparkles",
+        "label": "Éclat"
+       },
+       {
+        "value": "Snowflake",
+        "label": "Climatisation"
+       },
+       {
+        "value": "Wifi",
+        "label": "Wi-Fi"
+       },
+       {
+        "value": "Zap",
+        "label": "Électricité"
+       },
+       {
+        "value": "Waves",
+        "label": "Piscine, mer"
+       },
+       {
+        "value": "UtensilsCrossed",
+        "label": "Cuisine, repas"
+       },
+       {
+        "value": "Shirt",
+        "label": "Linge"
+       },
+       {
+        "value": "Sun",
+        "label": "Soleil, eau chaude"
+       },
+       {
+        "value": "Trees",
+        "label": "Jardin"
+       },
+       {
+        "value": "Star",
+        "label": "Étoile"
+       },
+       {
+        "value": "ShieldCheck",
+        "label": "Sécurité"
+       },
+       {
+        "value": "KeyRound",
+        "label": "Clés"
+       },
+       {
+        "value": "Car",
+        "label": "Voiture"
+       },
+       {
+        "value": "Gauge",
+        "label": "Boîte, compteur"
+       },
+       {
+        "value": "Fuel",
+        "label": "Carburant"
+       },
+       {
+        "value": "Luggage",
+        "label": "Valises"
+       },
+       {
+        "value": "Route",
+        "label": "Route"
+       },
+       {
+        "value": "Baby",
+        "label": "Enfant"
+       },
+       {
+        "value": "UserCheck",
+        "label": "Chauffeur"
+       },
+       {
+        "value": "Wrench",
+        "label": "Entretien"
+       },
+       {
+        "value": "BadgeCheck",
+        "label": "Inclus"
+       },
+       {
+        "value": "CircleCheck",
+        "label": "Coche"
+       },
+       {
+        "value": "Clock",
+        "label": "Horaire"
+       },
+       {
+        "value": "Repeat",
+        "label": "Annulation"
+       },
+       {
+        "value": "FileText",
+        "label": "Document"
+       },
+       {
+        "value": "MapPin",
+        "label": "Lieu"
+       },
+       {
+        "value": "Plane",
+        "label": "Aéroport"
+       },
+       {
+        "value": "Briefcase",
+        "label": "Bureau, commerce"
+       },
+       {
+        "value": "Landmark",
+        "label": "Monument"
+       },
+       {
+        "value": "Phone",
+        "label": "Téléphone"
+       },
+       {
+        "value": "Languages",
+        "label": "Langues"
+       }
+      ]
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "title": {
+      "fr": "",
+      "en": ""
+     },
+     "text": {
+      "fr": "",
+      "en": ""
+     },
+     "icon": "FileText"
+    }
+   },
+   {
+    "key": "options",
+    "label": "Options proposées à la réservation",
+    "type": "list",
+    "item": "une option",
+    "title": "label",
+    "optional": true,
+    "fields": [
+     {
+      "key": "label",
+      "label": "Nom",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "price",
+      "label": "Supplément en FCFA",
+      "type": "number",
+      "optional": true,
+      "hint": "Vide : aucun montant affiché."
+     },
+     {
+      "key": "unit",
+      "label": "Compté",
+      "type": "select",
+      "options": [
+       {
+        "value": "heure",
+        "label": "par heure"
+       },
+       {
+        "value": "jour",
+        "label": "par jour"
+       },
+       {
+        "value": "nuit",
+        "label": "par nuit"
+       },
+       {
+        "value": "semaine",
+        "label": "par semaine"
+       },
+       {
+        "value": "mois",
+        "label": "par mois"
+       },
+       {
+        "value": "séjour",
+        "label": "par séjour"
+       },
+       {
+        "value": "personne",
+        "label": "par personne"
+       },
+       {
+        "value": "prestation",
+        "label": "par prestation"
+       },
+       {
+        "value": "m2",
+        "label": "par m²"
+       }
+      ],
+      "optional": true
+     }
+    ],
+    "keep": [
+     "id"
+    ],
+    "blank": {
+     "id": "",
+     "label": {
+      "fr": "",
+      "en": ""
+     },
+     "price": null,
+     "unit": null
+    }
+   }
+  ],
+  "keep": [
+   "id",
+   "unit"
+  ],
+  "blank": {
+   "id": "",
+   "title": {
+    "fr": "",
+    "en": ""
+   },
+   "price": null,
+   "type": "berline",
+   "area": "Cotonou",
+   "seats": 5,
+   "driver": [
+    "avec",
+    "sans"
+   ],
+   "details": {
+    "fr": "",
+    "en": ""
+   },
+   "image": null,
+   "alt": {
+    "fr": "",
+    "en": ""
+   },
+   "unit": "jour",
+   "off": true,
+   "page": true
+  }
+ },
+ "value": [
+  {
+   "id": "toyota-rav4",
+   "title": {
+    "fr": "Toyota RAV4",
+    "en": "Toyota RAV4"
+   },
+   "area": "Cotonou",
+   "type": "suv",
+   "details": {
+    "fr": "Boîte auto · Climatisation · CarPlay",
+    "en": "Automatic · Air conditioning · CarPlay"
+   },
+   "seats": 5,
+   "driver": [
+    "avec",
+    "sans"
+   ],
+   "price": 50000,
+   "unit": "jour",
+   "image": "site:veh-toyota-rav4",
+   "alt": {
+    "fr": "Toyota RAV4 blanc",
+    "en": "White Toyota RAV4"
+   },
+   "contain": true,
+   "page": true,
+   "ref": "HC-V007",
+   "pageTitle": {
+    "fr": "Toyota RAV4",
+    "en": "Toyota RAV4"
+   },
+   "subtitle": {
+    "fr": "ou véhicule similaire de la même catégorie",
+    "en": "or similar vehicle in the same category"
+   },
+   "meta": {
+    "fr": "Toyota RAV4 en location à Cotonou, avec ou sans chauffeur : options, conditions et demande de réservation.",
+    "en": "Toyota RAV4 for rent in Cotonou, with or without a driver: options, terms and booking request."
+   },
+   "photos": [
+    {
+     "src": "site:rav4-residence",
+     "alt": {
+      "fr": "Toyota RAV4 blanc garé devant une résidence Hope",
+      "en": "White Toyota RAV4 parked in front of a Hope residence"
+     }
+    },
+    {
+     "src": "site:rav4-profil",
+     "alt": {
+      "fr": "Toyota RAV4 de profil dans une rue de Cotonou",
+      "en": "Side view of the Toyota RAV4 in a Cotonou street"
+     }
+    },
+    {
+     "src": "site:rav4-interieur",
+     "alt": {
+      "fr": "Intérieur cuir et console centrale",
+      "en": "Leather interior and centre console"
+     }
+    },
+    {
+     "src": "site:rav4-tableau-de-bord",
+     "alt": {
+      "fr": "Tableau de bord et écran multimédia avec navigation",
+      "en": "Dashboard and multimedia screen with navigation"
+     }
+    },
+    {
+     "src": "site:rav4-coffre",
+     "alt": {
+      "fr": "Coffre ouvert avec trois valises",
+      "en": "Open boot with three suitcases"
+     }
+    },
+    {
+     "src": "site:veh-toyota-rav4",
+     "alt": {
+      "fr": "Toyota RAV4 blanc",
+      "en": "White Toyota RAV4"
+     },
+     "contain": true
+    }
+   ],
+   "facts": [
+    {
+     "icon": "Users",
+     "label": {
+      "fr": "5 places",
+      "en": "5 seats"
+     }
+    },
+    {
+     "icon": "Gauge",
+     "label": {
+      "fr": "Boîte automatique",
+      "en": "Automatic"
+     }
+    },
+    {
+     "icon": "Snowflake",
+     "label": {
+      "fr": "Climatisation",
+      "en": "Air conditioning"
+     }
+    },
+    {
+     "icon": "Fuel",
+     "label": {
+      "fr": "Essence",
+      "en": "Petrol"
+     }
+    },
+    {
+     "icon": "Luggage",
+     "label": {
+      "fr": "3 valises",
+      "en": "3 suitcases"
+     }
+    },
+    {
+     "icon": "Car",
+     "label": {
+      "fr": "4 portes",
+      "en": "4 doors"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "icon": "BadgeCheck",
+     "title": {
+      "fr": "Assurance tous risques passagers et tiers incluse",
+      "en": "Comprehensive passenger and third-party insurance included"
+     }
+    },
+    {
+     "icon": "BadgeCheck",
+     "title": {
+      "fr": "Entretien et désinfection complète avant la remise des clés",
+      "en": "Servicing and full disinfection before handover"
+     }
+    },
+    {
+     "icon": "BadgeCheck",
+     "title": {
+      "fr": "Assistance dépannage 24 h/24 et 7 j/7 partout au Bénin",
+      "en": "24/7 breakdown assistance anywhere in Benin"
+     }
+    },
+    {
+     "icon": "BadgeCheck",
+     "title": {
+      "fr": "200 km par jour inclus, cumulables sur tout le séjour",
+      "en": "200 km per day included, cumulative over your stay"
+     }
+    }
+   ],
+   "requirements": {
+    "fr": [
+     "Permis de conduire valide (2 ans d'ancienneté)",
+     "Pièce d'identité ou passeport",
+     "Âge minimum : 21 ans"
+    ],
+    "en": [
+     "Valid driving licence (held for 2 years)",
+     "ID card or passport",
+     "Minimum age: 21"
+    ]
+   },
+   "requirementsNote": {
+    "fr": "Avec chauffeur, aucun permis n'est demandé.",
+    "en": "With a driver, no licence is needed."
+   },
+   "conditions": [
+    {
+     "icon": "ShieldCheck",
+     "title": {
+      "fr": "Caution",
+      "en": "Deposit"
+     },
+     "text": {
+      "fr": "Une caution de 150 000 FCFA (≈ 229 €) est demandée pour les locations sans chauffeur. Elle est bloquée par pré-autorisation bancaire ou par Mobile Money, sans être débitée, et libérée à la restitution du véhicule après l'état des lieux.",
+      "en": "A 150,000 FCFA (≈ €229) deposit is required for self-drive rentals. It is held by card pre-authorisation or Mobile Money, without being debited, and released when the vehicle is returned and inspected."
+     }
+    },
+    {
+     "icon": "Fuel",
+     "title": {
+      "fr": "Carburant (plein à plein)",
+      "en": "Fuel (full to full)"
+     },
+     "text": {
+      "fr": "Le véhicule est remis avec le plein et doit être rendu au même niveau. Une station-service partenaire se trouve à 300 mètres de l'aéroport.",
+      "en": "The vehicle is handed over with a full tank and must be returned at the same level. A partner petrol station is 300 metres from the airport."
+     }
+    },
+    {
+     "icon": "Clock",
+     "title": {
+      "fr": "Retard et prolongation",
+      "en": "Late return and extension"
+     },
+     "text": {
+      "fr": "Une tolérance de 60 minutes est accordée pour la restitution. Toute prolongation doit être signalée au moins 3 heures avant l'échéance.",
+      "en": "A 60-minute grace period applies on return. Any extension must be requested at least 3 hours before the end of the rental."
+     }
+    },
+    {
+     "icon": "Repeat",
+     "title": {
+      "fr": "Annulation et remboursement",
+      "en": "Cancellation and refund"
+     },
+     "text": {
+      "fr": "Annulation sans frais et remboursement intégral jusqu'à 48 heures avant la prise en charge. En cas de retard de vol attesté, le report se fait sans pénalité.",
+      "en": "Free cancellation and full refund up to 48 hours before pick-up. If your flight is delayed (with proof), the booking is moved without penalty."
+     }
+    },
+    {
+     "icon": "MapPin",
+     "title": {
+      "fr": "Zone de circulation",
+      "en": "Driving area"
+     },
+     "text": {
+      "fr": "Le véhicule peut circuler sur tout le réseau routier du Bénin. Tout trajet hors du Bénin demande un accord écrit préalable de Hope Conciergerie.",
+      "en": "The vehicle may be driven anywhere on Benin's road network. Any trip outside Benin requires prior written approval from Hope Conciergerie."
+     }
+    }
+   ],
+   "options": [
+    {
+     "id": "child-seat",
+     "label": {
+      "fr": "Siège enfant (ISOFIX)",
+      "en": "Child seat (ISOFIX)"
+     }
+    },
+    {
+     "id": "second-driver",
+     "label": {
+      "fr": "Conducteur additionnel",
+      "en": "Additional driver"
+     }
+    },
+    {
+     "id": "delivery",
+     "label": {
+      "fr": "Livraison à l'aéroport ou à domicile",
+      "en": "Delivery to the airport or your home"
+     }
+    },
+    {
+     "id": "region",
+     "label": {
+      "fr": "Extension hors Cotonou",
+      "en": "Travel outside Cotonou"
+     }
+    }
+   ]
+  },
+  {
+   "id": "toyota-prado",
+   "title": {
+    "fr": "Toyota Land Cruiser Prado",
+    "en": "Toyota Land Cruiser Prado"
+   },
+   "area": "Cotonou",
+   "type": "4x4",
+   "details": {
+    "fr": "7 places · Climatisation · Longs trajets",
+    "en": "7 seats · Air conditioning · Long journeys"
+   },
+   "seats": 7,
+   "driver": [
+    "avec"
+   ],
+   "price": 75000,
+   "unit": "jour",
+   "image": "site:veh-toyota-prado",
+   "alt": {
+    "fr": "Toyota Land Cruiser Prado blanc",
+    "en": "White Toyota Land Cruiser Prado"
+   }
+  },
+  {
+   "id": "mercedes-classe-e",
+   "title": {
+    "fr": "Mercedes-Benz Classe E",
+    "en": "Mercedes-Benz E-Class"
+   },
+   "area": "Cotonou",
+   "type": "berline",
+   "details": {
+    "fr": "Intérieur cuir · Avec chauffeur",
+    "en": "Leather interior · With driver"
+   },
+   "seats": 4,
+   "driver": [
+    "avec"
+   ],
+   "price": 90000,
+   "unit": "jour",
+   "image": "site:veh-mercedes-classe-e",
+   "alt": {
+    "fr": "Mercedes Classe E noire",
+    "en": "Black Mercedes E-Class"
+   }
+  },
+  {
+   "id": "hyundai-tucson",
+   "title": {
+    "fr": "Hyundai Tucson",
+    "en": "Hyundai Tucson"
+   },
+   "area": "Cotonou",
+   "type": "suv",
+   "details": {
+    "fr": "Boîte auto · Climatisation · Essence",
+    "en": "Automatic · Air conditioning · Petrol"
+   },
+   "seats": 5,
+   "driver": [
+    "avec",
+    "sans"
+   ],
+   "price": 50000,
+   "unit": "jour",
+   "image": "site:veh-hyundai-tucson",
+   "alt": {
+    "fr": "Hyundai Tucson gris",
+    "en": "Grey Hyundai Tucson"
+   }
+  },
+  {
+   "id": "peugeot-3008",
+   "title": {
+    "fr": "Peugeot 3008",
+    "en": "Peugeot 3008"
+   },
+   "area": "Cotonou",
+   "type": "suv",
+   "details": {
+    "fr": "Boîte auto · Climatisation · Essence",
+    "en": "Automatic · Air conditioning · Petrol"
+   },
+   "seats": 5,
+   "driver": [
+    "avec",
+    "sans"
+   ],
+   "price": 55000,
+   "unit": "jour",
+   "image": "site:veh-peugeot-3008",
+   "alt": {
+    "fr": "Peugeot 3008 bleu sur la route",
+    "en": "Blue Peugeot 3008 on the road"
+   }
+  },
+  {
+   "id": "toyota-corolla",
+   "title": {
+    "fr": "Toyota Corolla",
+    "en": "Toyota Corolla"
+   },
+   "area": "Cotonou",
+   "type": "berline",
+   "details": {
+    "fr": "Boîte auto · Climatisation · Économique",
+    "en": "Automatic · Air conditioning · Economical"
+   },
+   "seats": 5,
+   "driver": [
+    "avec",
+    "sans"
+   ],
+   "price": 35000,
+   "unit": "jour",
+   "image": "site:veh-toyota-corolla",
+   "alt": {
+    "fr": "Toyota Corolla blanche garée au bord de la mer",
+    "en": "White Toyota Corolla parked by the sea"
+   },
+   "example": true
+  },
+  {
+   "id": "toyota-camry",
+   "title": {
+    "fr": "Toyota Camry",
+    "en": "Toyota Camry"
+   },
+   "area": "Cotonou",
+   "type": "berline",
+   "details": {
+    "fr": "Boîte auto · Climatisation · Confort",
+    "en": "Automatic · Air conditioning · Comfort"
+   },
+   "seats": 5,
+   "driver": [
+    "avec",
+    "sans"
+   ],
+   "price": 45000,
+   "unit": "jour",
+   "image": "site:veh-toyota-camry",
+   "alt": {
+    "fr": "Toyota Camry grise",
+    "en": "Grey Toyota Camry"
+   },
+   "example": true
+  },
+  {
+   "id": "toyota-hilux",
+   "title": {
+    "fr": "Toyota Hilux",
+    "en": "Toyota Hilux"
+   },
+   "area": "Cotonou",
+   "type": "4x4",
+   "details": {
+    "fr": "Double cabine · Pistes et chantiers",
+    "en": "Double cab · Tracks and sites"
+   },
+   "seats": 5,
+   "driver": [
+    "avec",
+    "sans"
+   ],
+   "price": 60000,
+   "unit": "jour",
+   "image": "site:veh-toyota-hilux",
+   "alt": {
+    "fr": "Toyota Hilux blanc à double cabine sur une piste",
+    "en": "White double-cab Toyota Hilux on a dirt track"
+   },
+   "example": true
+  },
+  {
+   "id": "toyota-land-cruiser-v8",
+   "title": {
+    "fr": "Toyota Land Cruiser V8",
+    "en": "Toyota Land Cruiser V8"
+   },
+   "area": "Cotonou",
+   "type": "4x4",
+   "details": {
+    "fr": "7 places · Délégations · Longs trajets",
+    "en": "7 seats · Delegations · Long journeys"
+   },
+   "seats": 7,
+   "driver": [
+    "avec"
+   ],
+   "price": 100000,
+   "unit": "jour",
+   "image": "site:veh-toyota-land-cruiser-v8",
+   "alt": {
+    "fr": "Toyota Land Cruiser V8 gris foncé",
+    "en": "Dark grey Toyota Land Cruiser V8"
+   },
+   "example": true
+  },
+  {
+   "id": "toyota-hiace",
+   "title": {
+    "fr": "Toyota Hiace",
+    "en": "Toyota Hiace"
+   },
+   "area": "Cotonou",
+   "type": "minibus",
+   "details": {
+    "fr": "14 places · Groupes et transferts",
+    "en": "14 seats · Groups and transfers"
+   },
+   "seats": 14,
+   "driver": [
+    "avec"
+   ],
+   "price": 85000,
+   "unit": "jour",
+   "image": "site:veh-toyota-hiace",
+   "alt": {
+    "fr": "Minibus Toyota Hiace gris argent",
+    "en": "Silver Toyota Hiace minibus"
+   },
+   "example": true
+  }
+ ]
+}

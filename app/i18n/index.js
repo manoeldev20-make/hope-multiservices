@@ -1,8 +1,12 @@
 import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
 
+import { editable, onContentChange } from "~/lib/editable";
 import commonFr from "./locales/fr/common.json";
 import commonEn from "./locales/en/common.json";
+
+// Textes modifiables depuis le tableau de bord (lib/editable.js)
+editable("textes", { fr: commonFr, en: commonEn });
 
 /**
  * Français par défaut (URL sans préfixe), anglais sous /en (TDR §6.2).
@@ -29,7 +33,10 @@ export const i18nInstances = Object.fromEntries(
       defaultNS: "common",
       initAsync: false, // ressources incluses au build : initialisation synchrone
       interpolation: { escapeValue: false }, // React échappe déjà
+      react: { bindI18nStore: "added" }, // les textes affichés suivent le contenu publié
     });
     return [lng, instance];
   }),
 );
+
+onContentChange(() => locales.forEach((lng) => i18nInstances[lng].store?.emit("added", lng, "common")));

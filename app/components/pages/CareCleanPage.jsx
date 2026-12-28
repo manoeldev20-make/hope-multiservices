@@ -10,6 +10,7 @@ import { Consent, Field, FormCard, FormError, FormSuccess, Input, Select, Submit
 import { iconFor } from "~/components/ui/icons";
 import { Chip, FaqList, Heading, PageHero, Photo, scrollToId, Section } from "~/components/ui/Page";
 import { careClean, careImages, careServices, careZones } from "~/content/careClean";
+import { servicePriceText } from "~/config/pricing";
 import { site } from "~/config/site";
 import { useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
@@ -108,6 +109,7 @@ export default function CareCleanPage() {
 /* ───────────── Prestations : deux onglets ───────────── */
 
 function Services({ c, onPick }) {
+  const locale = useLocale();
   const [tab, setTab] = useState("maison");
   const [params] = useSearchParams();
   // ?onglet=entreprise (menu « Nos services ») ouvre l'onglet Entreprises & chantiers
@@ -170,7 +172,7 @@ function Services({ c, onPick }) {
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-sans text-lg font-bold tracking-[-0.01em] text-ink">{item.title}</h3>
                   <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink/65">{item.text}</p>
-                  <p className="mt-4 text-sm font-bold text-brand">{c.freeQuote}</p>
+                  <p className="mt-4 text-sm font-bold text-brand">{servicePriceText(`care-${service.id}`, locale) ?? c.freeQuote}</p>
                   <button
                     type="button"
                     onClick={() => onPick(service.id)}
@@ -213,6 +215,7 @@ function Services({ c, onPick }) {
 /* ───────────── Formules ───────────── */
 
 function Plans({ c, onPick }) {
+  const locale = useLocale();
   return (
     <Section id="formules" labelledBy="care-plans-title" tone="surface">
       <Heading id="care-plans-title" eyebrow={c.eyebrow} title={c.title} highlight={c.highlight} text={c.text} />
@@ -220,6 +223,7 @@ function Plans({ c, onPick }) {
         {c.items.map((plan) => {
           const Icon = iconFor(plan.icon);
           const hi = plan.highlighted;
+          const price = servicePriceText(`care-formule-${plan.id}`, locale);
           return (
             <li
               key={plan.id}
@@ -240,6 +244,7 @@ function Plans({ c, onPick }) {
               </span>
               <h3 className={cx("mt-6 font-sans text-2xl font-bold tracking-[-0.02em]", hi ? "text-white" : "text-ink")}>{plan.title}</h3>
               <p className={cx("mt-2 text-[15px] leading-relaxed", hi ? "text-white/80" : "text-ink/65")}>{plan.text}</p>
+              {price && <p className={cx("mt-4 text-lg font-bold", hi ? "text-gold" : "text-brand")}>{price}</p>}
               <ul className="mt-6 grid flex-1 gap-3">
                 {plan.bullets.map((b) => (
                   <li key={b} className={cx("flex items-start gap-3 text-[15px]", hi ? "text-white/90" : "text-ink/80")}>

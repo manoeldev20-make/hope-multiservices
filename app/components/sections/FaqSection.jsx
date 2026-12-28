@@ -11,7 +11,7 @@ const QUESTIONS = ["quote", "business", "staff", "subscription"];
 
 /**
  * Extrait de FAQ (accordéon natif <details> : accessible, sans JavaScript).
- * La FAQ complète, par marque, sera sur la page /faq.
+ * La FAQ complète, par marque, est sur la page /faq (components/pages/FaqPage.jsx).
  */
 export function FaqSection() {
   const { t } = useTranslation();

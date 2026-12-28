@@ -1,0 +1,1970 @@
+{
+ "id": "logements",
+ "right": "listings.edit",
+ "path": "/conciergerie",
+ "field": {
+  "label": "Logements",
+  "type": "list",
+  "item": "un logement",
+  "title": "title",
+  "photo": "image",
+  "key": "catalogue:logements",
+  "fields": [
+   {
+    "key": "title",
+    "label": "Nom",
+    "type": "text",
+    "i18n": true
+   },
+   {
+    "key": "type",
+    "label": "Catégorie",
+    "type": "select",
+    "options": [
+     {
+      "value": "villa",
+      "label": "Villa"
+     },
+     {
+      "value": "appartement",
+      "label": "Appartement"
+     },
+     {
+      "value": "duplex",
+      "label": "Duplex"
+     }
+    ]
+   },
+   {
+    "key": "area",
+    "label": "Quartier",
+    "type": "text"
+   },
+   {
+    "key": "guests",
+    "label": "Voyageurs",
+    "type": "number"
+   },
+   {
+    "key": "price",
+    "label": "Prix par nuit",
+    "type": "number",
+    "optional": true,
+    "hint": "Vide : le site affiche « Tarif sur demande »."
+   },
+   {
+    "key": "details",
+    "label": "Résumé",
+    "type": "text",
+    "i18n": true,
+    "hint": "Affiché sur la carte. Trois points au plus, séparés par « · »."
+   },
+   {
+    "key": "image",
+    "label": "Photo de la carte",
+    "type": "image"
+   },
+   {
+    "key": "alt",
+    "label": "Description de la photo",
+    "type": "text",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "contain",
+    "label": "Photo détourée",
+    "type": "bool"
+   },
+   {
+    "key": "example",
+    "label": "Afficher la mention « Exemple »",
+    "type": "bool"
+   },
+   {
+    "key": "off",
+    "label": "Masqué sur le site",
+    "type": "bool"
+   },
+   {
+    "key": "page",
+    "label": "Page détaillée",
+    "type": "bool"
+   },
+   {
+    "key": "ref",
+    "label": "Référence",
+    "type": "text",
+    "optional": true,
+    "hint": "Ex. HC-L012"
+   },
+   {
+    "key": "pageTitle",
+    "label": "Titre de la page, s'il est différent du nom",
+    "type": "text",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "subtitle",
+    "label": "Ligne sous le titre",
+    "type": "text",
+    "i18n": true,
+    "optional": true,
+    "hint": "Ex. Haie Vive, Cotonou"
+   },
+   {
+    "key": "meta",
+    "label": "Description pour Google et WhatsApp",
+    "type": "long",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "description",
+    "label": "Description",
+    "type": "long",
+    "i18n": true,
+    "optional": true,
+    "hint": "Allez à la ligne pour commencer un nouveau paragraphe."
+   },
+   {
+    "key": "photos",
+    "label": "Photos",
+    "type": "list",
+    "item": "une photo",
+    "title": "alt",
+    "photo": "src",
+    "optional": true,
+    "fields": [
+     {
+      "key": "src",
+      "label": "Photo",
+      "type": "image",
+      "required": true
+     },
+     {
+      "key": "alt",
+      "label": "Description de la photo",
+      "type": "text",
+      "i18n": true,
+      "optional": true
+     },
+     {
+      "key": "contain",
+      "label": "Montrer la photo en entier (objet détouré, affiche)",
+      "type": "bool"
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "src": null,
+     "alt": {
+      "fr": "",
+      "en": ""
+     }
+    }
+   },
+   {
+    "key": "facts",
+    "label": "Points clés",
+    "type": "list",
+    "item": "un point clé",
+    "title": "label",
+    "optional": true,
+    "fields": [
+     {
+      "key": "label",
+      "label": "Texte",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "icon",
+      "label": "Pictogramme",
+      "type": "select",
+      "options": [
+       {
+        "value": "BedDouble",
+        "label": "Lit"
+       },
+       {
+        "value": "Users",
+        "label": "Personnes"
+       },
+       {
+        "value": "Bath",
+        "label": "Salle de bain"
+       },
+       {
+        "value": "House",
+        "label": "Maison"
+       },
+       {
+        "value": "Building2",
+        "label": "Immeuble"
+       },
+       {
+        "value": "Sparkles",
+        "label": "Éclat"
+       },
+       {
+        "value": "Snowflake",
+        "label": "Climatisation"
+       },
+       {
+        "value": "Wifi",
+        "label": "Wi-Fi"
+       },
+       {
+        "value": "Zap",
+        "label": "Électricité"
+       },
+       {
+        "value": "Waves",
+        "label": "Piscine, mer"
+       },
+       {
+        "value": "UtensilsCrossed",
+        "label": "Cuisine, repas"
+       },
+       {
+        "value": "Shirt",
+        "label": "Linge"
+       },
+       {
+        "value": "Sun",
+        "label": "Soleil, eau chaude"
+       },
+       {
+        "value": "Trees",
+        "label": "Jardin"
+       },
+       {
+        "value": "Star",
+        "label": "Étoile"
+       },
+       {
+        "value": "ShieldCheck",
+        "label": "Sécurité"
+       },
+       {
+        "value": "KeyRound",
+        "label": "Clés"
+       },
+       {
+        "value": "Car",
+        "label": "Voiture"
+       },
+       {
+        "value": "Gauge",
+        "label": "Boîte, compteur"
+       },
+       {
+        "value": "Fuel",
+        "label": "Carburant"
+       },
+       {
+        "value": "Luggage",
+        "label": "Valises"
+       },
+       {
+        "value": "Route",
+        "label": "Route"
+       },
+       {
+        "value": "Baby",
+        "label": "Enfant"
+       },
+       {
+        "value": "UserCheck",
+        "label": "Chauffeur"
+       },
+       {
+        "value": "Wrench",
+        "label": "Entretien"
+       },
+       {
+        "value": "BadgeCheck",
+        "label": "Inclus"
+       },
+       {
+        "value": "CircleCheck",
+        "label": "Coche"
+       },
+       {
+        "value": "Clock",
+        "label": "Horaire"
+       },
+       {
+        "value": "Repeat",
+        "label": "Annulation"
+       },
+       {
+        "value": "FileText",
+        "label": "Document"
+       },
+       {
+        "value": "MapPin",
+        "label": "Lieu"
+       },
+       {
+        "value": "Plane",
+        "label": "Aéroport"
+       },
+       {
+        "value": "Briefcase",
+        "label": "Bureau, commerce"
+       },
+       {
+        "value": "Landmark",
+        "label": "Monument"
+       },
+       {
+        "value": "Phone",
+        "label": "Téléphone"
+       },
+       {
+        "value": "Languages",
+        "label": "Langues"
+       }
+      ]
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "label": {
+      "fr": "",
+      "en": ""
+     },
+     "icon": "CircleCheck"
+    }
+   },
+   {
+    "key": "amenities",
+    "label": "Équipements",
+    "type": "list",
+    "item": "un équipement",
+    "title": "label",
+    "optional": true,
+    "fields": [
+     {
+      "key": "label",
+      "label": "Nom",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "icon",
+      "label": "Pictogramme",
+      "type": "select",
+      "options": [
+       {
+        "value": "BedDouble",
+        "label": "Lit"
+       },
+       {
+        "value": "Users",
+        "label": "Personnes"
+       },
+       {
+        "value": "Bath",
+        "label": "Salle de bain"
+       },
+       {
+        "value": "House",
+        "label": "Maison"
+       },
+       {
+        "value": "Building2",
+        "label": "Immeuble"
+       },
+       {
+        "value": "Sparkles",
+        "label": "Éclat"
+       },
+       {
+        "value": "Snowflake",
+        "label": "Climatisation"
+       },
+       {
+        "value": "Wifi",
+        "label": "Wi-Fi"
+       },
+       {
+        "value": "Zap",
+        "label": "Électricité"
+       },
+       {
+        "value": "Waves",
+        "label": "Piscine, mer"
+       },
+       {
+        "value": "UtensilsCrossed",
+        "label": "Cuisine, repas"
+       },
+       {
+        "value": "Shirt",
+        "label": "Linge"
+       },
+       {
+        "value": "Sun",
+        "label": "Soleil, eau chaude"
+       },
+       {
+        "value": "Trees",
+        "label": "Jardin"
+       },
+       {
+        "value": "Star",
+        "label": "Étoile"
+       },
+       {
+        "value": "ShieldCheck",
+        "label": "Sécurité"
+       },
+       {
+        "value": "KeyRound",
+        "label": "Clés"
+       },
+       {
+        "value": "Car",
+        "label": "Voiture"
+       },
+       {
+        "value": "Gauge",
+        "label": "Boîte, compteur"
+       },
+       {
+        "value": "Fuel",
+        "label": "Carburant"
+       },
+       {
+        "value": "Luggage",
+        "label": "Valises"
+       },
+       {
+        "value": "Route",
+        "label": "Route"
+       },
+       {
+        "value": "Baby",
+        "label": "Enfant"
+       },
+       {
+        "value": "UserCheck",
+        "label": "Chauffeur"
+       },
+       {
+        "value": "Wrench",
+        "label": "Entretien"
+       },
+       {
+        "value": "BadgeCheck",
+        "label": "Inclus"
+       },
+       {
+        "value": "CircleCheck",
+        "label": "Coche"
+       },
+       {
+        "value": "Clock",
+        "label": "Horaire"
+       },
+       {
+        "value": "Repeat",
+        "label": "Annulation"
+       },
+       {
+        "value": "FileText",
+        "label": "Document"
+       },
+       {
+        "value": "MapPin",
+        "label": "Lieu"
+       },
+       {
+        "value": "Plane",
+        "label": "Aéroport"
+       },
+       {
+        "value": "Briefcase",
+        "label": "Bureau, commerce"
+       },
+       {
+        "value": "Landmark",
+        "label": "Monument"
+       },
+       {
+        "value": "Phone",
+        "label": "Téléphone"
+       },
+       {
+        "value": "Languages",
+        "label": "Langues"
+       }
+      ]
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "label": {
+      "fr": "",
+      "en": ""
+     },
+     "icon": "CircleCheck"
+    }
+   },
+   {
+    "key": "highlights",
+    "label": "Atouts",
+    "type": "list",
+    "item": "un atout",
+    "title": "title",
+    "optional": true,
+    "fields": [
+     {
+      "key": "title",
+      "label": "Titre",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "text",
+      "label": "Texte",
+      "type": "long",
+      "i18n": true,
+      "optional": true
+     },
+     {
+      "key": "icon",
+      "label": "Pictogramme",
+      "type": "select",
+      "options": [
+       {
+        "value": "BedDouble",
+        "label": "Lit"
+       },
+       {
+        "value": "Users",
+        "label": "Personnes"
+       },
+       {
+        "value": "Bath",
+        "label": "Salle de bain"
+       },
+       {
+        "value": "House",
+        "label": "Maison"
+       },
+       {
+        "value": "Building2",
+        "label": "Immeuble"
+       },
+       {
+        "value": "Sparkles",
+        "label": "Éclat"
+       },
+       {
+        "value": "Snowflake",
+        "label": "Climatisation"
+       },
+       {
+        "value": "Wifi",
+        "label": "Wi-Fi"
+       },
+       {
+        "value": "Zap",
+        "label": "Électricité"
+       },
+       {
+        "value": "Waves",
+        "label": "Piscine, mer"
+       },
+       {
+        "value": "UtensilsCrossed",
+        "label": "Cuisine, repas"
+       },
+       {
+        "value": "Shirt",
+        "label": "Linge"
+       },
+       {
+        "value": "Sun",
+        "label": "Soleil, eau chaude"
+       },
+       {
+        "value": "Trees",
+        "label": "Jardin"
+       },
+       {
+        "value": "Star",
+        "label": "Étoile"
+       },
+       {
+        "value": "ShieldCheck",
+        "label": "Sécurité"
+       },
+       {
+        "value": "KeyRound",
+        "label": "Clés"
+       },
+       {
+        "value": "Car",
+        "label": "Voiture"
+       },
+       {
+        "value": "Gauge",
+        "label": "Boîte, compteur"
+       },
+       {
+        "value": "Fuel",
+        "label": "Carburant"
+       },
+       {
+        "value": "Luggage",
+        "label": "Valises"
+       },
+       {
+        "value": "Route",
+        "label": "Route"
+       },
+       {
+        "value": "Baby",
+        "label": "Enfant"
+       },
+       {
+        "value": "UserCheck",
+        "label": "Chauffeur"
+       },
+       {
+        "value": "Wrench",
+        "label": "Entretien"
+       },
+       {
+        "value": "BadgeCheck",
+        "label": "Inclus"
+       },
+       {
+        "value": "CircleCheck",
+        "label": "Coche"
+       },
+       {
+        "value": "Clock",
+        "label": "Horaire"
+       },
+       {
+        "value": "Repeat",
+        "label": "Annulation"
+       },
+       {
+        "value": "FileText",
+        "label": "Document"
+       },
+       {
+        "value": "MapPin",
+        "label": "Lieu"
+       },
+       {
+        "value": "Plane",
+        "label": "Aéroport"
+       },
+       {
+        "value": "Briefcase",
+        "label": "Bureau, commerce"
+       },
+       {
+        "value": "Landmark",
+        "label": "Monument"
+       },
+       {
+        "value": "Phone",
+        "label": "Téléphone"
+       },
+       {
+        "value": "Languages",
+        "label": "Langues"
+       }
+      ]
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "title": {
+      "fr": "",
+      "en": ""
+     },
+     "text": {
+      "fr": "",
+      "en": ""
+     },
+     "icon": "Sparkles"
+    }
+   },
+   {
+    "key": "rooms",
+    "label": "Chambres",
+    "type": "list",
+    "item": "une chambre",
+    "title": "title",
+    "optional": true,
+    "fields": [
+     {
+      "key": "title",
+      "label": "Nom",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "items",
+      "label": "Contenu",
+      "type": "lines",
+      "i18n": true,
+      "optional": true
+     },
+     {
+      "key": "icon",
+      "label": "Pictogramme",
+      "type": "select",
+      "options": [
+       {
+        "value": "BedDouble",
+        "label": "Lit"
+       },
+       {
+        "value": "Users",
+        "label": "Personnes"
+       },
+       {
+        "value": "Bath",
+        "label": "Salle de bain"
+       },
+       {
+        "value": "House",
+        "label": "Maison"
+       },
+       {
+        "value": "Building2",
+        "label": "Immeuble"
+       },
+       {
+        "value": "Sparkles",
+        "label": "Éclat"
+       },
+       {
+        "value": "Snowflake",
+        "label": "Climatisation"
+       },
+       {
+        "value": "Wifi",
+        "label": "Wi-Fi"
+       },
+       {
+        "value": "Zap",
+        "label": "Électricité"
+       },
+       {
+        "value": "Waves",
+        "label": "Piscine, mer"
+       },
+       {
+        "value": "UtensilsCrossed",
+        "label": "Cuisine, repas"
+       },
+       {
+        "value": "Shirt",
+        "label": "Linge"
+       },
+       {
+        "value": "Sun",
+        "label": "Soleil, eau chaude"
+       },
+       {
+        "value": "Trees",
+        "label": "Jardin"
+       },
+       {
+        "value": "Star",
+        "label": "Étoile"
+       },
+       {
+        "value": "ShieldCheck",
+        "label": "Sécurité"
+       },
+       {
+        "value": "KeyRound",
+        "label": "Clés"
+       },
+       {
+        "value": "Car",
+        "label": "Voiture"
+       },
+       {
+        "value": "Gauge",
+        "label": "Boîte, compteur"
+       },
+       {
+        "value": "Fuel",
+        "label": "Carburant"
+       },
+       {
+        "value": "Luggage",
+        "label": "Valises"
+       },
+       {
+        "value": "Route",
+        "label": "Route"
+       },
+       {
+        "value": "Baby",
+        "label": "Enfant"
+       },
+       {
+        "value": "UserCheck",
+        "label": "Chauffeur"
+       },
+       {
+        "value": "Wrench",
+        "label": "Entretien"
+       },
+       {
+        "value": "BadgeCheck",
+        "label": "Inclus"
+       },
+       {
+        "value": "CircleCheck",
+        "label": "Coche"
+       },
+       {
+        "value": "Clock",
+        "label": "Horaire"
+       },
+       {
+        "value": "Repeat",
+        "label": "Annulation"
+       },
+       {
+        "value": "FileText",
+        "label": "Document"
+       },
+       {
+        "value": "MapPin",
+        "label": "Lieu"
+       },
+       {
+        "value": "Plane",
+        "label": "Aéroport"
+       },
+       {
+        "value": "Briefcase",
+        "label": "Bureau, commerce"
+       },
+       {
+        "value": "Landmark",
+        "label": "Monument"
+       },
+       {
+        "value": "Phone",
+        "label": "Téléphone"
+       },
+       {
+        "value": "Languages",
+        "label": "Langues"
+       }
+      ]
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "title": {
+      "fr": "",
+      "en": ""
+     },
+     "items": {
+      "fr": [],
+      "en": []
+     },
+     "icon": "BedDouble"
+    }
+   },
+   {
+    "key": "location",
+    "label": "Emplacement",
+    "type": "long",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "locationNote",
+    "label": "Précision sous la carte des lieux",
+    "type": "text",
+    "i18n": true,
+    "optional": true
+   },
+   {
+    "key": "pois",
+    "label": "Lieux proches",
+    "type": "list",
+    "item": "un lieu",
+    "title": "label",
+    "optional": true,
+    "fields": [
+     {
+      "key": "label",
+      "label": "Lieu",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "detail",
+      "label": "Distance",
+      "type": "text",
+      "i18n": true,
+      "optional": true
+     },
+     {
+      "key": "icon",
+      "label": "Pictogramme",
+      "type": "select",
+      "options": [
+       {
+        "value": "BedDouble",
+        "label": "Lit"
+       },
+       {
+        "value": "Users",
+        "label": "Personnes"
+       },
+       {
+        "value": "Bath",
+        "label": "Salle de bain"
+       },
+       {
+        "value": "House",
+        "label": "Maison"
+       },
+       {
+        "value": "Building2",
+        "label": "Immeuble"
+       },
+       {
+        "value": "Sparkles",
+        "label": "Éclat"
+       },
+       {
+        "value": "Snowflake",
+        "label": "Climatisation"
+       },
+       {
+        "value": "Wifi",
+        "label": "Wi-Fi"
+       },
+       {
+        "value": "Zap",
+        "label": "Électricité"
+       },
+       {
+        "value": "Waves",
+        "label": "Piscine, mer"
+       },
+       {
+        "value": "UtensilsCrossed",
+        "label": "Cuisine, repas"
+       },
+       {
+        "value": "Shirt",
+        "label": "Linge"
+       },
+       {
+        "value": "Sun",
+        "label": "Soleil, eau chaude"
+       },
+       {
+        "value": "Trees",
+        "label": "Jardin"
+       },
+       {
+        "value": "Star",
+        "label": "Étoile"
+       },
+       {
+        "value": "ShieldCheck",
+        "label": "Sécurité"
+       },
+       {
+        "value": "KeyRound",
+        "label": "Clés"
+       },
+       {
+        "value": "Car",
+        "label": "Voiture"
+       },
+       {
+        "value": "Gauge",
+        "label": "Boîte, compteur"
+       },
+       {
+        "value": "Fuel",
+        "label": "Carburant"
+       },
+       {
+        "value": "Luggage",
+        "label": "Valises"
+       },
+       {
+        "value": "Route",
+        "label": "Route"
+       },
+       {
+        "value": "Baby",
+        "label": "Enfant"
+       },
+       {
+        "value": "UserCheck",
+        "label": "Chauffeur"
+       },
+       {
+        "value": "Wrench",
+        "label": "Entretien"
+       },
+       {
+        "value": "BadgeCheck",
+        "label": "Inclus"
+       },
+       {
+        "value": "CircleCheck",
+        "label": "Coche"
+       },
+       {
+        "value": "Clock",
+        "label": "Horaire"
+       },
+       {
+        "value": "Repeat",
+        "label": "Annulation"
+       },
+       {
+        "value": "FileText",
+        "label": "Document"
+       },
+       {
+        "value": "MapPin",
+        "label": "Lieu"
+       },
+       {
+        "value": "Plane",
+        "label": "Aéroport"
+       },
+       {
+        "value": "Briefcase",
+        "label": "Bureau, commerce"
+       },
+       {
+        "value": "Landmark",
+        "label": "Monument"
+       },
+       {
+        "value": "Phone",
+        "label": "Téléphone"
+       },
+       {
+        "value": "Languages",
+        "label": "Langues"
+       }
+      ]
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "label": {
+      "fr": "",
+      "en": ""
+     },
+     "detail": {
+      "fr": "",
+      "en": ""
+     },
+     "icon": "MapPin"
+    }
+   },
+   {
+    "key": "conditions",
+    "label": "Conditions",
+    "type": "list",
+    "item": "une condition",
+    "title": "title",
+    "optional": true,
+    "fields": [
+     {
+      "key": "title",
+      "label": "Titre",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "text",
+      "label": "Texte",
+      "type": "long",
+      "i18n": true
+     },
+     {
+      "key": "icon",
+      "label": "Pictogramme",
+      "type": "select",
+      "options": [
+       {
+        "value": "BedDouble",
+        "label": "Lit"
+       },
+       {
+        "value": "Users",
+        "label": "Personnes"
+       },
+       {
+        "value": "Bath",
+        "label": "Salle de bain"
+       },
+       {
+        "value": "House",
+        "label": "Maison"
+       },
+       {
+        "value": "Building2",
+        "label": "Immeuble"
+       },
+       {
+        "value": "Sparkles",
+        "label": "Éclat"
+       },
+       {
+        "value": "Snowflake",
+        "label": "Climatisation"
+       },
+       {
+        "value": "Wifi",
+        "label": "Wi-Fi"
+       },
+       {
+        "value": "Zap",
+        "label": "Électricité"
+       },
+       {
+        "value": "Waves",
+        "label": "Piscine, mer"
+       },
+       {
+        "value": "UtensilsCrossed",
+        "label": "Cuisine, repas"
+       },
+       {
+        "value": "Shirt",
+        "label": "Linge"
+       },
+       {
+        "value": "Sun",
+        "label": "Soleil, eau chaude"
+       },
+       {
+        "value": "Trees",
+        "label": "Jardin"
+       },
+       {
+        "value": "Star",
+        "label": "Étoile"
+       },
+       {
+        "value": "ShieldCheck",
+        "label": "Sécurité"
+       },
+       {
+        "value": "KeyRound",
+        "label": "Clés"
+       },
+       {
+        "value": "Car",
+        "label": "Voiture"
+       },
+       {
+        "value": "Gauge",
+        "label": "Boîte, compteur"
+       },
+       {
+        "value": "Fuel",
+        "label": "Carburant"
+       },
+       {
+        "value": "Luggage",
+        "label": "Valises"
+       },
+       {
+        "value": "Route",
+        "label": "Route"
+       },
+       {
+        "value": "Baby",
+        "label": "Enfant"
+       },
+       {
+        "value": "UserCheck",
+        "label": "Chauffeur"
+       },
+       {
+        "value": "Wrench",
+        "label": "Entretien"
+       },
+       {
+        "value": "BadgeCheck",
+        "label": "Inclus"
+       },
+       {
+        "value": "CircleCheck",
+        "label": "Coche"
+       },
+       {
+        "value": "Clock",
+        "label": "Horaire"
+       },
+       {
+        "value": "Repeat",
+        "label": "Annulation"
+       },
+       {
+        "value": "FileText",
+        "label": "Document"
+       },
+       {
+        "value": "MapPin",
+        "label": "Lieu"
+       },
+       {
+        "value": "Plane",
+        "label": "Aéroport"
+       },
+       {
+        "value": "Briefcase",
+        "label": "Bureau, commerce"
+       },
+       {
+        "value": "Landmark",
+        "label": "Monument"
+       },
+       {
+        "value": "Phone",
+        "label": "Téléphone"
+       },
+       {
+        "value": "Languages",
+        "label": "Langues"
+       }
+      ]
+     }
+    ],
+    "keep": [],
+    "blank": {
+     "title": {
+      "fr": "",
+      "en": ""
+     },
+     "text": {
+      "fr": "",
+      "en": ""
+     },
+     "icon": "FileText"
+    }
+   },
+   {
+    "key": "options",
+    "label": "Options proposées à la réservation",
+    "type": "list",
+    "item": "une option",
+    "title": "label",
+    "optional": true,
+    "fields": [
+     {
+      "key": "label",
+      "label": "Nom",
+      "type": "text",
+      "i18n": true
+     },
+     {
+      "key": "price",
+      "label": "Supplément en FCFA",
+      "type": "number",
+      "optional": true,
+      "hint": "Vide : aucun montant affiché."
+     },
+     {
+      "key": "unit",
+      "label": "Compté",
+      "type": "select",
+      "options": [
+       {
+        "value": "heure",
+        "label": "par heure"
+       },
+       {
+        "value": "jour",
+        "label": "par jour"
+       },
+       {
+        "value": "nuit",
+        "label": "par nuit"
+       },
+       {
+        "value": "semaine",
+        "label": "par semaine"
+       },
+       {
+        "value": "mois",
+        "label": "par mois"
+       },
+       {
+        "value": "séjour",
+        "label": "par séjour"
+       },
+       {
+        "value": "personne",
+        "label": "par personne"
+       },
+       {
+        "value": "prestation",
+        "label": "par prestation"
+       },
+       {
+        "value": "m2",
+        "label": "par m²"
+       }
+      ],
+      "optional": true
+     }
+    ],
+    "keep": [
+     "id"
+    ],
+    "blank": {
+     "id": "",
+     "label": {
+      "fr": "",
+      "en": ""
+     },
+     "price": null,
+     "unit": null
+    }
+   }
+  ],
+  "keep": [
+   "id",
+   "unit"
+  ],
+  "blank": {
+   "id": "",
+   "title": {
+    "fr": "",
+    "en": ""
+   },
+   "price": null,
+   "type": "appartement",
+   "area": "",
+   "guests": 2,
+   "details": {
+    "fr": "",
+    "en": ""
+   },
+   "image": null,
+   "alt": {
+    "fr": "",
+    "en": ""
+   },
+   "unit": "nuit",
+   "off": true,
+   "page": true
+  }
+ },
+ "value": [
+  {
+   "id": "villa-duplex-haie-vive",
+   "title": {
+    "fr": "Villa duplex avec piscine",
+    "en": "Duplex villa with pool"
+   },
+   "area": "Haie Vive",
+   "type": "villa",
+   "details": {
+    "fr": "3 chambres · Piscine privée · Groupe électrogène",
+    "en": "3 bedrooms · Private pool · Generator"
+   },
+   "guests": 6,
+   "price": 120000,
+   "unit": "nuit",
+   "image": "site:log-villa-duplex-haie-vive",
+   "alt": {
+    "fr": "Villa blanche avec piscine et jardin",
+    "en": "White villa with pool and garden"
+   },
+   "page": true,
+   "ref": "HC-L012",
+   "pageTitle": {
+    "fr": "Villa duplex avec piscine – Haie Vive",
+    "en": "Duplex villa with pool – Haie Vive"
+   },
+   "subtitle": {
+    "fr": "Haie Vive, Cotonou",
+    "en": "Haie Vive, Cotonou"
+   },
+   "meta": {
+    "fr": "Villa duplex à Haie Vive, Cotonou : équipements, conditions et demande de réservation.",
+    "en": "Duplex villa in Haie Vive, Cotonou: amenities, terms and booking request."
+   },
+   "photos": [
+    {
+     "src": "site:log-villa-duplex-haie-vive",
+     "alt": {
+      "fr": "Villa duplex blanche avec piscine privée et jardin",
+      "en": "White duplex villa with private pool and garden"
+     }
+    },
+    {
+     "src": "site:villa-hv-piscine",
+     "alt": {
+      "fr": "Piscine, terrasse en bois et transats sous les palmiers",
+      "en": "Pool, wooden deck and sun loungers under palm trees"
+     }
+    },
+    {
+     "src": "site:villa-hv-cuisine",
+     "alt": {
+      "fr": "Cuisine équipée avec îlot, ouverte sur le séjour",
+      "en": "Fitted kitchen with island, open to the living room"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "icon": "BedDouble",
+     "label": {
+      "fr": "3 chambres",
+      "en": "3 bedrooms"
+     }
+    },
+    {
+     "icon": "Users",
+     "label": {
+      "fr": "6 voyageurs",
+      "en": "6 guests"
+     }
+    },
+    {
+     "icon": "Bath",
+     "label": {
+      "fr": "3 salles de bain",
+      "en": "3 bathrooms"
+     }
+    },
+    {
+     "icon": "House",
+     "label": {
+      "fr": "250 m²",
+      "en": "250 m²"
+     }
+    },
+    {
+     "icon": "Sparkles",
+     "label": {
+      "fr": "Meublé",
+      "en": "Furnished"
+     }
+    }
+   ],
+   "description": {
+    "fr": "Au cœur de la zone résidentielle de la Haie Vive, cette villa contemporaine en duplex allie raffinement et calme. Pensée pour les délégations et les cadres, elle offre des volumes généreux et lumineux, avec de larges baies vitrées ouvrant sur une terrasse ombragée et une piscine privée.\n\nLe rez-de-chaussée comprend une vaste pièce de vie, un espace repas pour 8 personnes et une cuisine indépendante très bien équipée. À l'étage, trois chambres décorées dans un style contemporain, rehaussé de touches artisanales béninoises.\n\nLe jardin privé, clos de murs végétalisés, se trouve à quelques minutes à pied de bonnes tables, de supermarchés et des ambassades.",
+    "en": "In the heart of the Haie Vive residential area, this contemporary duplex villa combines elegance and calm. Designed for delegations and executives, it offers generous, light-filled spaces, with large bay windows opening onto a shaded terrace and a private pool.\n\nThe ground floor has a large living area, a dining space for 8 and a separate, well-equipped kitchen. Upstairs, three bedrooms are decorated in a contemporary style with touches of Beninese craftsmanship.\n\nThe private walled garden is a few minutes' walk from good restaurants, supermarkets and embassies."
+   },
+   "highlights": [
+    {
+     "icon": "Zap",
+     "title": {
+      "fr": "Groupe électrogène et eau chaude continue",
+      "en": "Generator and constant hot water"
+     },
+     "text": {
+      "fr": "Relais automatique sans coupure, stabilisateur de tension et surpresseur avec eau filtrée.",
+      "en": "Automatic switchover with no power cut, voltage stabiliser and booster pump with filtered water."
+     }
+    },
+    {
+     "icon": "ShieldCheck",
+     "title": {
+      "fr": "Gardiennage 24 h/24",
+      "en": "24/7 security"
+     },
+     "text": {
+      "fr": "Poste de garde à l'entrée de la propriété, vigile jour et nuit, clôture électrifiée et vidéophone.",
+      "en": "Guard post at the entrance, security guard day and night, electric fence and video intercom."
+     }
+    },
+    {
+     "icon": "KeyRound",
+     "title": {
+      "fr": "Accueil personnalisé à votre arrivée",
+      "en": "Personal welcome"
+     },
+     "text": {
+      "fr": "Un concierge Hope sur place pour la remise des clés, l'état des lieux et la présentation des équipements.",
+      "en": "A Hope concierge on site to hand over the keys, check the property with you and show you the equipment."
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "icon": "BedDouble",
+     "title": {
+      "fr": "Suite parentale",
+      "en": "Master suite"
+     },
+     "items": {
+      "fr": [
+       "1 lit king size (180 × 200)",
+       "Salle de bain attenante",
+       "Dressing et coffre-fort"
+      ],
+      "en": [
+       "1 king-size bed (180 × 200)",
+       "En-suite bathroom",
+       "Dressing room and safe"
+      ]
+     }
+    },
+    {
+     "icon": "BedDouble",
+     "title": {
+      "fr": "Chambre exécutive",
+      "en": "Executive bedroom"
+     },
+     "items": {
+      "fr": [
+       "1 lit queen size (160 × 200)",
+       "Espace bureau",
+       "Grandes armoires à miroir"
+      ],
+      "en": [
+       "1 queen-size bed (160 × 200)",
+       "Work desk",
+       "Large mirrored wardrobes"
+      ]
+     }
+    },
+    {
+     "icon": "BedDouble",
+     "title": {
+      "fr": "Chambre twin",
+      "en": "Twin bedroom"
+     },
+     "items": {
+      "fr": [
+       "2 lits simples (90 × 190)",
+       "Idéale pour accompagnants ou enfants",
+       "Rangements intégrés"
+      ],
+      "en": [
+       "2 single beds (90 × 190)",
+       "Ideal for companions or children",
+       "Built-in storage"
+      ]
+     }
+    }
+   ],
+   "amenities": [
+    {
+     "icon": "Snowflake",
+     "label": {
+      "fr": "Climatisation",
+      "en": "Air conditioning"
+     }
+    },
+    {
+     "icon": "Wifi",
+     "label": {
+      "fr": "Wi-Fi fibre optique",
+      "en": "Fibre Wi-Fi"
+     }
+    },
+    {
+     "icon": "Zap",
+     "label": {
+      "fr": "Groupe électrogène automatique",
+      "en": "Automatic generator"
+     }
+    },
+    {
+     "icon": "Waves",
+     "label": {
+      "fr": "Piscine privée",
+      "en": "Private pool"
+     }
+    },
+    {
+     "icon": "Car",
+     "label": {
+      "fr": "Garage fermé (2 véhicules)",
+      "en": "Closed garage (2 cars)"
+     }
+    },
+    {
+     "icon": "UtensilsCrossed",
+     "label": {
+      "fr": "Cuisine équipée",
+      "en": "Fitted kitchen"
+     }
+    },
+    {
+     "icon": "Shirt",
+     "label": {
+      "fr": "Lave-linge",
+      "en": "Washing machine"
+     }
+    },
+    {
+     "icon": "Star",
+     "label": {
+      "fr": "Smart TV",
+      "en": "Smart TV"
+     }
+    },
+    {
+     "icon": "Sun",
+     "label": {
+      "fr": "Eau chaude continue",
+      "en": "Constant hot water"
+     }
+    },
+    {
+     "icon": "ShieldCheck",
+     "label": {
+      "fr": "Gardiennage 24 h/24",
+      "en": "24/7 security"
+     }
+    }
+   ],
+   "location": {
+    "fr": "Haie Vive, Cotonou – à environ 10 min de l'aéroport international Cardinal Bernardin Gantin.",
+    "en": "Haie Vive, Cotonou – about 10 min from Cardinal Bernardin Gantin International Airport."
+   },
+   "locationNote": {
+    "fr": "L'adresse exacte est transmise dès la validation de votre réservation.",
+    "en": "The exact address is sent once your booking is confirmed."
+   },
+   "pois": [
+    {
+     "icon": "Plane",
+     "label": {
+      "fr": "Aéroport de Cotonou",
+      "en": "Cotonou airport"
+     },
+     "detail": {
+      "fr": "10 min",
+      "en": "10 min"
+     }
+    },
+    {
+     "icon": "Waves",
+     "label": {
+      "fr": "Plage et boulevard de la Marina",
+      "en": "Beach and Marina boulevard"
+     },
+     "detail": {
+      "fr": "6 min",
+      "en": "6 min"
+     }
+    },
+    {
+     "icon": "Briefcase",
+     "label": {
+      "fr": "Supermarché",
+      "en": "Supermarket"
+     },
+     "detail": {
+      "fr": "3 min",
+      "en": "3 min"
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "icon": "Clock",
+     "title": {
+      "fr": "Arrivée et départ",
+      "en": "Check-in and check-out"
+     },
+     "text": {
+      "fr": "Arrivée à partir de 15 h, départ jusqu'à 11 h. Un concierge Hope vous attend sur place à l'heure convenue pour la remise des clés et la présentation de la résidence. Arrivée anticipée ou départ tardif selon disponibilité.",
+      "en": "Check-in from 3 pm, check-out by 11 am. A Hope concierge meets you on site at the agreed time to hand over the keys and show you around. Early check-in or late check-out subject to availability."
+     }
+    },
+    {
+     "icon": "ShieldCheck",
+     "title": {
+      "fr": "Caution",
+      "en": "Deposit"
+     },
+     "text": {
+      "fr": "Une empreinte bancaire de garantie non débitée de 150 000 FCFA (≈ 229 €) est enregistrée à l'arrivée. Elle est libérée sous 24 à 48 h après la restitution des clés et l'état des lieux de départ.",
+      "en": "A non-debited card pre-authorisation of 150,000 FCFA (≈ €229) is taken on arrival. It is released within 24 to 48 hours after the keys are returned and the check-out inspection is done."
+     }
+    },
+    {
+     "icon": "Repeat",
+     "title": {
+      "fr": "Annulation et remboursement",
+      "en": "Cancellation and refund"
+     },
+     "text": {
+      "fr": "Annulation sans frais avec remboursement intégral jusqu'à 7 jours avant l'arrivée. Remboursement de 50 % de l'acompte pour toute annulation jusqu'à 48 h avant l'arrivée.",
+      "en": "Free cancellation with a full refund up to 7 days before arrival. 50% of the deposit is refunded for cancellations up to 48 hours before arrival."
+     }
+    },
+    {
+     "icon": "FileText",
+     "title": {
+      "fr": "Règlement intérieur",
+      "en": "House rules"
+     },
+     "text": {
+      "fr": "Logement non-fumeur à l'intérieur (espace fumeur en terrasse). Animaux non admis. Fêtes et rassemblements bruyants interdits, pour préserver le calme du quartier.",
+      "en": "No smoking indoors (smoking area on the terrace). No pets. No parties or noisy gatherings, to keep the neighbourhood quiet."
+     }
+    }
+   ],
+   "options": [
+    {
+     "id": "transfer",
+     "label": {
+      "fr": "Transfert aéroport (aller-retour)",
+      "en": "Airport transfer (return)"
+     }
+    },
+    {
+     "id": "cleaning",
+     "label": {
+      "fr": "Ménage quotidien Care & Clean",
+      "en": "Daily cleaning by Care & Clean"
+     }
+    }
+   ]
+  },
+  {
+   "id": "villa-olympe",
+   "title": {
+    "fr": "Villa Olympe",
+    "en": "Villa Olympe"
+   },
+   "area": "Haie Vive",
+   "type": "villa",
+   "details": {
+    "fr": "4 chambres · Piscine privée · Fibre optique",
+    "en": "4 bedrooms · Private pool · Fibre internet"
+   },
+   "guests": 8,
+   "price": 150000,
+   "unit": "nuit",
+   "image": "site:log-villa-olympe",
+   "alt": {
+    "fr": "Villa contemporaine blanche avec piscine",
+    "en": "Contemporary white villa with pool"
+   }
+  },
+  {
+   "id": "attique-littoral",
+   "title": {
+    "fr": "Attique Littoral",
+    "en": "Littoral Penthouse"
+   },
+   "area": "Fidjrossè",
+   "type": "appartement",
+   "details": {
+    "fr": "2 chambres · Vue mer · Terrasse",
+    "en": "2 bedrooms · Sea view · Terrace"
+   },
+   "guests": 4,
+   "price": 65000,
+   "unit": "nuit",
+   "image": "site:log-attique-littoral",
+   "alt": {
+    "fr": "Résidence blanche entourée de jardins",
+    "en": "White residence surrounded by gardens"
+   }
+  },
+  {
+   "id": "duplex-executif",
+   "title": {
+    "fr": "Duplex Exécutif",
+    "en": "Executive Duplex"
+   },
+   "area": "Haie Vive",
+   "type": "duplex",
+   "details": {
+    "fr": "3 chambres · Bureau · Ménage inclus",
+    "en": "3 bedrooms · Study · Cleaning included"
+   },
+   "guests": 6,
+   "price": 95000,
+   "unit": "nuit",
+   "image": "site:log-duplex-executif",
+   "alt": {
+    "fr": "Façade moderne d'un duplex sur deux niveaux",
+    "en": "Modern two-storey duplex facade"
+   }
+  },
+  {
+   "id": "residence-palmeraie",
+   "title": {
+    "fr": "Résidence Palmeraie",
+    "en": "Palmeraie Residence"
+   },
+   "area": "Haie Vive",
+   "type": "villa",
+   "details": {
+    "fr": "4 chambres · Jardin · Gardiennage",
+    "en": "4 bedrooms · Garden · Security"
+   },
+   "guests": 8,
+   "price": 135000,
+   "unit": "nuit",
+   "image": "site:log-residence-palmeraie",
+   "alt": {
+    "fr": "Villa avec jardin tropical et palmiers",
+    "en": "Villa with tropical garden and palm trees"
+   }
+  },
+  {
+   "id": "villa-les-oliviers",
+   "title": {
+    "fr": "Villa Les Oliviers",
+    "en": "Villa Les Oliviers"
+   },
+   "area": "Cadjehoun",
+   "type": "villa",
+   "details": {
+    "fr": "3 chambres · Proche aéroport",
+    "en": "3 bedrooms · Near the airport"
+   },
+   "guests": 6,
+   "price": 110000,
+   "unit": "nuit",
+   "image": "site:log-villa-les-oliviers",
+   "alt": {
+    "fr": "Terrasse ombragée et table dressée dans un jardin",
+    "en": "Shaded terrace with a table set in a garden"
+   }
+  },
+  {
+   "id": "appartement-fidjrosse",
+   "title": {
+    "fr": "Appartement Fidjrossè Plage",
+    "en": "Fidjrossè Beach Apartment"
+   },
+   "area": "Fidjrossè",
+   "type": "appartement",
+   "details": {
+    "fr": "2 chambres · À deux pas de la plage",
+    "en": "2 bedrooms · Steps from the beach"
+   },
+   "guests": 4,
+   "price": 55000,
+   "unit": "nuit",
+   "image": "site:log-appartement-fidjrosse",
+   "alt": {
+    "fr": "Séjour lumineux avec canapé en cuir et plantes vertes",
+    "en": "Bright living room with leather sofa and green plants"
+   },
+   "example": true
+  },
+  {
+   "id": "duplex-cadjehoun",
+   "title": {
+    "fr": "Duplex Cadjehoun",
+    "en": "Duplex Cadjehoun"
+   },
+   "area": "Cadjehoun",
+   "type": "duplex",
+   "details": {
+    "fr": "3 chambres · Climatisation · Parking",
+    "en": "3 bedrooms · Air conditioning · Parking"
+   },
+   "guests": 6,
+   "price": 85000,
+   "unit": "nuit",
+   "image": "site:log-duplex-cadjehoun",
+   "alt": {
+    "fr": "Séjour de duplex avec escalier en bois vers l'étage",
+    "en": "Duplex living room with wooden stairs to the upper floor"
+   },
+   "example": true
+  },
+  {
+   "id": "appartement-ganhi",
+   "title": {
+    "fr": "Appartement Ganhi",
+    "en": "Ganhi Apartment"
+   },
+   "area": "Ganhi",
+   "type": "appartement",
+   "details": {
+    "fr": "1 chambre · Centre-ville · Wi-Fi",
+    "en": "1 bedroom · City centre · Wi-Fi"
+   },
+   "guests": 2,
+   "price": 40000,
+   "unit": "nuit",
+   "image": "site:log-appartement-ganhi",
+   "alt": {
+    "fr": "Séjour avec cuisine ouverte et fauteuil rouge",
+    "en": "Living room with open kitchen and red armchair"
+   },
+   "example": true
+  },
+  {
+   "id": "studio-haie-vive",
+   "title": {
+    "fr": "Studio Haie Vive",
+    "en": "Studio Haie Vive"
+   },
+   "area": "Haie Vive",
+   "type": "appartement",
+   "details": {
+    "fr": "Studio · Coin bureau · Wi-Fi",
+    "en": "Studio · Work corner · Wi-Fi"
+   },
+   "guests": 2,
+   "price": 35000,
+   "unit": "nuit",
+   "image": "site:log-studio-haie-vive",
+   "alt": {
+    "fr": "Studio avec canapé, plantes et coin bureau",
+    "en": "Studio with sofa, plants and a work corner"
+   },
+   "example": true
+  },
+  {
+   "id": "studio-cocotiers",
+   "title": {
+    "fr": "Studio Les Cocotiers",
+    "en": "Studio Les Cocotiers"
+   },
+   "area": "Cocotiers",
+   "type": "appartement",
+   "details": {
+    "fr": "Studio · Calme · Climatisation",
+    "en": "Studio · Quiet · Air conditioning"
+   },
+   "guests": 2,
+   "price": 30000,
+   "unit": "nuit",
+   "image": "site:log-studio-cocotiers",
+   "alt": {
+    "fr": "Studio avec lit double, table et cuisine équipée",
+    "en": "Studio with double bed, table and fitted kitchen"
+   },
+   "example": true
+  }
+ ]
+}

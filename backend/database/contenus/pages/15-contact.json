@@ -1,0 +1,166 @@
+{
+ "id": "contact",
+ "name": "Contact",
+ "path": "/contact",
+ "hint": "Téléphone, adresse et horaires se modifient dans Coordonnées.",
+ "photos": [],
+ "sections": [
+  {
+   "label": "Bandeau",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.contact.hero.title",
+      "en": "textes:en.contact.hero.title"
+     },
+     "values": {
+      "fr": "Contactez-nous",
+      "en": "Contact us"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Coordonnées",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.contact.info.title",
+      "en": "textes:en.contact.info.title"
+     },
+     "values": {
+      "fr": "Nos coordonnées",
+      "en": "Our details"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.contact.info.text",
+      "en": "textes:en.contact.info.text"
+     },
+     "values": {
+      "fr": "Une question, un devis ou une réservation ? Notre équipe vous répond et vous oriente vers le bon service.",
+      "en": "A question, a quote or a booking? Our team will answer and point you to the right service."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Formulaire",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.contact.form.eyebrow",
+      "en": "textes:en.contact.form.eyebrow"
+     },
+     "values": {
+      "fr": "Demande de devis",
+      "en": "Quote request"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.contact.form.title",
+      "en": "textes:en.contact.form.title"
+     },
+     "values": {
+      "fr": "Parlez-nous de votre besoin",
+      "en": "Tell us what you need"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.contact.form.text",
+      "en": "textes:en.contact.form.text"
+     },
+     "values": {
+      "fr": "Remplissez le formulaire : notre équipe vous répond sous 2 h ouvrées.",
+      "en": "Fill in the form: our team replies within 2 business hours."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Carte",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.contact.map.eyebrow",
+      "en": "textes:en.contact.map.eyebrow"
+     },
+     "values": {
+      "fr": "Où nous trouver",
+      "en": "Find us"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.contact.map.title",
+      "en": "textes:en.contact.map.title"
+     },
+     "values": {
+      "fr": "Hope Multiservices, à Cotonou",
+      "en": "Hope Multiservices, in Cotonou"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.contact.map.text",
+      "en": "textes:en.contact.map.text"
+     },
+     "values": {
+      "fr": "Nous intervenons à domicile et en entreprise. Pour une rencontre, prenez rendez-vous avec notre équipe.",
+      "en": "We work in homes and businesses. To meet us, book an appointment with our team."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.meta.contactTitle",
+      "en": "textes:en.meta.contactTitle"
+     },
+     "values": {
+      "fr": "Contact · Hope Multiservices, Cotonou",
+      "en": "Contact · Hope Multiservices, Cotonou"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.meta.contactDescription",
+      "en": "textes:en.meta.contactDescription"
+     },
+     "values": {
+      "fr": "Contactez Hope Multiservices : demande de devis, question ou réservation. Réponse sur WhatsApp, par téléphone ou par e-mail.",
+      "en": "Contact Hope Multiservices: quote request, question or booking. We answer on WhatsApp, by phone or by email."
+     }
+    }
+   ]
+  }
+ ]
+}

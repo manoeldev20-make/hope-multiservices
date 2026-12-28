@@ -4,13 +4,14 @@ import { CalendarDays, Car, Check, ChevronLeft, ChevronRight, Clock, Info, LockK
 
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { Field, FormError, FormSuccess, Input, SubmitButton, Trap } from "~/components/ui/Form";
+import { Img } from "~/components/ui/Img";
 import { Breadcrumbs, PhotoSoon } from "~/components/ui/Page";
+import { servicePriceText } from "~/config/pricing";
 import { site } from "~/config/site";
-import { BUILD_TIME, festivalDays } from "~/config/tourism";
-import { tourismContent } from "~/content/tourism";
+import { BUILD_TIME, festivalDays, TOURISM_EVENTS } from "~/config/tourism";
 import { GUIDE_PLACES, guideContent } from "~/content/guide";
 import { useSetActionBarMain } from "~/hooks/useActionBar";
-import { useContent } from "~/hooks/useContent";
+import { tr, useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
 import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
@@ -24,7 +25,6 @@ import { whatsappUrl } from "~/lib/links";
   Même univers traditionnel que la page Tourisme (couleurs vd-*, motifs vd-pattern / vd-weave).
 */
 
-const FESTIVAL_DAYS = festivalDays();
 const pad = (n) => String(n).padStart(2, "0");
 const isoOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
 const dateOf = (iso) => new Date(`${iso}T12:00:00`);
@@ -43,7 +43,8 @@ export default function GuidePage() {
   const [duration, setDuration] = useState("demi-journee");
   const [slot, setSlot] = useState("matin");
   const [days, setDays] = useState([]); // dates "AAAA-MM-JJ", une ou plusieurs, rien de coché d'avance
-  const events = useContent(tourismContent).events;
+  const festivals = festivalDays();
+  const festivalName = (id) => tr(TOURISM_EVENTS.find((e) => e.id === id)?.name, locale);
   // Aujourd'hui : date de construction au pré-rendu, puis celle du navigateur
   const [today, setToday] = useState(() => monthOf(BUILD_TIME));
   const [todayIso, setTodayIso] = useState(null);
@@ -92,10 +93,10 @@ export default function GuidePage() {
     const label = new Date(view.y, view.m, 1).toLocaleDateString(c.dateLocale, { month: "long", year: "numeric" });
     return label.charAt(0).toUpperCase() + label.slice(1);
   })();
-  const monthFestivals = [...new Set(Array.from({ length: monthDays }, (_, i) => FESTIVAL_DAYS[isoOf(view.y, view.m, i + 1)]).filter(Boolean))];
+  const monthFestivals = [...new Set(Array.from({ length: monthDays }, (_, i) => festivals[isoOf(view.y, view.m, i + 1)]?.id).filter(Boolean))];
   const canPrev = monthIndex(view) > monthIndex(today);
   const canNext = monthIndex(view) < monthIndex(today) + 12;
-  const festivalsChosen = [...new Set(days.map((d) => FESTIVAL_DAYS[d]).filter(Boolean))];
+  const festivalsChosen = [...new Set(days.map((d) => festivals[d]?.id).filter(Boolean))];
   // Barre mobile : la sélection reste visible et mène au formulaire
   const placeCount = places.length + (customPlace.trim() ? 1 : 0);
   useSetActionBarMain({
@@ -191,6 +192,7 @@ export default function GuidePage() {
                       <span className="block text-lg font-bold">{o.label}</span>
                       <span className={cx("mt-1 block text-sm font-semibold", duration === key ? "text-vd-gold-light" : "text-vd-laterite")}>{o.time}</span>
                       <span className={cx("mt-0.5 block text-xs", duration === key ? "text-white/70" : "text-muted")}>{o.hint}</span>
+                      {servicePriceText(`guide-${key}`, locale) && <span className="mt-2 block text-sm font-bold">{servicePriceText(`guide-${key}`, locale)}</span>}
                     </button>
                   ))}
                 </div>
@@ -250,7 +252,7 @@ export default function GuidePage() {
                   {monthFestivals.length > 0 && (
                     <p className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-gold-dark">
                       <span aria-hidden="true" className="size-3 rounded bg-vd-gold/30 ring-1 ring-vd-gold" />
-                      {monthFestivals.map((id) => events[id]?.name).join(" · ")}
+                      {monthFestivals.map((id) => festivalName(id)).join(" · ")}
                     </p>
                   )}
                   <p className={cx("mt-2 text-sm", dateError ? "font-semibold text-vd-laterite" : "text-muted")} role={dateError ? "alert" : undefined}>
@@ -268,14 +270,14 @@ export default function GuidePage() {
                     {Array.from({ length: monthDays }, (_, i) => i + 1).map((d) => {
                       const iso = isoOf(view.y, view.m, d);
                       const selected = days.includes(iso);
-                      const festival = FESTIVAL_DAYS[iso];
+                      const festival = festivals[iso]?.id;
                       const past = todayIso !== null && iso < todayIso;
                       return (
                         <button
                           key={iso}
                           type="button"
                           aria-pressed={selected}
-                          aria-label={festival ? `${dayLabel(iso)} · ${events[festival]?.name}` : dayLabel(iso)}
+                          aria-label={festival ? `${dayLabel(iso)} · ${festivalName(festival)}` : dayLabel(iso)}
                           onClick={() => toggleDay(iso)}
                           disabled={past}
                           className={cx(
@@ -314,7 +316,7 @@ export default function GuidePage() {
                           )}
                         >
                           <span className="size-16 shrink-0 overflow-hidden rounded-xl">
-                            {place.image ? <img src={place.image} alt={item.alt} loading="lazy" className="size-full object-cover" /> : <PhotoSoon label="" />}
+                            {place.image ? <Img src={place.image} alt={item.alt} loading="lazy" className="size-full object-cover" /> : <PhotoSoon label="" />}
                           </span>
                           <span className="min-w-0 flex-1">
                             <span className="flex items-center justify-between gap-2">
@@ -446,7 +448,7 @@ export default function GuidePage() {
                       )}
                       {festivalsChosen.map((fid) => (
                         <span key={fid} className="mt-1 block w-fit rounded-full bg-vd-gold/20 px-2 py-0.5 text-xs text-vd-gold-light">
-                          {c.summary.festival(events[fid]?.name)}
+                          {c.summary.festival(festivalName(fid))}
                         </span>
                       ))}
                     </Row>
@@ -488,7 +490,7 @@ export default function GuidePage() {
                         {withDriver ? c.summary.withDriver : c.summary.withoutDriver}
                       </span>
                     </Row>
-                    <Row label={c.summary.price}>{c.summary.priceValue}</Row>
+                    <Row label={c.summary.price}>{servicePriceText(`guide-${duration}`, locale) ?? c.summary.priceValue}</Row>
                   </dl>
                   <p className="mt-6 flex gap-2.5 rounded-2xl bg-white/8 p-4 text-xs leading-relaxed text-white/75">
                     <LockKeyhole className="mt-0.5 size-4 shrink-0 text-vd-gold" aria-hidden="true" />

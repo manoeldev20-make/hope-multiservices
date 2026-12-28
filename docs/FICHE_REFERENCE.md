@@ -200,7 +200,7 @@ Autres photos remplacées le 26/12/2026, à la demande du client (davantage de p
 | Tourisme et pack arrivée, remise des clés | `vodun/keys.webp` | Pexels, Thirdman, photo 8470845 (licence Pexels) |
 | Tourisme, forêt sacrée de Kpassè | `vodun/kpasse.webp` | Wikimedia Commons, Rachad Sanoussi, « Une des statues à la Forêt Sacrée de Kpassè », **CC BY-SA 4.0 : crédit obligatoire**, affiché dans les mentions légales |
 
-À remplacer : `care-industriel.webp` porte un filigrane Freepik (droits à vérifier).
+`care-industriel.webp` (28/12/2026) : Pexels, photo 32520873, nettoyage à haute pression (licence Pexels), recadrée et éclaircie. Elle remplace l'image qui portait un filigrane Freepik.
 
 Photos ajoutées le 26/12/2026 pour les emplacements encore vides (`app/content/careClean.js`, `app/content/conciergerie.js`). **Les logements et les véhicules sont des illustrations** : à remplacer par les vraies photos de HOPE avant l'ouverture au public. Plaques d'immatriculation effacées.
 
@@ -262,7 +262,7 @@ contact@hope-groupe.com · +229 01 48 64 79 09 · www.hope-groupe.com
 
 ## 10. Points ouverts
 
-- A. Gestion des contenus et back-office : **décidé** (React + Supabase).
+- A. Gestion des contenus et back-office : **fait** (React et Laravel, voir le point 14).
 - B. Pré-rendu pour le référencement : **décidé**. React Router 8 en mode framework, pages pré-rendues en HTML statique, sans serveur Node.
 - Ordre de travail : **d'abord le site public, ensuite le back-office**.
 - C. Charte HOPE Groupe et repères visuels des marques : en attente.
@@ -291,7 +291,8 @@ Les pages de la version v3 ont été reconstruites dans le design de ce projet. 
 | `/nous-rejoindre` | Nous rejoindre, candidature `#candidature` | `content/careers.js` |
 | `/demander-un-devis` | Aiguillage vers le bon formulaire | `content/hubs.js` |
 | `/cgv`, `/confidentialite` | Conditions générales de vente, politique de confidentialité (projets à faire valider) | `content/legal.js`, `config/legal.js` |
-| `/faq`, `/mentions-legales` | Pages « Bientôt disponible » | `content/hubs.js` |
+| `/faq` | Questions fréquentes de toutes les marques, avec recherche et filtre (28/12/2026) | `content/faq.js` et les pages de chaque marque |
+| `/mentions-legales` | Mentions légales | `content/legal.js`, `config/legal.js` |
 
 **Toutes les pages existent en anglais** sous `/en`.
 
@@ -317,9 +318,9 @@ Les pages de la version v3 ont été reconstruites dans le design de ce projet. 
 - Envoi des formulaires : `site.apiBaseUrl`.
   - Vide : la messagerie du visiteur s'ouvre avec un e-mail prêt à partir vers l'entreprise.
   - Renseigné : le serveur enregistre l'envoi (`/requests`, `/applications` avec CV, `/newsletter`) et l'adresse à la boîte mail de l'entreprise.
-- Tarifs : `app/config/pricing.js`.
+- Tarifs : tableau de bord, écran « Tarifs ». Valeurs de départ : `app/config/pricing.js` et le catalogue (`app/content/conciergerie.js`).
   - Montants **indicatifs** en FCFA, avec l'équivalent en euros au taux fixe de 655,957.
-  - `SHOW_DRAFT_PRICES = false` affiche « Tarif sur demande » partout.
+  - Onglet « Affichage des prix » : masquer tous les prix (« Tarif sur demande ») ou seulement les euros.
 - Offres d'exemple de v3, avec photos d'illustration : `SHOW_EXAMPLES` dans `app/content/conciergerie.js`.
 - Campagne Vodun Days : `app/config/campaign.js` (date de fin).
 
@@ -363,7 +364,37 @@ Les pages de la version v3 ont été reconstruites dans le design de ce projet. 
 - Toute l'année : agenda culturel (8 événements : Vodun Days, FInAB, Nonvitcha, Festival des Masques, fête de l'igname,
   Gaani, Carnaval Kaleta, WeLovEya), séjours hors festivals (vacances d'été, plages, grand Nord, histoire),
   découvrir le Bénin, guide local, galerie, services, FAQ.
-- Ajouter ou mettre à jour un événement : `app/config/tourism.js` (dates, source, photo) et `app/content/tourism.js` (textes FR/EN).
+- Ajouter ou mettre à jour un événement : tableau de bord, écran « Page Tourisme » (voir le point 14).
   Sans photo de l'événement, la carte affiche un motif et un pictogramme (jamais la photo d'un autre événement).
 - Guide local (`/tourisme/reserver-un-guide`) : calendrier sur 12 mois, jours passés désactivés, jours de festival
   mis en avant, lien direct depuis le programme avec `?date=AAAA-MM-JJ`. Distances indiquées depuis Cotonou (à valider).
+
+## 14. Contenus modifiables depuis le tableau de bord (28/12/2026)
+
+- **Écran « Contenus du site »** : textes FR et EN, photos, partenaires, questions fréquentes, coordonnées et textes légaux.
+  Une modification publiée se voit tout de suite sur le site. « Remettre l'original » annule une modification.
+- **Écran « Page Tourisme »** : événements (dates, bandeau, couleurs, temps forts, programme, galerie), habillage de la page et ordre de ses sections.
+  « Aperçu à la une » montre la page habillée par un événement visible, sans rien changer pour les visiteurs (`/tourisme?apercu=identifiant`).
+- **Écrans « Logements » et « Véhicules »** : même fiche pour les deux. Textes, une ou plusieurs photos (importées d'un coup, glissées dans l'ordre), équipements, page détaillée, prix, conditions, options avec ou sans supplément.
+  Un produit avec « Ouvrir une page détaillée » a son adresse (`/conciergerie/vehicules/identifiant`) ; sans elle, sa carte ouvre le formulaire.
+  Immatriculation, partenaire, exemplaires et note restent internes : ils ne sont jamais envoyés au site.
+- **Écran « Tarifs »** : tous les prix du site. Logements et véhicules (avec et sans chauffeur), cartes de l'accueil, prestations et formules Care & Clean, services de conciergerie, pack arrivée, Hope Welcome, guide, offres du moment.
+  Une prestation sans prix garde son texte habituel (« Devis gratuit », « Sur devis ») ou n'affiche rien. Le cahier des charges demande de ne pas afficher de prix pour Signature.
+- **Écran « Pop-up du site »** : textes, photos en carrousel, couleurs, boutons, dates, pages, fréquence, activé ou non. Un seul pop-up s'ouvre à la fois : le premier de la liste qui convient.
+  « Aperçu » le montre sur le site même désactivé (`/?popup=identifiant`). Site : `app/content/popups.js`, `app/lib/popup.js`, `app/components/popup`.
+- **Écran « Planning »** : réservations, options et indisponibilités saisies par l'équipe, sur les logements et véhicules du catalogue. Le serveur refuse deux occupations aux mêmes dates.
+  Logement : le jour du départ est libre pour une autre arrivée. Véhicule : le jour du retour compte encore. Le planning ne bloque pas encore les demandes faites sur le site.
+- Accès : rôles Responsable et Administrateur ; les gestionnaires ont aussi les logements, les véhicules et le planning. Chaque publication est inscrite au journal.
+
+**Fonctionnement**
+- Les valeurs de départ restent dans le code du site (`app/content`, `app/config`, `app/i18n`). Le serveur n'enregistre que les changements, sous la forme « source:chemin » → valeur.
+  Serveur en panne : le site s'affiche en entier, avec le contenu de la dernière mise en ligne.
+- `app/lib/editable.js` applique les changements : à la construction du site (`vite.config.js` lit `/v1/content`), puis à l'ouverture dans le navigateur.
+- Google et les aperçus WhatsApp lisent la version construite : ils voient les changements à la mise en ligne suivante, ou avec le bouton « Reconstruire le site » (`HOPE_DEPLOY_HOOK`).
+- Ce qui se modifie est décrit dans `backend/database/contenus` : `pages` (un fichier par page) et `listes` (logements, véhicules, pop-up). Pour rendre un nouveau texte modifiable, l'ajouter dans le fichier de sa page ;
+  si un texte de départ change dans le code, reporter la même valeur dans ce fichier.
+- Photos : `<Img>` (`app/components/ui/Img.jsx`) remplace `<img>` pour une photo modifiable. Miniatures des photos d'origine : `admin/public/apercus`.
+- Couleurs d'un événement : `vodun`, `ocean`, `savane` ou `scene` (`data-ambiance` dans `app/app.css`).
+- Un logement ou un véhicule masqué disparaît du catalogue, et sa page détaillée n'est plus proposée. Si tout est masqué, la page garde les services et le formulaire.
+- Page détaillée ajoutée depuis la dernière mise en ligne : l'hébergeur doit servir `__spa-fallback.html` à son adresse (règles `rewrites` de `vercel.json`, à refaire chez un autre hébergeur). À la mise en ligne suivante, elle est construite comme les autres.
+- Encore en démonstration dans le tableau de bord : réservations, paiements, remboursements, clients, abonnements, partenaires, et l'onglet « Saisons et règles » des tarifs.

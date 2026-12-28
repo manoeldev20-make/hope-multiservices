@@ -1,0 +1,1850 @@
+{
+ "id": "tourisme",
+ "name": "Tourisme : textes communs",
+ "path": "/tourisme",
+ "hint": "Les événements, leur bandeau et leur programme se gèrent dans l'écran Page Tourisme.",
+ "photos": [
+  {
+   "key": "photo:/tourisme:bandeau-year",
+   "label": "Bandeau, toute l'année",
+   "file": "ganvie"
+  },
+  {
+   "key": "photo:/tourisme:bandeau-summer",
+   "label": "Bandeau, vacances d'été",
+   "file": "lieu-grand-popo"
+  },
+  {
+   "key": "photo:/tourisme:sejour-ete",
+   "label": "Le Bénin, toute l'année : Plage de Grand-Popo sous les palmiers",
+   "file": "lieu-grand-popo"
+  },
+  {
+   "key": "photo:/tourisme:sejour-plages",
+   "label": "Le Bénin, toute l'année : Rive du lac Ahémé à Possotomè",
+   "file": "lieu-possotome"
+  },
+  {
+   "key": "photo:/tourisme:sejour-nord",
+   "label": "Le Bénin, toute l'année : Cascade de Tanougou, dans l'Atacora",
+   "file": "lieu-tanougou"
+  },
+  {
+   "key": "photo:/tourisme:sejour-histoire",
+   "label": "Le Bénin, toute l'année : Entrée décorée des palais royaux d'Abomey",
+   "file": "lieu-abomey"
+  },
+  {
+   "key": "photo:/tourisme:guide",
+   "label": "Un guide à vos côtés, dès la demi-journée",
+   "file": "drummers"
+  },
+  {
+   "key": "photo:/tourisme:galerie-1",
+   "label": "Le Bénin en images : Costume Egungun à paillettes dressé sur la plage, palmiers en arrière-plan",
+   "file": "egungun-beach"
+  },
+  {
+   "key": "photo:/tourisme:galerie-2",
+   "label": "Le Bénin en images : Homme en tenue blanche devant les tribunes ornées de bannières Vodun Days",
+   "file": "stadium"
+  },
+  {
+   "key": "photo:/tourisme:galerie-3",
+   "label": "Le Bénin en images : Grande mosquée de Porto-Novo, façade afro-brésilienne jaune et ocre",
+   "file": "lieu-porto-novo-mosquee"
+  },
+  {
+   "key": "photo:/tourisme:galerie-4",
+   "label": "Le Bénin en images : Zangbéto de raphia jaune au centre de l'arène des Vodun Days",
+   "file": "hero"
+  },
+  {
+   "key": "photo:/tourisme:galerie-5",
+   "label": "Le Bénin en images : Fresque murale colorée : tambourinaires, vendeuse d'ananas et danseurs sur échasses",
+   "file": "fresque"
+  },
+  {
+   "key": "photo:/tourisme:galerie-6",
+   "label": "Le Bénin en images : Monument Kaba à Natitingou, tours rondes de terre ocre",
+   "file": "lieu-natitingou-kaba"
+  },
+  {
+   "key": "photo:/tourisme:galerie-7",
+   "label": "Le Bénin en images : Egungun géant, grande cape brune et rouge, dansant devant le public",
+   "file": "masquerade"
+  },
+  {
+   "key": "photo:/tourisme:galerie-8",
+   "label": "Le Bénin en images : Danseuse Vodun en tenue bleu ciel bordée de rose",
+   "file": "ceremony"
+  },
+  {
+   "key": "photo:/tourisme:service-conciergerie",
+   "label": "Hope facilite votre séjour : Remise de clés lors de la signature d'un contrat de location",
+   "file": "keys"
+  },
+  {
+   "key": "photo:/tourisme:service-care-clean",
+   "label": "Hope facilite votre séjour : Agente d'entretien souriante avec gants et seau de produits",
+   "file": "cleaning"
+  },
+  {
+   "key": "photo:/tourisme:service-signature",
+   "label": "Hope facilite votre séjour : Façade d'un hôtel de standing éclairée au crépuscule",
+   "file": "hotel"
+  },
+  {
+   "key": "photo:/tourisme:service-wavigo",
+   "label": "Hope facilite votre séjour : Piroguier glissant à l'aube entre les maisons sur pilotis de Ganvié",
+   "file": "ganvie"
+  },
+  {
+   "key": "photo:/tourisme:appel-final",
+   "label": "Nous nous occupons de tout",
+   "file": "stadium"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Bandeau hors événement",
+   "fields": [
+    {
+     "label": "Étiquette",
+     "group": "Le Bénin, à votre rythme.",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.year.badge",
+      "en": "tourisme-textes:en.heroes.year.badge"
+     },
+     "values": {
+      "fr": "Tourisme au Bénin · toute l'année",
+      "en": "Tourism in Benin · all year round"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Le Bénin, à votre rythme.",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.year.title",
+      "en": "tourisme-textes:en.heroes.year.title"
+     },
+     "values": {
+      "fr": "Le Bénin, à votre rythme.",
+      "en": "Benin, at your own pace."
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "group": "Le Bénin, à votre rythme.",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.year.highlight",
+      "en": "tourisme-textes:en.heroes.year.highlight"
+     },
+     "values": {
+      "fr": "Hope s'occupe du reste.",
+      "en": "Hope takes care of the rest."
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Le Bénin, à votre rythme.",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.year.text",
+      "en": "tourisme-textes:en.heroes.year.text"
+     },
+     "values": {
+      "fr": "Festivals, plages, safari dans le Nord ou circuits historiques : logement, véhicule et guide local, organisés par une seule équipe.",
+      "en": "Festivals, beaches, safari in the north or history tours: accommodation, vehicle and local guide, organised by one team."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Le Bénin, à votre rythme.",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.year.alt",
+      "en": "tourisme-textes:en.heroes.year.alt"
+     },
+     "values": {
+      "fr": "Piroguier glissant à l'aube entre les maisons sur pilotis de Ganvié",
+      "en": "Boatman gliding at dawn between the stilt houses of Ganvié"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Cet été, vivez le Bénin.",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.summer.badge",
+      "en": "tourisme-textes:en.heroes.summer.badge"
+     },
+     "values": {
+      "fr": "Vacances d'été au Bénin",
+      "en": "Summer holidays in Benin"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Cet été, vivez le Bénin.",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.summer.title",
+      "en": "tourisme-textes:en.heroes.summer.title"
+     },
+     "values": {
+      "fr": "Cet été, vivez le Bénin.",
+      "en": "This summer, live Benin."
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "group": "Cet été, vivez le Bénin.",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.summer.highlight",
+      "en": "tourisme-textes:en.heroes.summer.highlight"
+     },
+     "values": {
+      "fr": "En famille ou entre amis.",
+      "en": "With family or friends."
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Cet été, vivez le Bénin.",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.summer.text",
+      "en": "tourisme-textes:en.heroes.summer.text"
+     },
+     "values": {
+      "fr": "Retour au pays, vacances en famille ou découverte : logement meublé, véhicule avec chauffeur, garde d'enfants et sorties, tout l'été.",
+      "en": "Coming home, family holidays or discovery: furnished home, vehicle with driver, childcare and outings, all summer long."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Cet été, vivez le Bénin.",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.summer.alt",
+      "en": "tourisme-textes:en.heroes.summer.alt"
+     },
+     "values": {
+      "fr": "Plage de Grand-Popo sous les palmiers",
+      "en": "Grand-Popo beach under the palm trees"
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.cta",
+      "en": "tourisme-textes:en.heroes.cta"
+     },
+     "values": {
+      "fr": "J'organise mon séjour",
+      "en": "Plan my stay"
+     }
+    },
+    {
+     "label": "Bouton WhatsApp",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.whatsapp",
+      "en": "tourisme-textes:en.heroes.whatsapp"
+     },
+     "values": {
+      "fr": "WhatsApp Hope",
+      "en": "WhatsApp Hope"
+     }
+    },
+    {
+     "label": "Mention « à la une »",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.heroes.featured",
+      "en": "tourisme-textes:en.heroes.featured"
+     },
+     "values": {
+      "fr": "À la une",
+      "en": "Featured"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Agenda culturel",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.calendar.eyebrow",
+      "en": "tourisme-textes:en.calendar.eyebrow"
+     },
+     "values": {
+      "fr": "Agenda culturel",
+      "en": "Cultural calendar"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.calendar.title",
+      "en": "tourisme-textes:en.calendar.title"
+     },
+     "values": {
+      "fr": "Les grands rendez-vous",
+      "en": "Benin's major"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.calendar.highlight",
+      "en": "tourisme-textes:en.calendar.highlight"
+     },
+     "values": {
+      "fr": "du Bénin.",
+      "en": "events."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.calendar.text",
+      "en": "tourisme-textes:en.calendar.text"
+     },
+     "values": {
+      "fr": "Fêtes traditionnelles, festivals et grandes célébrations, tout au long de l'année. Dites-nous lequel vous tente : nous organisons votre séjour autour.",
+      "en": "Traditional festivals and major celebrations, all year round. Tell us which one tempts you: we organise your stay around it."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.calendar.cta",
+      "en": "tourisme-textes:en.calendar.cta"
+     },
+     "values": {
+      "fr": "Préparer mon séjour",
+      "en": "Plan my stay"
+     }
+    },
+    {
+     "label": "Bouton du programme",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.calendar.program",
+      "en": "tourisme-textes:en.calendar.program"
+     },
+     "values": {
+      "fr": "Programme jour par jour",
+      "en": "Day-by-day programme"
+     }
+    },
+    {
+     "label": "Lien vers le site officiel",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.calendar.official",
+      "en": "tourisme-textes:en.calendar.official"
+     },
+     "values": {
+      "fr": "Site officiel",
+      "en": "Official website"
+     }
+    },
+    {
+     "label": "Précision",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.calendar.note",
+      "en": "tourisme-textes:en.calendar.note"
+     },
+     "values": {
+      "fr": "Les dates sont mises à jour dès l'annonce officielle des organisateurs.",
+      "en": "Dates are updated as soon as the organisers announce them."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Séjours et vacances",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.eyebrow",
+      "en": "tourisme-textes:en.stays.eyebrow"
+     },
+     "values": {
+      "fr": "Hors festivals",
+      "en": "Beyond festivals"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.title",
+      "en": "tourisme-textes:en.stays.title"
+     },
+     "values": {
+      "fr": "Le Bénin,",
+      "en": "Benin,"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.highlight",
+      "en": "tourisme-textes:en.stays.highlight"
+     },
+     "values": {
+      "fr": "toute l'année.",
+      "en": "all year round."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.text",
+      "en": "tourisme-textes:en.stays.text"
+     },
+     "values": {
+      "fr": "Pas besoin d'attendre un festival : vacances d'été, week-ends à la plage, safari ou retour aux sources, nous organisons votre séjour quand vous le souhaitez.",
+      "en": "No need to wait for a festival: summer holidays, beach weekends, safari or roots trips, we organise your stay whenever you like."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.cta",
+      "en": "tourisme-textes:en.stays.cta"
+     },
+     "values": {
+      "fr": "Organiser ce séjour",
+      "en": "Plan this stay"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Vacances d'été en famille",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.0.badge",
+      "en": "tourisme-textes:en.stays.items.0.badge"
+     },
+     "values": {
+      "fr": "Juillet et août",
+      "en": "July and August"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vacances d'été en famille",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.0.title",
+      "en": "tourisme-textes:en.stays.items.0.title"
+     },
+     "values": {
+      "fr": "Vacances d'été en famille",
+      "en": "Family summer holidays"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vacances d'été en famille",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.0.text",
+      "en": "tourisme-textes:en.stays.items.0.text"
+     },
+     "values": {
+      "fr": "Retour au pays ou premières vacances au Bénin : un logement meublé, un véhicule avec chauffeur, une nounou si besoin et des sorties pour tous les âges.",
+      "en": "Coming home or a first holiday in Benin: a furnished home, a vehicle with driver, a nanny if needed and outings for all ages."
+     }
+    },
+    {
+     "label": "Étiquettes, une par ligne",
+     "group": "Vacances d'été en famille",
+     "type": "lines",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.0.tags",
+      "en": "tourisme-textes:en.stays.items.0.tags"
+     },
+     "values": {
+      "fr": [
+       "Logement meublé",
+       "Chauffeur",
+       "Garde d'enfants"
+      ],
+      "en": [
+       "Furnished home",
+       "Driver",
+       "Childcare"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Vacances d'été en famille",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.0.alt",
+      "en": "tourisme-textes:en.stays.items.0.alt"
+     },
+     "values": {
+      "fr": "Plage de Grand-Popo sous les palmiers",
+      "en": "Grand-Popo beach under the palm trees"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Plages et week-ends au vert",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.1.badge",
+      "en": "tourisme-textes:en.stays.items.1.badge"
+     },
+     "values": {
+      "fr": "Toute l'année",
+      "en": "All year round"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Plages et week-ends au vert",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.1.title",
+      "en": "tourisme-textes:en.stays.items.1.title"
+     },
+     "values": {
+      "fr": "Plages et week-ends au vert",
+      "en": "Beaches and green weekends"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Plages et week-ends au vert",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.1.text",
+      "en": "tourisme-textes:en.stays.items.1.text"
+     },
+     "values": {
+      "fr": "Grand-Popo, la Bouche du Roy, Ouidah ou le lac Ahémé à Possotomè : deux ou trois jours pour souffler, à une à deux heures de Cotonou.",
+      "en": "Grand-Popo, Bouche du Roy, Ouidah or Lake Ahémé in Possotomè: two or three days to unwind, one to two hours from Cotonou."
+     }
+    },
+    {
+     "label": "Étiquettes, une par ligne",
+     "group": "Plages et week-ends au vert",
+     "type": "lines",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.1.tags",
+      "en": "tourisme-textes:en.stays.items.1.tags"
+     },
+     "values": {
+      "fr": [
+       "Grand-Popo",
+       "Lac Ahémé",
+       "Ouidah"
+      ],
+      "en": [
+       "Grand-Popo",
+       "Lake Ahémé",
+       "Ouidah"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Plages et week-ends au vert",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.1.alt",
+      "en": "tourisme-textes:en.stays.items.1.alt"
+     },
+     "values": {
+      "fr": "Rive du lac Ahémé à Possotomè",
+      "en": "Shore of Lake Ahémé in Possotomè"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Nature et grand Nord",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.2.badge",
+      "en": "tourisme-textes:en.stays.items.2.badge"
+     },
+     "values": {
+      "fr": "Idéal en saison sèche",
+      "en": "Best in the dry season"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nature et grand Nord",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.2.title",
+      "en": "tourisme-textes:en.stays.items.2.title"
+     },
+     "values": {
+      "fr": "Nature et grand Nord",
+      "en": "Nature and the far north"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nature et grand Nord",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.2.text",
+      "en": "tourisme-textes:en.stays.items.2.text"
+     },
+     "values": {
+      "fr": "Parc de la Pendjari, cascades de Tanougou, monts de l'Atacora et tata somba : un circuit de plusieurs jours avec véhicule tout-terrain et guide.",
+      "en": "Pendjari park, Tanougou falls, Atacora mountains and tata somba houses: a multi-day tour with an off-road vehicle and a guide."
+     }
+    },
+    {
+     "label": "Étiquettes, une par ligne",
+     "group": "Nature et grand Nord",
+     "type": "lines",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.2.tags",
+      "en": "tourisme-textes:en.stays.items.2.tags"
+     },
+     "values": {
+      "fr": [
+       "Pendjari",
+       "Atacora",
+       "Circuit 4x4"
+      ],
+      "en": [
+       "Pendjari",
+       "Atacora",
+       "4x4 tour"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Nature et grand Nord",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.2.alt",
+      "en": "tourisme-textes:en.stays.items.2.alt"
+     },
+     "values": {
+      "fr": "Cascade de Tanougou, dans l'Atacora",
+      "en": "Tanougou waterfall in the Atacora"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Histoire et retour aux sources",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.3.badge",
+      "en": "tourisme-textes:en.stays.items.3.badge"
+     },
+     "values": {
+      "fr": "Toute l'année",
+      "en": "All year round"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Histoire et retour aux sources",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.3.title",
+      "en": "tourisme-textes:en.stays.items.3.title"
+     },
+     "values": {
+      "fr": "Histoire et retour aux sources",
+      "en": "History and roots"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Histoire et retour aux sources",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.3.text",
+      "en": "tourisme-textes:en.stays.items.3.text"
+     },
+     "values": {
+      "fr": "Route de l'Esclave à Ouidah, palais royaux d'Abomey, Porto-Novo afro-brésilienne : un voyage de mémoire, accompagné par un guide local.",
+      "en": "The Slave Route in Ouidah, the royal palaces of Abomey, Afro-Brazilian Porto-Novo: a journey of memory, with a local guide."
+     }
+    },
+    {
+     "label": "Étiquettes, une par ligne",
+     "group": "Histoire et retour aux sources",
+     "type": "lines",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.3.tags",
+      "en": "tourisme-textes:en.stays.items.3.tags"
+     },
+     "values": {
+      "fr": [
+       "Ouidah",
+       "Abomey",
+       "Porto-Novo"
+      ],
+      "en": [
+       "Ouidah",
+       "Abomey",
+       "Porto-Novo"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Histoire et retour aux sources",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.items.3.alt",
+      "en": "tourisme-textes:en.stays.items.3.alt"
+     },
+     "values": {
+      "fr": "Entrée décorée des palais royaux d'Abomey",
+      "en": "Decorated entrance of the royal palaces of Abomey"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vacances d'été : réservez tôt.",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.summer.title",
+      "en": "tourisme-textes:en.stays.summer.title"
+     },
+     "values": {
+      "fr": "Vacances d'été : réservez tôt.",
+      "en": "Summer holidays: book early."
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vacances d'été : réservez tôt.",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.summer.text",
+      "en": "tourisme-textes:en.stays.summer.text"
+     },
+     "values": {
+      "fr": "En juillet et en août, les logements et les véhicules partent vite. Dites-nous vos dates, nous bloquons votre séjour.",
+      "en": "In July and August, homes and vehicles go fast. Tell us your dates and we will secure your stay."
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Vacances d'été : réservez tôt.",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.summer.cta",
+      "en": "tourisme-textes:en.stays.summer.cta"
+     },
+     "values": {
+      "fr": "Réserver pour cet été",
+      "en": "Book for this summer"
+     }
+    },
+    {
+     "label": "Message WhatsApp pré-rempli",
+     "group": "Vacances d'été : réservez tôt.",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.stays.summer.message",
+      "en": "tourisme-textes:en.stays.summer.message"
+     },
+     "values": {
+      "fr": "je souhaite réserver un séjour pour les vacances d'été au Bénin",
+      "en": "I would like to book a stay for the summer holidays in Benin"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Points de confiance",
+   "fields": [
+    {
+     "label": "Titre",
+     "group": "Un interlocuteur dédié",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.trust.items.0.title",
+      "en": "tourisme-sections:en.trust.items.0.title"
+     },
+     "values": {
+      "fr": "Un interlocuteur dédié",
+      "en": "One dedicated contact"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Un interlocuteur dédié",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.trust.items.0.text",
+      "en": "tourisme-sections:en.trust.items.0.text"
+     },
+     "values": {
+      "fr": "Logement, véhicule, accueil, ménage : tout passe par une seule équipe.",
+      "en": "Home, vehicle, welcome, cleaning: one team handles everything."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Accueil dès l'aéroport",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.trust.items.1.title",
+      "en": "tourisme-sections:en.trust.items.1.title"
+     },
+     "values": {
+      "fr": "Accueil dès l'aéroport",
+      "en": "Welcome at the airport"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Accueil dès l'aéroport",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.trust.items.1.text",
+      "en": "tourisme-sections:en.trust.items.1.text"
+     },
+     "values": {
+      "fr": "Transfert direct et accueil prioritaire à votre arrivée à Cotonou.",
+      "en": "Direct transfer and priority welcome when you land in Cotonou."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Personnel vérifié et formé",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.trust.items.2.title",
+      "en": "tourisme-sections:en.trust.items.2.title"
+     },
+     "values": {
+      "fr": "Personnel vérifié et formé",
+      "en": "Vetted, trained staff"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Personnel vérifié et formé",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.trust.items.2.text",
+      "en": "tourisme-sections:en.trust.items.2.text"
+     },
+     "values": {
+      "fr": "Des équipes de confiance, pour votre logement comme pour vos proches.",
+      "en": "Teams you can trust, for your home and your loved ones."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Guides locaux",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.trust.items.3.title",
+      "en": "tourisme-sections:en.trust.items.3.title"
+     },
+     "values": {
+      "fr": "Guides locaux",
+      "en": "Local guides"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Guides locaux",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.trust.items.3.text",
+      "en": "tourisme-sections:en.trust.items.3.text"
+     },
+     "values": {
+      "fr": "Un guide à vos côtés dès la demi-journée, aux dates et lieux de votre choix.",
+      "en": "A guide by your side from half a day, on the dates and at the places you choose."
+     }
+    },
+    {
+     "label": "Mention du groupe",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.trust.group",
+      "en": "tourisme-sections:en.trust.group"
+     },
+     "values": {
+      "fr": "Filiale de HOPE Groupe",
+      "en": "Part of HOPE Group"
+     }
+    },
+    {
+     "label": "Mention avant le partenaire",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.trust.partner",
+      "en": "tourisme-sections:en.trust.partner"
+     },
+     "values": {
+      "fr": "Partenaire",
+      "en": "Partner"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Guide local",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.guide.eyebrow",
+      "en": "tourisme-sections:en.guide.eyebrow"
+     },
+     "values": {
+      "fr": "Guide local",
+      "en": "Local guide"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.guide.title",
+      "en": "tourisme-sections:en.guide.title"
+     },
+     "values": {
+      "fr": "Un guide à vos côtés,",
+      "en": "A guide by your side,"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.guide.highlight",
+      "en": "tourisme-sections:en.guide.highlight"
+     },
+     "values": {
+      "fr": "dès la demi-journée.",
+      "en": "from half a day."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.guide.text",
+      "en": "tourisme-sections:en.guide.text"
+     },
+     "values": {
+      "fr": "Choisissez votre date et les lieux à visiter. Votre guide vous accompagne dans le respect des lieux et des traditions.",
+      "en": "Choose your date and the places you want to visit. Your guide accompanies you with respect for the sites and traditions."
+     }
+    },
+    {
+     "label": "Étiquettes, une par ligne",
+     "type": "lines",
+     "keys": {
+      "fr": "tourisme-sections:fr.guide.chips",
+      "en": "tourisme-sections:en.guide.chips"
+     },
+     "values": {
+      "fr": [
+       "Demi-journée minimum",
+       "Vous choisissez la date",
+       "Vous choisissez les lieux"
+      ],
+      "en": [
+       "Half a day minimum",
+       "You choose the date",
+       "You choose the places"
+      ]
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.guide.cta",
+      "en": "tourisme-sections:en.guide.cta"
+     },
+     "values": {
+      "fr": "Réserver un guide",
+      "en": "Book a guide"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.guide.badge",
+      "en": "tourisme-sections:en.guide.badge"
+     },
+     "values": {
+      "fr": "Guides locaux",
+      "en": "Local guides"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.guide.alt",
+      "en": "tourisme-sections:en.guide.alt"
+     },
+     "values": {
+      "fr": "Jeunes tambourinaires en bleu et orange jouant devant les tribunes pleines",
+      "en": "Young drummers in blue and orange playing in front of packed stands"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Galerie de photos",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.eyebrow",
+      "en": "tourisme-sections:en.gallery.eyebrow"
+     },
+     "values": {
+      "fr": "Tourisme au Bénin",
+      "en": "Tourism in Benin"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.title",
+      "en": "tourisme-sections:en.gallery.title"
+     },
+     "values": {
+      "fr": "Le Bénin",
+      "en": "Benin"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.highlight",
+      "en": "tourisme-sections:en.gallery.highlight"
+     },
+     "values": {
+      "fr": "en images.",
+      "en": "in pictures."
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.alts.0",
+      "en": "tourisme-sections:en.gallery.alts.0"
+     },
+     "values": {
+      "fr": "Costume Egungun à paillettes dressé sur la plage, palmiers en arrière-plan",
+      "en": "Sequinned Egungun costume standing on the beach, palm trees behind"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.alts.1",
+      "en": "tourisme-sections:en.gallery.alts.1"
+     },
+     "values": {
+      "fr": "Homme en tenue blanche devant les tribunes ornées de bannières Vodun Days",
+      "en": "Man in white in front of stands decorated with Vodun Days banners"
+     }
+    },
+    {
+     "label": "Élément 3",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.alts.2",
+      "en": "tourisme-sections:en.gallery.alts.2"
+     },
+     "values": {
+      "fr": "Grande mosquée de Porto-Novo, façade afro-brésilienne jaune et ocre",
+      "en": "Great Mosque of Porto-Novo, yellow and ochre Afro-Brazilian façade"
+     }
+    },
+    {
+     "label": "Élément 4",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.alts.3",
+      "en": "tourisme-sections:en.gallery.alts.3"
+     },
+     "values": {
+      "fr": "Zangbéto de raphia jaune au centre de l'arène des Vodun Days",
+      "en": "Yellow raffia Zangbeto in the centre of the Vodun Days arena"
+     }
+    },
+    {
+     "label": "Élément 5",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.alts.4",
+      "en": "tourisme-sections:en.gallery.alts.4"
+     },
+     "values": {
+      "fr": "Fresque murale colorée : tambourinaires, vendeuse d'ananas et danseurs sur échasses",
+      "en": "Colourful street mural: drummers, a pineapple seller and stilt dancers"
+     }
+    },
+    {
+     "label": "Élément 6",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.alts.5",
+      "en": "tourisme-sections:en.gallery.alts.5"
+     },
+     "values": {
+      "fr": "Monument Kaba à Natitingou, tours rondes de terre ocre",
+      "en": "Kaba monument in Natitingou, round ochre earthen towers"
+     }
+    },
+    {
+     "label": "Élément 7",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.alts.6",
+      "en": "tourisme-sections:en.gallery.alts.6"
+     },
+     "values": {
+      "fr": "Egungun géant, grande cape brune et rouge, dansant devant le public",
+      "en": "Giant Egungun in a brown and red cape, dancing in front of the crowd"
+     }
+    },
+    {
+     "label": "Élément 8",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.gallery.alts.7",
+      "en": "tourisme-sections:en.gallery.alts.7"
+     },
+     "values": {
+      "fr": "Danseuse Vodun en tenue bleu ciel bordée de rose",
+      "en": "Vodun dancer in sky-blue dress trimmed with pink"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Nos services",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.eyebrow",
+      "en": "tourisme-sections:en.offers.eyebrow"
+     },
+     "values": {
+      "fr": "Nos services",
+      "en": "Our services"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.title",
+      "en": "tourisme-sections:en.offers.title"
+     },
+     "values": {
+      "fr": "Hope facilite",
+      "en": "Hope makes"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.highlight",
+      "en": "tourisme-sections:en.offers.highlight"
+     },
+     "values": {
+      "fr": "votre séjour.",
+      "en": "your stay easy."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.text",
+      "en": "tourisme-sections:en.offers.text"
+     },
+     "values": {
+      "fr": "Choisissez votre service, nous nous occupons du reste.",
+      "en": "Choose your service, we take care of the rest."
+     }
+    },
+    {
+     "label": "Lien",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.more",
+      "en": "tourisme-sections:en.offers.more"
+     },
+     "values": {
+      "fr": "En savoir plus",
+      "en": "Learn more"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Logement et véhicule, clés en main",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.0.badge",
+      "en": "tourisme-sections:en.offers.items.0.badge"
+     },
+     "values": {
+      "fr": "Hope Conciergerie",
+      "en": "Hope Conciergerie"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Logement et véhicule, clés en main",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.0.title",
+      "en": "tourisme-sections:en.offers.items.0.title"
+     },
+     "values": {
+      "fr": "Logement et véhicule, clés en main",
+      "en": "Home and vehicle, ready to go"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Logement et véhicule, clés en main",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.0.text",
+      "en": "tourisme-sections:en.offers.items.0.text"
+     },
+     "values": {
+      "fr": "Appartement, chambre d'hôtel ou villa, avec le véhicule qui va avec, avec ou sans chauffeur. Vous arrivez, tout est prêt.",
+      "en": "Apartment, hotel room or villa, with a vehicle to match, with or without a driver. You arrive, everything is ready."
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Logement et véhicule, clés en main",
+     "type": "lines",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.0.bullets",
+      "en": "tourisme-sections:en.offers.items.0.bullets"
+     },
+     "values": {
+      "fr": [
+       "Appartements, chambres d'hôtel et villas",
+       "Véhicule avec ou sans chauffeur",
+       "Accueil à l'aéroport, navettes et guides locaux",
+       "Aide aux démarches"
+      ],
+      "en": [
+       "Apartments, hotel rooms and villas",
+       "Vehicle with or without a driver",
+       "Airport welcome, shuttles and local guides",
+       "Help with paperwork"
+      ]
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Logement et véhicule, clés en main",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.0.cta",
+      "en": "tourisme-sections:en.offers.items.0.cta"
+     },
+     "values": {
+      "fr": "Composer mon séjour",
+      "en": "Plan my stay"
+     }
+    },
+    {
+     "label": "Message WhatsApp pré-rempli",
+     "group": "Logement et véhicule, clés en main",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.0.message",
+      "en": "tourisme-sections:en.offers.items.0.message"
+     },
+     "values": {
+      "fr": "je souhaite composer mon séjour au Bénin avec Hope Conciergerie",
+      "en": "I would like to plan my stay in Benin with Hope Conciergerie"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Logement et véhicule, clés en main",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.0.alt",
+      "en": "tourisme-sections:en.offers.items.0.alt"
+     },
+     "values": {
+      "fr": "Remise de clés lors de la signature d'un contrat de location",
+      "en": "Keys handed over when signing a rental contract"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Maison impeccable, proches bien entourés",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.1.badge",
+      "en": "tourisme-sections:en.offers.items.1.badge"
+     },
+     "values": {
+      "fr": "Hope Care & Clean",
+      "en": "Hope Care & Clean"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Maison impeccable, proches bien entourés",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.1.title",
+      "en": "tourisme-sections:en.offers.items.1.title"
+     },
+     "values": {
+      "fr": "Maison impeccable, proches bien entourés",
+      "en": "A spotless home, loved ones in good hands"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Maison impeccable, proches bien entourés",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.1.text",
+      "en": "tourisme-sections:en.offers.items.1.text"
+     },
+     "values": {
+      "fr": "Pendant que vous profitez de votre séjour, nous gardons votre logement impeccable et veillons sur les vôtres, enfants comme parents âgés.",
+      "en": "While you enjoy your stay, we keep your home spotless and look after your family, children and older relatives alike."
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Maison impeccable, proches bien entourés",
+     "type": "lines",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.1.bullets",
+      "en": "tourisme-sections:en.offers.items.1.bullets"
+     },
+     "values": {
+      "fr": [
+       "Ménage et remise en état express",
+       "Garde d'enfants à domicile ou à l'hôtel",
+       "Accompagnement des personnes âgées",
+       "Personnel vérifié et formé"
+      ],
+      "en": [
+       "Express cleaning",
+       "Childcare at home or at your hotel",
+       "Senior care",
+       "Vetted, trained staff"
+      ]
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Maison impeccable, proches bien entourés",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.1.cta",
+      "en": "tourisme-sections:en.offers.items.1.cta"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Message WhatsApp pré-rempli",
+     "group": "Maison impeccable, proches bien entourés",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.1.message",
+      "en": "tourisme-sections:en.offers.items.1.message"
+     },
+     "values": {
+      "fr": "je souhaite un devis Hope Care & Clean pour mon séjour au Bénin",
+      "en": "I would like a Hope Care & Clean quote for my stay in Benin"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Maison impeccable, proches bien entourés",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.1.alt",
+      "en": "tourisme-sections:en.offers.items.1.alt"
+     },
+     "values": {
+      "fr": "Agente d'entretien souriante avec gants et seau de produits",
+      "en": "Smiling cleaner with gloves and a bucket of products"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Accueil sur mesure, en toute discrétion",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.2.badge",
+      "en": "tourisme-sections:en.offers.items.2.badge"
+     },
+     "values": {
+      "fr": "Hope Signature",
+      "en": "Hope Signature"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Accueil sur mesure, en toute discrétion",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.2.title",
+      "en": "tourisme-sections:en.offers.items.2.title"
+     },
+     "values": {
+      "fr": "Accueil sur mesure, en toute discrétion",
+      "en": "Bespoke, discreet welcome"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Accueil sur mesure, en toute discrétion",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.2.text",
+      "en": "tourisme-sections:en.offers.items.2.text"
+     },
+     "values": {
+      "fr": "Délégations, invités de marque, événements privés : un majordome et une équipe dédiée, de l'arrivée au départ.",
+      "en": "Delegations, distinguished guests, private events: a butler and a dedicated team, from arrival to departure."
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Accueil sur mesure, en toute discrétion",
+     "type": "lines",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.2.bullets",
+      "en": "tourisme-sections:en.offers.items.2.bullets"
+     },
+     "values": {
+      "fr": [
+       "Accueil de délégations et de VIP",
+       "Majordome et gouvernante",
+       "Événements privés sur mesure",
+       "Demande confidentielle"
+      ],
+      "en": [
+       "Welcoming delegations and VIPs",
+       "Butler and housekeeper",
+       "Bespoke private events",
+       "Confidential request"
+      ]
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Accueil sur mesure, en toute discrétion",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.2.cta",
+      "en": "tourisme-sections:en.offers.items.2.cta"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Message WhatsApp pré-rempli",
+     "group": "Accueil sur mesure, en toute discrétion",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.2.message",
+      "en": "tourisme-sections:en.offers.items.2.message"
+     },
+     "values": {
+      "fr": "je souhaite un devis Hope Signature pour un séjour au Bénin",
+      "en": "I would like a Hope Signature quote for a stay in Benin"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Accueil sur mesure, en toute discrétion",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.2.alt",
+      "en": "tourisme-sections:en.offers.items.2.alt"
+     },
+     "values": {
+      "fr": "Façade d'un hôtel de standing éclairée au crépuscule",
+      "en": "Facade of an upscale hotel lit at dusk"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Embarquez sur les eaux du Bénin",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.3.badge",
+      "en": "tourisme-sections:en.offers.items.3.badge"
+     },
+     "values": {
+      "fr": "Wavigo",
+      "en": "Wavigo"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Embarquez sur les eaux du Bénin",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.3.title",
+      "en": "tourisme-sections:en.offers.items.3.title"
+     },
+     "values": {
+      "fr": "Embarquez sur les eaux du Bénin",
+      "en": "Set off on Benin's waters"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Embarquez sur les eaux du Bénin",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.3.text",
+      "en": "tourisme-sections:en.offers.items.3.text"
+     },
+     "values": {
+      "fr": "Ganvié, lac Nokoué, Cotonou, Ouidah : réservez une balade en pirogue ou une expérience nautique auprès de partenaires locaux vérifiés.",
+      "en": "Ganvié, Lake Nokoué, Cotonou, Ouidah: book a pirogue trip or a water experience with vetted local partners."
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Embarquez sur les eaux du Bénin",
+     "type": "lines",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.3.bullets",
+      "en": "tourisme-sections:en.offers.items.3.bullets"
+     },
+     "values": {
+      "fr": [
+       "Balades en pirogue et sorties privées",
+       "Ganvié, lac Nokoué, Ouidah, Grand-Popo",
+       "Partenaires locaux vérifiés",
+       "Réservation sur Wavigo, réponse sous 24 h"
+      ],
+      "en": [
+       "Pirogue trips and private outings",
+       "Ganvié, Lake Nokoué, Ouidah, Grand-Popo",
+       "Vetted local partners",
+       "Book on Wavigo, reply within 24 h"
+      ]
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Embarquez sur les eaux du Bénin",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.3.cta",
+      "en": "tourisme-sections:en.offers.items.3.cta"
+     },
+     "values": {
+      "fr": "Réserver sur Wavigo",
+      "en": "Book on Wavigo"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Embarquez sur les eaux du Bénin",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.offers.items.3.alt",
+      "en": "tourisme-sections:en.offers.items.3.alt"
+     },
+     "values": {
+      "fr": "Piroguier glissant à l'aube entre les maisons sur pilotis de Ganvié",
+      "en": "Boatman gliding at dawn between the stilt houses of Ganvié"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Questions fréquentes",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.faq.eyebrow",
+      "en": "tourisme-sections:en.faq.eyebrow"
+     },
+     "values": {
+      "fr": "Guide pratique",
+      "en": "Practical guide"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.faq.title",
+      "en": "tourisme-sections:en.faq.title"
+     },
+     "values": {
+      "fr": "Avant",
+      "en": "Before"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.faq.highlight",
+      "en": "tourisme-sections:en.faq.highlight"
+     },
+     "values": {
+      "fr": "de partir.",
+      "en": "you go."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.faq.text",
+      "en": "tourisme-sections:en.faq.text"
+     },
+     "values": {
+      "fr": "Tout ce qu'il faut savoir pour préparer votre venue au Bénin et voyager sereinement.",
+      "en": "Everything you need to know to prepare your trip to Benin and travel with peace of mind."
+     }
+    },
+    {
+     "label": "Questions et réponses",
+     "type": "list",
+     "item": "une question",
+     "title": "q",
+     "keys": {
+      "fr": "tourisme-sections:fr.faq.items",
+      "en": "tourisme-sections:en.faq.items"
+     },
+     "values": {
+      "fr": [
+       {
+        "q": "Quand venir au Bénin ?",
+        "a": "Toute l'année. La saison sèche, de novembre à mars environ, est la plus agréable pour les circuits ; juillet et août sont la période des vacances d'été et de grandes fêtes traditionnelles (Festival des Masques, fête de l'igname, Gaani)."
+       },
+       {
+        "q": "Quel aéroport utiliser ?",
+        "a": "L'aéroport international Cardinal Bernardin Gantin de Cotonou (Cadjèhoun). Hope Conciergerie organise votre accueil à la sortie et votre transfert direct, vers Cotonou, Ouidah ou ailleurs."
+       },
+       {
+        "q": "Comment se déplacer ?",
+        "a": "Ouidah est à environ 40 km de Cotonou, Grand-Popo à environ 80 km, Abomey à environ 140 km. Hope Conciergerie met à votre disposition un véhicule, avec ou sans chauffeur, pour toute la durée du séjour."
+       },
+       {
+        "q": "Comment obtenir un visa ?",
+        "a": "Le Bénin délivre un e-visa en ligne en quelques minutes : vérifiez les conditions et faites votre demande sur evisa.bj. Notre conciergerie peut aussi vous orienter pour vos formalités."
+       },
+       {
+        "q": "Comment réserver avec Hope ?",
+        "a": "Écrivez-nous sur WhatsApp ou remplissez nos formulaires : un interlocuteur dédié organise votre séjour, du logement au guide."
+       }
+      ],
+      "en": [
+       {
+        "q": "When should I visit Benin?",
+        "a": "All year round. The dry season, roughly from November to March, is the most pleasant for touring; July and August are the summer holidays and the time of major traditional festivals (Festival des Masques, Yam Festival, Gaani)."
+       },
+       {
+        "q": "Which airport should I use?",
+        "a": "Cardinal Bernardin Gantin International Airport in Cotonou (Cadjèhoun). Hope Conciergerie arranges your welcome at arrivals and a direct transfer to Cotonou, Ouidah or elsewhere."
+       },
+       {
+        "q": "How do I get around?",
+        "a": "Ouidah is about 40 km from Cotonou, Grand-Popo about 80 km and Abomey about 140 km. Hope Conciergerie provides a vehicle, with or without a driver, for your whole stay."
+       },
+       {
+        "q": "How do I get a visa?",
+        "a": "Benin issues e-visas online in a few minutes: check the requirements and apply on evisa.bj. Our concierge can also guide you through the formalities."
+       },
+       {
+        "q": "How do I book with Hope?",
+        "a": "Message us on WhatsApp or fill in our forms: a dedicated contact organises your stay, from accommodation to your guide."
+       }
+      ]
+     },
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "i18n": true
+      },
+      {
+       "key": "a",
+       "label": "Réponse",
+       "type": "long",
+       "i18n": true,
+       "optional": true,
+       "hint": "Sans réponse, la question n'est pas affichée."
+      }
+     ],
+     "keep": [],
+     "blank": {
+      "q": "",
+      "a": ""
+     }
+    }
+   ]
+  },
+  {
+   "label": "Appel final",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.cta.title",
+      "en": "tourisme-sections:en.cta.title"
+     },
+     "values": {
+      "fr": "Nous nous occupons",
+      "en": "We take care"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.cta.highlight",
+      "en": "tourisme-sections:en.cta.highlight"
+     },
+     "values": {
+      "fr": "de tout.",
+      "en": "of everything."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-sections:fr.cta.text",
+      "en": "tourisme-sections:en.cta.text"
+     },
+     "values": {
+      "fr": "Une question avant de réserver, ou un séjour à organiser de A à Z ? Dites-nous simplement quand vous arrivez.",
+      "en": "A question before booking, or a stay to organise from A to Z? Just tell us when you arrive."
+     }
+    },
+    {
+     "label": "Bouton principal",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.cta.primary",
+      "en": "tourisme-sections:en.cta.primary"
+     },
+     "values": {
+      "fr": "Organiser mon séjour",
+      "en": "Plan my stay"
+     }
+    },
+    {
+     "label": "Deuxième bouton",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-sections:fr.cta.secondary",
+      "en": "tourisme-sections:en.cta.secondary"
+     },
+     "values": {
+      "fr": "Demander des informations",
+      "en": "Ask for information"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "tourisme-textes:fr.meta.title",
+      "en": "tourisme-textes:en.meta.title"
+     },
+     "values": {
+      "fr": "Tourisme au Bénin · Festivals, vacances et séjours · Hope Multiservices",
+      "en": "Tourism in Benin · Festivals, holidays and stays · Hope Multiservices"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "tourisme-textes:fr.meta.description",
+      "en": "tourisme-textes:en.meta.description"
+     },
+     "values": {
+      "fr": "Festivals, vacances d'été, plages, safari et circuits historiques : Hope Multiservices organise votre séjour au Bénin, logement, véhicule et guide local compris.",
+      "en": "Festivals, summer holidays, beaches, safari and history tours: Hope Multiservices organises your stay in Benin, including accommodation, vehicle and local guide."
+     }
+    }
+   ]
+  }
+ ]
+}

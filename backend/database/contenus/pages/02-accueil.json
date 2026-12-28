@@ -1,0 +1,1829 @@
+{
+ "id": "accueil",
+ "name": "Accueil",
+ "path": "/",
+ "hint": "Les prix des cartes et les offres du moment se modifient dans Tarifs.",
+ "photos": [
+  {
+   "key": "photo:/:hero-signature-1920",
+   "label": "Bandeau, photo 1 : Hope Signature",
+   "file": "hero-signature-1920"
+  },
+  {
+   "key": "photo:/:hero-care-clean-1920",
+   "label": "Bandeau, photo 2 : Hope Care & Clean",
+   "file": "hero-care-clean-1920"
+  },
+  {
+   "key": "photo:/:hero-conciergerie-1920",
+   "label": "Bandeau, photo 3 : Hope Conciergerie",
+   "file": "hero-conciergerie-1920"
+  },
+  {
+   "key": "photo:/:hotesses-hero",
+   "label": "Bandeau, photo 4 : Hope Welcome",
+   "file": "hotesses-hero"
+  },
+  {
+   "key": "photo:/:hero-wavigo-1920",
+   "label": "Bandeau, photo 5 : Wavigo",
+   "file": "hero-wavigo-1920"
+  },
+  {
+   "key": "photo:/:why-team",
+   "label": "Des personnes, avant des prestations : Agent en salopette rouge, prêt à intervenir",
+   "file": "why-team"
+  },
+  {
+   "key": "photo:/:why-training",
+   "label": "Des personnes, avant des prestations : Formateur animant une session de formation devant des stagiaires",
+   "file": "why-training"
+  },
+  {
+   "key": "photo:/:why-field",
+   "label": "Des personnes, avant des prestations : Intervenante nettoyant une table dans un salon",
+   "file": "why-field"
+  },
+  {
+   "key": "photo:/:wavigo",
+   "label": "Vivez le Bénin par ses eaux, sa nature et ses mémoires",
+   "file": "hero-wavigo-1920"
+  },
+  {
+   "key": "photo:/:entreprises",
+   "label": "Des services pensés pour les professionnels",
+   "file": "hero-care-clean-1920"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Bandeau",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.hero.eyebrow",
+      "en": "textes:en.hero.eyebrow"
+     },
+     "values": {
+      "fr": "Services du quotidien & premium",
+      "en": "Everyday & premium services"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.hero.titleStart",
+      "en": "textes:en.hero.titleStart"
+     },
+     "values": {
+      "fr": "De quoi avez-vous",
+      "en": "What do you"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.hero.titleHighlight",
+      "en": "textes:en.hero.titleHighlight"
+     },
+     "values": {
+      "fr": "besoin ?",
+      "en": "need?"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.hero.text",
+      "en": "textes:en.hero.text"
+     },
+     "values": {
+      "fr": "Ménage, conciergerie, services premium : dites-nous ce qu’il vous faut, nous nous occupons de tout. Pour les particuliers comme pour les entreprises.",
+      "en": "Housekeeping, concierge, premium services: tell us what you need, we take care of everything. For individuals and businesses alike."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Points de confiance",
+   "fields": [
+    {
+     "label": "Titre",
+     "group": "Personnel formé",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.trust.staff.title",
+      "en": "textes:en.trust.staff.title"
+     },
+     "values": {
+      "fr": "Personnel formé",
+      "en": "Trained staff"
+     }
+    },
+    {
+     "label": "Deuxième ligne",
+     "group": "Personnel formé",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.trust.staff.sub",
+      "en": "textes:en.trust.staff.sub"
+     },
+     "values": {
+      "fr": "et vérifié",
+      "en": "and vetted"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Contrat",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.trust.contract.title",
+      "en": "textes:en.trust.contract.title"
+     },
+     "values": {
+      "fr": "Contrat",
+      "en": "Contract"
+     }
+    },
+    {
+     "label": "Deuxième ligne",
+     "group": "Contrat",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.trust.contract.sub",
+      "en": "textes:en.trust.contract.sub"
+     },
+     "values": {
+      "fr": "et assurance",
+      "en": "and insurance"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "HOPE Groupe",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.trust.group.title",
+      "en": "textes:en.trust.group.title"
+     },
+     "values": {
+      "fr": "HOPE Groupe",
+      "en": "HOPE Groupe"
+     }
+    },
+    {
+     "label": "Deuxième ligne",
+     "group": "HOPE Groupe",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.trust.group.sub",
+      "en": "textes:en.trust.group.sub"
+     },
+     "values": {
+      "fr": "Filiale du groupe",
+      "en": "Group subsidiary"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Partenaires",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.partners.title",
+      "en": "textes:en.partners.title"
+     },
+     "values": {
+      "fr": "Ils nous font confiance",
+      "en": "They trust us"
+     }
+    },
+    {
+     "label": "Logos « Ils nous font confiance »",
+     "type": "list",
+     "item": "un partenaire",
+     "title": "name",
+     "photo": "logo",
+     "key": "partenaires:items",
+     "value": [
+      {
+       "name": "Tawala Advisory",
+       "logo": "site:tawala-advisory"
+      },
+      {
+       "name": "TABC – Tunisia-Africa Business Council",
+       "logo": "site:tabc",
+       "tall": true
+      },
+      {
+       "name": "Partenaire",
+       "logo": "site:partenaire-s",
+       "tall": true
+      },
+      {
+       "name": "REVIA",
+       "logo": "site:revia"
+      },
+      {
+       "name": "Odara",
+       "logo": "site:odara"
+      },
+      {
+       "name": "Wegal Space",
+       "logo": "site:wegal-space",
+       "tall": true
+      },
+      {
+       "name": "Hope Academy",
+       "logo": "site:hope-academy"
+      },
+      {
+       "name": "Liam Partners",
+       "logo": "site:liam-partners"
+      },
+      {
+       "name": "Juridoc",
+       "logo": "site:juridoc"
+      },
+      {
+       "name": "IHE Tunis",
+       "logo": "site:ihe-tunis",
+       "tall": true
+      },
+      {
+       "name": "Hope Tech",
+       "logo": "site:hope-tech"
+      },
+      {
+       "name": "HOPE Groupe",
+       "logo": "site:hope-groupe",
+       "tall": true
+      },
+      {
+       "name": "Elyom Tech",
+       "logo": "site:elyom-tech"
+      },
+      {
+       "name": "Africa Invest House",
+       "logo": "site:africa-invest-house"
+      }
+     ],
+     "fields": [
+      {
+       "key": "name",
+       "label": "Nom de l'organisation",
+       "type": "text"
+      },
+      {
+       "key": "logo",
+       "label": "Logo",
+       "type": "image",
+       "contain": true,
+       "hint": "PNG à fond transparent, logo en noir."
+      },
+      {
+       "key": "url",
+       "label": "Site web",
+       "type": "url",
+       "optional": true
+      },
+      {
+       "key": "tall",
+       "label": "Logo carré ou en hauteur",
+       "type": "bool"
+      },
+      {
+       "key": "off",
+       "label": "Masqué sur le site",
+       "type": "bool"
+      }
+     ],
+     "keep": [],
+     "blank": {
+      "name": "",
+      "logo": null,
+      "url": null,
+      "tall": false
+     }
+    }
+   ]
+  },
+  {
+   "label": "Nos services",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.services.eyebrow",
+      "en": "textes:en.services.eyebrow"
+     },
+     "values": {
+      "fr": "Ce que nous faisons",
+      "en": "What we do"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.services.titleStart",
+      "en": "textes:en.services.titleStart"
+     },
+     "values": {
+      "fr": "Nos",
+      "en": "Our"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.services.titleHighlight",
+      "en": "textes:en.services.titleHighlight"
+     },
+     "values": {
+      "fr": "services",
+      "en": "services"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.services.text",
+      "en": "textes:en.services.text"
+     },
+     "values": {
+      "fr": "Du quotidien à l'exceptionnel, Hope Multiservices réunit des marques spécialisées pour répondre à vos besoins, que vous soyez un particulier ou une entreprise.",
+      "en": "From everyday needs to exceptional moments, Hope Multiservices brings together specialised brands to meet your needs, whether you are an individual or a business."
+     }
+    },
+    {
+     "label": "Lien",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.services.more",
+      "en": "textes:en.services.more"
+     },
+     "values": {
+      "fr": "En savoir plus",
+      "en": "Learn more"
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.services.items.care-clean",
+      "en": "textes:en.services.items.care-clean"
+     },
+     "values": {
+      "fr": "Ménage à domicile, garde d'enfants, cuisine et aide à domicile, nettoyage de bureaux, industriel ou après chantier.",
+      "en": "Home cleaning, childcare, home cooking and home help, office, industrial and post-construction cleaning."
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.services.items.conciergerie",
+      "en": "textes:en.services.items.conciergerie"
+     },
+     "values": {
+      "fr": "Intendance, démarches et coordination de prestations, location d'appartements, de villas et de véhicules avec ou sans chauffeur.",
+      "en": "Household management, errands and service coordination, plus apartments, villas and vehicles to rent, with or without a driver."
+     }
+    },
+    {
+     "label": "Élément 3",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.services.items.signature",
+      "en": "textes:en.services.items.signature"
+     },
+     "values": {
+      "fr": "Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés haut de gamme.",
+      "en": "Private concierge, butler and housekeeper, welcoming delegations and VIPs, high-end private events."
+     }
+    },
+    {
+     "label": "Élément 4",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.services.items.hotesses-accueil",
+      "en": "textes:en.services.items.hotesses-accueil"
+     },
+     "values": {
+      "fr": "Hôtesses et agents d'accueil qualifiés pour les entreprises, les événements et les lieux recevant du public.",
+      "en": "Qualified hostesses and reception staff for businesses, events and places open to the public."
+     }
+    },
+    {
+     "label": "Mention sans prix",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.services.onQuote",
+      "en": "textes:en.services.onQuote"
+     },
+     "values": {
+      "fr": "Sur devis personnalisé",
+      "en": "Custom quote"
+     }
+    },
+    {
+     "label": "Mention « devis gratuit »",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.services.freeQuote",
+      "en": "textes:en.services.freeQuote"
+     },
+     "values": {
+      "fr": "Devis gratuit",
+      "en": "Free quote"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Diaspora",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.eyebrow",
+      "en": "textes:en.diaspora.eyebrow"
+     },
+     "values": {
+      "fr": "Diaspora",
+      "en": "Diaspora"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.titleStart",
+      "en": "textes:en.diaspora.titleStart"
+     },
+     "values": {
+      "fr": "Vous vivez à l’étranger ?",
+      "en": "Living abroad?"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.titleHighlight",
+      "en": "textes:en.diaspora.titleHighlight"
+     },
+     "values": {
+      "fr": "Nous veillons sur les vôtres.",
+      "en": "We look after your loved ones."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.diaspora.text",
+      "en": "textes:en.diaspora.text"
+     },
+     "values": {
+      "fr": "Vos proches, votre maison, vos démarches : confiez-les à des équipes formées et vérifiées, avec un contrat clair. Tout se règle à distance, par WhatsApp.",
+      "en": "Your loved ones, your home, your paperwork: entrust them to trained and vetted teams, under a clear contract. Everything is handled remotely, on WhatsApp."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Votre maison entretenue",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.items.home.title",
+      "en": "textes:en.diaspora.items.home.title"
+     },
+     "values": {
+      "fr": "Votre maison entretenue",
+      "en": "Your home looked after"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Votre maison entretenue",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.diaspora.items.home.text",
+      "en": "textes:en.diaspora.items.home.text"
+     },
+     "values": {
+      "fr": "Ménage, entretien et remise en état de votre logement, en ponctuel ou en abonnement.",
+      "en": "Housekeeping, maintenance and restoration of your home, one-off or by subscription."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vos proches accompagnés",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.items.family.title",
+      "en": "textes:en.diaspora.items.family.title"
+     },
+     "values": {
+      "fr": "Vos proches accompagnés",
+      "en": "Your loved ones supported"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vos proches accompagnés",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.diaspora.items.family.text",
+      "en": "textes:en.diaspora.items.family.text"
+     },
+     "values": {
+      "fr": "Aide à domicile et présence auprès de vos parents ou de vos enfants.",
+      "en": "Home help and a caring presence for your parents or children."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vos démarches gérées",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.items.errands.title",
+      "en": "textes:en.diaspora.items.errands.title"
+     },
+     "values": {
+      "fr": "Vos démarches gérées",
+      "en": "Your errands handled"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vos démarches gérées",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.diaspora.items.errands.text",
+      "en": "textes:en.diaspora.items.errands.text"
+     },
+     "values": {
+      "fr": "Intendance, démarches et coordination de prestations, sans avoir à vous déplacer.",
+      "en": "Household management, paperwork and service coordination, without having to travel."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vos séjours préparés",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.items.stay.title",
+      "en": "textes:en.diaspora.items.stay.title"
+     },
+     "values": {
+      "fr": "Vos séjours préparés",
+      "en": "Your stays prepared"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vos séjours préparés",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.diaspora.items.stay.text",
+      "en": "textes:en.diaspora.items.stay.text"
+     },
+     "values": {
+      "fr": "Accueil, véhicule avec ou sans chauffeur, conciergerie privée pour vos retours au pays.",
+      "en": "Welcome, vehicle with or without driver, private concierge when you come home."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.cta",
+      "en": "textes:en.diaspora.cta"
+     },
+     "values": {
+      "fr": "Écrire sur WhatsApp",
+      "en": "Message us on WhatsApp"
+     }
+    },
+    {
+     "label": "Message WhatsApp pré-rempli",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.diaspora.message",
+      "en": "textes:en.diaspora.message"
+     },
+     "values": {
+      "fr": "Bonjour Hope Multiservices, je vis à l’étranger et je souhaite confier un besoin à Cotonou.",
+      "en": "Hello Hope Multiservices, I live abroad and would like help with something in Cotonou."
+     }
+    },
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.steps.eyebrow",
+      "en": "textes:en.diaspora.steps.eyebrow"
+     },
+     "values": {
+      "fr": "Comment ça se passe",
+      "en": "How it works"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vous nous écrivez",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.steps.items.write.title",
+      "en": "textes:en.diaspora.steps.items.write.title"
+     },
+     "values": {
+      "fr": "Vous nous écrivez",
+      "en": "You message us"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vous nous écrivez",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.diaspora.steps.items.write.text",
+      "en": "textes:en.diaspora.steps.items.write.text"
+     },
+     "values": {
+      "fr": "Sur WhatsApp, en précisant votre besoin.",
+      "en": "On WhatsApp, describing what you need."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nous fixons le cadre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.steps.items.frame.title",
+      "en": "textes:en.diaspora.steps.items.frame.title"
+     },
+     "values": {
+      "fr": "Nous fixons le cadre",
+      "en": "We set the terms"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nous fixons le cadre",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.diaspora.steps.items.frame.text",
+      "en": "textes:en.diaspora.steps.items.frame.text"
+     },
+     "values": {
+      "fr": "Un contrat clair, adapté à la prestation.",
+      "en": "A clear contract, tailored to the service."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nos équipes interviennent",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.diaspora.steps.items.act.title",
+      "en": "textes:en.diaspora.steps.items.act.title"
+     },
+     "values": {
+      "fr": "Nos équipes interviennent",
+      "en": "Our teams step in"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nos équipes interviennent",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.diaspora.steps.items.act.text",
+      "en": "textes:en.diaspora.steps.items.act.text"
+     },
+     "values": {
+      "fr": "Vous suivez tout à distance.",
+      "en": "You follow everything remotely."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Nos équipes",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.eyebrow",
+      "en": "textes:en.why.eyebrow"
+     },
+     "values": {
+      "fr": "Des équipes qui font la différence",
+      "en": "Teams that make the difference"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.titleStart",
+      "en": "textes:en.why.titleStart"
+     },
+     "values": {
+      "fr": "Des personnes,",
+      "en": "People first,"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.titleHighlight",
+      "en": "textes:en.why.titleHighlight"
+     },
+     "values": {
+      "fr": "avant des prestations.",
+      "en": "then services."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.why.text",
+      "en": "textes:en.why.text"
+     },
+     "values": {
+      "fr": "Derrière chaque intervention, il y a quelqu’un que nous avons formé, vérifié et encadré. Voici ce que cela veut dire pour vous.",
+      "en": "Behind every job is someone we have trained, vetted and supervised. Here is what that means for you."
+     }
+    },
+    {
+     "label": "Début, en gras",
+     "group": "Formés",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.points.trained.lead",
+      "en": "textes:en.why.points.trained.lead"
+     },
+     "values": {
+      "fr": "Formés",
+      "en": "Trained"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Formés",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.why.points.trained.text",
+      "en": "textes:en.why.points.trained.text"
+     },
+     "values": {
+      "fr": "à leur métier dans les meilleures structures de formation.",
+      "en": "in their trade at the best training institutions."
+     }
+    },
+    {
+     "label": "Début, en gras",
+     "group": "Vérifiés",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.points.vetted.lead",
+      "en": "textes:en.why.points.vetted.lead"
+     },
+     "values": {
+      "fr": "Vérifiés",
+      "en": "Vetted"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vérifiés",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.why.points.vetted.text",
+      "en": "textes:en.why.points.vetted.text"
+     },
+     "values": {
+      "fr": "avant toute intervention chez vous.",
+      "en": "before any job at your home."
+     }
+    },
+    {
+     "label": "Début, en gras",
+     "group": "Encadrés",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.points.contract.lead",
+      "en": "textes:en.why.points.contract.lead"
+     },
+     "values": {
+      "fr": "Encadrés",
+      "en": "Supervised"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Encadrés",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.why.points.contract.text",
+      "en": "textes:en.why.points.contract.text"
+     },
+     "values": {
+      "fr": "par un contrat qui précise engagements, modalités et tarifs.",
+      "en": "under a contract setting out commitments, terms and rates."
+     }
+    },
+    {
+     "label": "Début, en gras",
+     "group": "Assurés",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.points.insured.lead",
+      "en": "textes:en.why.points.insured.lead"
+     },
+     "values": {
+      "fr": "Assurés",
+      "en": "Insured"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Assurés",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.why.points.insured.text",
+      "en": "textes:en.why.points.insured.text"
+     },
+     "values": {
+      "fr": "pour chaque intervention.",
+      "en": "for every job."
+     }
+    },
+    {
+     "label": "Lien vers le groupe",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.groupLink",
+      "en": "textes:en.why.groupLink"
+     },
+     "values": {
+      "fr": "Une filiale de HOPE Groupe",
+      "en": "Part of HOPE Groupe"
+     }
+    },
+    {
+     "label": "Légende",
+     "group": "Photo : l’équipe en tenue Hope Multiservices",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.photos.team.caption",
+      "en": "textes:en.why.photos.team.caption"
+     },
+     "values": {
+      "fr": "Nos intervenants, à Cotonou",
+      "en": "Our staff, in Cotonou"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Photo : l’équipe en tenue Hope Multiservices",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.photos.team.alt",
+      "en": "textes:en.why.photos.team.alt"
+     },
+     "values": {
+      "fr": "Agent en salopette rouge, prêt à intervenir",
+      "en": "Staff member in red overalls, ready to start"
+     }
+    },
+    {
+     "label": "Légende",
+     "group": "Photo : session de formation",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.photos.training.caption",
+      "en": "textes:en.why.photos.training.caption"
+     },
+     "values": {
+      "fr": "Formés dans les meilleures structures",
+      "en": "Trained at the best institutions"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Photo : session de formation",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.photos.training.alt",
+      "en": "textes:en.why.photos.training.alt"
+     },
+     "values": {
+      "fr": "Formateur animant une session de formation devant des stagiaires",
+      "en": "Trainer leading a training session in front of trainees"
+     }
+    },
+    {
+     "label": "Légende",
+     "group": "Photo : une intervention à domicile",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.photos.field.caption",
+      "en": "textes:en.why.photos.field.caption"
+     },
+     "values": {
+      "fr": "Sur le terrain",
+      "en": "In the field"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Photo : une intervention à domicile",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.why.photos.field.alt",
+      "en": "textes:en.why.photos.field.alt"
+     },
+     "values": {
+      "fr": "Intervenante nettoyant une table dans un salon",
+      "en": "Staff member cleaning a table in a living room"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Comment ça marche",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.how.eyebrow",
+      "en": "textes:en.how.eyebrow"
+     },
+     "values": {
+      "fr": "Comment ça marche",
+      "en": "How it works"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.how.titleStart",
+      "en": "textes:en.how.titleStart"
+     },
+     "values": {
+      "fr": "Simple, du premier message",
+      "en": "Simple, from the first message"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.how.titleHighlight",
+      "en": "textes:en.how.titleHighlight"
+     },
+     "values": {
+      "fr": "au suivi",
+      "en": "to follow-up"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.how.text",
+      "en": "textes:en.how.text"
+     },
+     "values": {
+      "fr": "Quelques étapes suffisent pour confier votre besoin à nos équipes.",
+      "en": "A few steps are all it takes to entrust your needs to our teams."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Votre demande",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.how.steps.request.title",
+      "en": "textes:en.how.steps.request.title"
+     },
+     "values": {
+      "fr": "Votre demande",
+      "en": "Your request"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Votre demande",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.how.steps.request.text",
+      "en": "textes:en.how.steps.request.text"
+     },
+     "values": {
+      "fr": "Remplissez le formulaire de devis ou écrivez-nous sur WhatsApp.",
+      "en": "Fill in the quote form or message us on WhatsApp."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nous échangeons",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.how.steps.call.title",
+      "en": "textes:en.how.steps.call.title"
+     },
+     "values": {
+      "fr": "Nous échangeons",
+      "en": "We talk"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nous échangeons",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.how.steps.call.text",
+      "en": "textes:en.how.steps.call.text"
+     },
+     "values": {
+      "fr": "Nous revenons vers vous pour préciser votre besoin et vous proposer un devis.",
+      "en": "We get back to you to clarify your needs and send you a quote."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "L'intervention",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.how.steps.service.title",
+      "en": "textes:en.how.steps.service.title"
+     },
+     "values": {
+      "fr": "L'intervention",
+      "en": "The service"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "L'intervention",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.how.steps.service.text",
+      "en": "textes:en.how.steps.service.text"
+     },
+     "values": {
+      "fr": "Nos équipes interviennent à la date convenue, selon ce qui est prévu au contrat.",
+      "en": "Our teams come on the agreed date, as set out in the contract."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Le suivi",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.how.steps.followup.title",
+      "en": "textes:en.how.steps.followup.title"
+     },
+     "values": {
+      "fr": "Le suivi",
+      "en": "Follow-up"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Le suivi",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.how.steps.followup.text",
+      "en": "textes:en.how.steps.followup.text"
+     },
+     "values": {
+      "fr": "Nous restons disponibles après la prestation pour ajuster et vous accompagner.",
+      "en": "We remain available after the service to adjust and support you."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Wavigo",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.wavigo.eyebrow",
+      "en": "textes:en.wavigo.eyebrow"
+     },
+     "values": {
+      "fr": "Expériences sur l'eau",
+      "en": "Experiences on the water"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.wavigo.title",
+      "en": "textes:en.wavigo.title"
+     },
+     "values": {
+      "fr": "Vivez le Bénin par ses eaux, sa nature et ses mémoires.",
+      "en": "Experience Benin through its waters, its nature and its memories."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.wavigo.text",
+      "en": "textes:en.wavigo.text"
+     },
+     "values": {
+      "fr": "Balades en pirogue, sorties au coucher du soleil, excursions privées : avec Wavigo, réservez des expériences sur l'eau et partez à la découverte du Bénin.",
+      "en": "Pirogue rides, sunset outings, private excursions: with Wavigo, book experiences on the water and discover Benin."
+     }
+    },
+    {
+     "label": "Titre des destinations",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.wavigo.destinations",
+      "en": "textes:en.wavigo.destinations"
+     },
+     "values": {
+      "fr": "Destinations",
+      "en": "Destinations"
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.wavigo.cta",
+      "en": "textes:en.wavigo.cta"
+     },
+     "values": {
+      "fr": "Découvrir Wavigo",
+      "en": "Discover Wavigo"
+     }
+    },
+    {
+     "label": "Lien",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.wavigo.more",
+      "en": "textes:en.wavigo.more"
+     },
+     "values": {
+      "fr": "En savoir plus",
+      "en": "Learn more"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Offres du moment",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.offers.eyebrow",
+      "en": "textes:en.offers.eyebrow"
+     },
+     "values": {
+      "fr": "En ce moment",
+      "en": "Right now"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.offers.titleStart",
+      "en": "textes:en.offers.titleStart"
+     },
+     "values": {
+      "fr": "Offres du",
+      "en": "Current"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.offers.titleHighlight",
+      "en": "textes:en.offers.titleHighlight"
+     },
+     "values": {
+      "fr": "moment",
+      "en": "offers"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.offers.text",
+      "en": "textes:en.offers.text"
+     },
+     "values": {
+      "fr": "Profitez de nos offres en cours, pour les particuliers comme pour les entreprises.",
+      "en": "Take advantage of our current offers, for individuals and businesses alike."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.offers.cta",
+      "en": "textes:en.offers.cta"
+     },
+     "values": {
+      "fr": "J'en profite",
+      "en": "Get the offer"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Bandeau Vodun Days",
+   "fields": [
+    {
+     "label": "Dates",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.vodun.dates",
+      "en": "textes:en.vodun.dates"
+     },
+     "values": {
+      "fr": "Du 2 au 9 janvier 2027",
+      "en": "2–9 January 2027"
+     }
+    },
+    {
+     "label": "Lieu",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.vodun.place",
+      "en": "textes:en.vodun.place"
+     },
+     "values": {
+      "fr": "Ouidah",
+      "en": "Ouidah"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.vodun.titleStart",
+      "en": "textes:en.vodun.titleStart"
+     },
+     "values": {
+      "fr": "Hope Multiservices se lance aux",
+      "en": "Hope Multiservices launches at"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.vodun.titleHighlight",
+      "en": "textes:en.vodun.titleHighlight"
+     },
+     "values": {
+      "fr": "Vodun Days 2027",
+      "en": "Vodun Days 2027"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.vodun.text",
+      "en": "textes:en.vodun.text"
+     },
+     "values": {
+      "fr": "Retrouvez-nous sur notre stand à Ouidah. Logement, véhicule ou guide local : réservez dès maintenant.",
+      "en": "Visit our stand in Ouidah. Home, vehicle or local guide: book now."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.vodun.cta",
+      "en": "textes:en.vodun.cta"
+     },
+     "values": {
+      "fr": "Je réserve mon séjour",
+      "en": "Book my stay"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Entreprises",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.business.eyebrow",
+      "en": "textes:en.business.eyebrow"
+     },
+     "values": {
+      "fr": "Espace Entreprises",
+      "en": "For businesses"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.business.titleStart",
+      "en": "textes:en.business.titleStart"
+     },
+     "values": {
+      "fr": "Des services pensés pour",
+      "en": "Services designed for"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.business.titleHighlight",
+      "en": "textes:en.business.titleHighlight"
+     },
+     "values": {
+      "fr": "les professionnels",
+      "en": "professionals"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.business.text",
+      "en": "textes:en.business.text"
+     },
+     "values": {
+      "fr": "Bureaux, hôtels, résidences : Hope Multiservices accompagne les entreprises au quotidien.",
+      "en": "Offices, hotels, residences: Hope Multiservices supports businesses day to day."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.business.imageAlt",
+      "en": "textes:en.business.imageAlt"
+     },
+     "values": {
+      "fr": "Agent d'entretien nettoyant des bureaux",
+      "en": "Cleaning professional cleaning an office"
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.business.points.offices",
+      "en": "textes:en.business.points.offices"
+     },
+     "values": {
+      "fr": "Entretien de bureaux, d'hôtels et de résidences",
+      "en": "Cleaning for offices, hotels and residences"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.business.points.industrial",
+      "en": "textes:en.business.points.industrial"
+     },
+     "values": {
+      "fr": "Nettoyage industriel et après chantier, entretien et remise en état",
+      "en": "Industrial and post-construction cleaning, maintenance and restoration"
+     }
+    },
+    {
+     "label": "Élément 3",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.business.points.concierge",
+      "en": "textes:en.business.points.concierge"
+     },
+     "values": {
+      "fr": "Conciergerie d'entreprise pour vos équipes et vos visiteurs",
+      "en": "Corporate concierge services for your teams and visitors"
+     }
+    },
+    {
+     "label": "Élément 4",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.business.points.quote",
+      "en": "textes:en.business.points.quote"
+     },
+     "values": {
+      "fr": "Une demande de devis dédiée aux entreprises, avec contrat-cadre",
+      "en": "A dedicated business quote request, with a framework contract"
+     }
+    },
+    {
+     "label": "Élément 5",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.business.points.hostess",
+      "en": "textes:en.business.points.hostess"
+     },
+     "values": {
+      "fr": "Hôtesses et agents d'accueil pour vos locaux et vos événements",
+      "en": "Hostesses and reception staff for your premises and events"
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.business.cta",
+      "en": "textes:en.business.cta"
+     },
+     "values": {
+      "fr": "Demander un devis entreprise",
+      "en": "Request a business quote"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Recrutement",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.careers.titleStart",
+      "en": "textes:en.careers.titleStart"
+     },
+     "values": {
+      "fr": "Nous",
+      "en": "We are"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.careers.titleHighlight",
+      "en": "textes:en.careers.titleHighlight"
+     },
+     "values": {
+      "fr": "recrutons",
+      "en": "hiring"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.careers.text",
+      "en": "textes:en.careers.text"
+     },
+     "values": {
+      "fr": "Rejoignez les équipes de terrain de Hope Multiservices.",
+      "en": "Join the Hope Multiservices field teams."
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.careers.roles.cleaning",
+      "en": "textes:en.careers.roles.cleaning"
+     },
+     "values": {
+      "fr": "Agents d'entretien",
+      "en": "Cleaning staff"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.careers.roles.homeHelp",
+      "en": "textes:en.careers.roles.homeHelp"
+     },
+     "values": {
+      "fr": "Aides à domicile",
+      "en": "Home helpers"
+     }
+    },
+    {
+     "label": "Élément 3",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.careers.roles.concierge",
+      "en": "textes:en.careers.roles.concierge"
+     },
+     "values": {
+      "fr": "Concierges",
+      "en": "Concierges"
+     }
+    },
+    {
+     "label": "Élément 4",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.careers.roles.driver",
+      "en": "textes:en.careers.roles.driver"
+     },
+     "values": {
+      "fr": "Chauffeurs",
+      "en": "Drivers"
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.careers.cta",
+      "en": "textes:en.careers.cta"
+     },
+     "values": {
+      "fr": "Voir les postes",
+      "en": "See open positions"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Questions fréquentes",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.faq.eyebrow",
+      "en": "textes:en.faq.eyebrow"
+     },
+     "values": {
+      "fr": "Questions fréquentes",
+      "en": "Frequently asked questions"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.faq.titleStart",
+      "en": "textes:en.faq.titleStart"
+     },
+     "values": {
+      "fr": "Vous avez des",
+      "en": "Got"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.faq.titleHighlight",
+      "en": "textes:en.faq.titleHighlight"
+     },
+     "values": {
+      "fr": "questions ?",
+      "en": "questions?"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.faq.text",
+      "en": "textes:en.faq.text"
+     },
+     "values": {
+      "fr": "Voici les réponses aux questions que l'on nous pose le plus souvent.",
+      "en": "Here are the answers to the questions we are asked most often."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.faq.cta",
+      "en": "textes:en.faq.cta"
+     },
+     "values": {
+      "fr": "Toutes les questions",
+      "en": "All questions"
+     }
+    },
+    {
+     "label": "Élément 1",
+     "group": "Comment demander un devis ?",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.faq.items.quote.q",
+      "en": "textes:en.faq.items.quote.q"
+     },
+     "values": {
+      "fr": "Comment demander un devis ?",
+      "en": "How do I request a quote?"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "group": "Comment demander un devis ?",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.faq.items.quote.a",
+      "en": "textes:en.faq.items.quote.a"
+     },
+     "values": {
+      "fr": "Remplissez le formulaire de devis de la marque qui vous intéresse, écrivez-nous sur WhatsApp ou appelez-nous. Nous revenons vers vous pour préciser votre besoin.",
+      "en": "Fill in the quote form of the brand you are interested in, message us on WhatsApp or call us. We get back to you to clarify your needs."
+     }
+    },
+    {
+     "label": "Élément 1",
+     "group": "Intervenez-vous aussi pour les entreprises ?",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.faq.items.business.q",
+      "en": "textes:en.faq.items.business.q"
+     },
+     "values": {
+      "fr": "Intervenez-vous aussi pour les entreprises ?",
+      "en": "Do you also work with businesses?"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "group": "Intervenez-vous aussi pour les entreprises ?",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.faq.items.business.a",
+      "en": "textes:en.faq.items.business.a"
+     },
+     "values": {
+      "fr": "Oui. Hope Multiservices accompagne les bureaux, hôtels et résidences : entretien, nettoyage, conciergerie d'entreprise. Une demande de devis dédiée aux entreprises est disponible.",
+      "en": "Yes. Hope Multiservices supports offices, hotels and residences: maintenance, cleaning, corporate concierge. A dedicated business quote request is available."
+     }
+    },
+    {
+     "label": "Élément 1",
+     "group": "Votre personnel est-il formé ?",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.faq.items.staff.q",
+      "en": "textes:en.faq.items.staff.q"
+     },
+     "values": {
+      "fr": "Votre personnel est-il formé ?",
+      "en": "Are your staff trained?"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "group": "Votre personnel est-il formé ?",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.faq.items.staff.a",
+      "en": "textes:en.faq.items.staff.a"
+     },
+     "values": {
+      "fr": "Oui. Notre personnel a été formé dans les meilleures structures et il est vérifié avant d'intervenir chez vous.",
+      "en": "Yes. Our staff have been trained at the best institutions and are vetted before working in your home."
+     }
+    },
+    {
+     "label": "Élément 1",
+     "group": "Proposez-vous des abonnements ?",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.faq.items.subscription.q",
+      "en": "textes:en.faq.items.subscription.q"
+     },
+     "values": {
+      "fr": "Proposez-vous des abonnements ?",
+      "en": "Do you offer subscriptions?"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "group": "Proposez-vous des abonnements ?",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.faq.items.subscription.a",
+      "en": "textes:en.faq.items.subscription.a"
+     },
+     "values": {
+      "fr": "Oui. Pour Hope Care & Clean et Hope Conciergerie, vous pouvez choisir une prestation ponctuelle ou un abonnement. Les tarifs « à partir de » sont indiqués sur la page de chaque marque.",
+      "en": "Yes. For Hope Care & Clean and Hope Conciergerie, you can choose a one-off service or a subscription. Starting prices are shown on each brand's page."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Appel final",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.final.titleStart",
+      "en": "textes:en.final.titleStart"
+     },
+     "values": {
+      "fr": "Un besoin ?",
+      "en": "Need something?"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.final.titleHighlight",
+      "en": "textes:en.final.titleHighlight"
+     },
+     "values": {
+      "fr": "Parlons-en.",
+      "en": "Let's talk."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.final.text",
+      "en": "textes:en.final.text"
+     },
+     "values": {
+      "fr": "Décrivez-nous votre demande : nous revenons vers vous avec une proposition adaptée.",
+      "en": "Tell us what you need: we will get back to you with a suitable proposal."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.meta.homeTitle",
+      "en": "textes:en.meta.homeTitle"
+     },
+     "values": {
+      "fr": "Hope Multiservices · Nous nous occupons de tout",
+      "en": "Hope Multiservices · We take care of everything"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.meta.homeDescription",
+      "en": "textes:en.meta.homeDescription"
+     },
+     "values": {
+      "fr": "Ménage, conciergerie, services premium et location de véhicules à Cotonou, pour les particuliers et les entreprises. Une filiale de HOPE Groupe.",
+      "en": "Housekeeping, concierge, premium services and vehicle rental in Cotonou, for individuals and businesses. Part of HOPE Groupe."
+     }
+    }
+   ]
+  }
+ ]
+}

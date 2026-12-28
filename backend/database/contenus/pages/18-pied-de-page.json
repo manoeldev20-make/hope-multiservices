@@ -1,0 +1,37 @@
+{
+ "id": "pied-de-page",
+ "name": "Pied de page",
+ "path": "/",
+ "photos": [],
+ "sections": [
+  {
+   "label": "Pied de page",
+   "fields": [
+    {
+     "label": "Phrase sous le logo",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.footer.promise",
+      "en": "textes:en.footer.promise"
+     },
+     "values": {
+      "fr": "Du quotidien à l'exceptionnel, Hope Multiservices vous accompagne.",
+      "en": "From everyday needs to exceptional moments, Hope Multiservices is by your side."
+     }
+    },
+    {
+     "label": "Droits",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.footer.rights",
+      "en": "textes:en.footer.rights"
+     },
+     "values": {
+      "fr": "Tous droits réservés.",
+      "en": "All rights reserved."
+     }
+    }
+   ]
+  }
+ ]
+}

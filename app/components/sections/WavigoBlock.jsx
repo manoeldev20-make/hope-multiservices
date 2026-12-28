@@ -5,6 +5,7 @@ import wavigo960 from "~/assets/images/hero-wavigo-960.webp";
 import wavigo1920 from "~/assets/images/hero-wavigo-1920.webp";
 import { ArrowUpRight } from "lucide-react";
 import wavigoLogo from "~/assets/brand/wavigo-logo.png";
+import { Img } from "~/components/ui/Img";
 import { getBrand } from "~/config/brands";
 import { useLocale } from "~/hooks/useLocale";
 
@@ -27,7 +28,8 @@ export function WavigoBlock() {
     <section aria-labelledby="wavigo-title" className="px-1 pb-20 sm:pb-28">
       <div className="relative isolate overflow-hidden rounded-[28px] bg-[#0B2A38] xl:rounded-[34px]">
         {/* Photo : en haut du bloc sur mobile/tablette, en fond sur ordinateur */}
-        <img
+        <Img
+          slot="wavigo"
           src={wavigo1920}
           srcSet={`${wavigo960} 960w, ${wavigo1920} 1920w`}
           sizes="100vw"

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import office960 from "~/assets/images/hero-care-clean-960.webp";
 import office1920 from "~/assets/images/hero-care-clean-1920.webp";
 import { ButtonLink } from "~/components/ui/Button";
+import { Img } from "~/components/ui/Img";
 import { SectionHeading } from "~/components/ui/SectionHeading";
 import { useLocale } from "~/hooks/useLocale";
 import { localePath } from "~/lib/links";
@@ -22,7 +23,8 @@ export function BusinessSection() {
     <section aria-labelledby="business-title" className="px-1 pb-20 sm:pb-28">
       <div className="grid overflow-hidden rounded-[28px] bg-white lg:grid-cols-2 xl:rounded-[34px]">
         <div className="relative aspect-[3/2] lg:aspect-auto">
-          <img
+          <Img
+            slot="entreprises"
             src={office1920}
             srcSet={`${office960} 960w, ${office1920} 1920w`}
             sizes="(min-width: 1024px) 50vw, 100vw"

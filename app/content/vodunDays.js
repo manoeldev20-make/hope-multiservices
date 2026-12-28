@@ -1,7 +1,7 @@
 /*
-  Contenu de la page Tourisme (/tourisme) : sections communes (découvrir, guide, galerie, services, FAQ)
-  et module de l'événement Vodun Days 2027 (hero, temps forts, programme), en français et en anglais.
-  Textes propres à la page Tourisme (hero hors événement, agenda culturel, séjours) : content/tourism.js.
+  Page Tourisme (/tourisme) : sections communes à tous les événements (bande de confiance, guide, galerie,
+  services, FAQ, appel final), en français et en anglais, et photos du programme officiel des Vodun Days 2027.
+  Bandeau hors événement, agenda culturel, séjours : content/tourism.js. Événements : content/tourismEvents.js.
   Les boutons d'action ouvrent WhatsApp avec un message pré-rempli (champ `message`).
   Photos : app/assets/images/vodun.
 */
@@ -25,10 +25,10 @@ import kaba from "~/assets/images/lieu-natitingou-kaba.webp";
 import mosquee from "~/assets/images/lieu-porto-novo-mosquee.webp";
 import possotome from "~/assets/images/lieu-possotome.webp";
 import tanougou from "~/assets/images/lieu-tanougou.webp";
+import { editable } from "~/lib/editable";
 
 export const vodunImages = {
   hero, stadium, drummers, stage, ceremony, masquerade, kpasse, ganvie, amazone, fresque, grandPopo, possotome, tanougou, abomey,
-  highlights: { ceremonie: ceremony, scene: stage, "ouidah-en-fete": masquerade },
   gallery: [
     { src: egungunBeach, shape: "tall", position: "center 50%" },
     { src: stadium, shape: "feature", position: "center 50%" },
@@ -40,12 +40,6 @@ export const vodunImages = {
     { src: ceremony, shape: "square", position: "center 32%" },
   ],
   services: { conciergerie: keys, "care-clean": cleaning, signature: hotel, wavigo: ganvie },
-};
-
-/** Dates du festival (heure du Bénin) : compte à rebours et statut de l'agenda. */
-export const VODUN_DATES = {
-  start: "2027-01-02T00:00:00+01:00",
-  end: "2027-01-09T23:59:59+01:00",
 };
 
 export const OFFICIAL_SITE = "https://vodundays.bj";
@@ -60,26 +54,6 @@ export const SERVICE_STYLE = {
 };
 
 const fr = {
-  meta: {
-    title: "Vodun Days 2027 · Votre séjour clé en main · Hope Multiservices",
-    description:
-      "Vodun Days 2027 à Ouidah, du 2 au 9 janvier : logement, véhicule, accueil, guide et services à domicile avec Hope Multiservices.",
-  },
-  hero: {
-    badge: "4e édition · Ouidah · du 2 au 9 janvier 2027",
-    title: "Venez vivre les Vodun Days.",
-    highlight: "Hope s'occupe du reste.",
-    text: "Logement, véhicule, guide local : réservez dès maintenant votre séjour pour vivre le festival sereinement.",
-    alt: "Zangbéto de raphia jaune au centre de l'arène des Vodun Days, tribunes pleines tout autour",
-    cta: "J'organise mon séjour",
-    whatsapp: "WhatsApp Hope",
-    countdown: { label: "Début du festival dans", days: "jours", hours: "heures", minutes: "min", seconds: "s", live: "Les Vodun Days ont commencé : bon festival !" },
-  },
-  messages: {
-    plan: "je souhaite organiser mon séjour pour les Vodun Days 2027",
-    info: "je souhaite des informations sur vos offres Vodun Days 2027",
-    program: "je souhaite organiser mon séjour pendant les Vodun Days 2027",
-  },
   trust: {
     items: [
       { icon: "Users", title: "Un interlocuteur dédié", text: "Logement, véhicule, accueil, ménage : tout passe par une seule équipe." },
@@ -92,19 +66,8 @@ const fr = {
   },
   subnav: {
     label: "Sur cette page",
-    links: { "temps-forts": "Temps forts", "reserver-guide": "Guide local", agenda: "Agenda", "offres-services": "Nos services", faq: "Avant de partir" },
+    links: { "reserver-guide": "Guide local", "offres-services": "Nos services", faq: "Avant de partir" },
     cta: "Réserver un guide",
-  },
-  highlights: {
-    eyebrow: "Immersion et célébrations",
-    title: "Les temps forts",
-    highlight: "des Vodun Days.",
-    link: "Voir le programme officiel sur vodundays.bj",
-    items: [
-      { id: "ceremonie", tag: "Cérémonie sacrée", title: "La grande cérémonie Vodun", text: "Un moment solennel, en présence de hauts dignitaires et des gardiens des traditions.", place: "Ouidah sacré", icon: "Landmark", alt: "Danseuse Vodun en tenue bleu ciel bordée de rose, parée de perles", position: "center 30%" },
-      { id: "scene", tag: "Spectacles et musique", title: "La scène artistique", text: "Chaque soir à l'Arène, du Vodun Sunset d'ouverture à l'Apothéose de clôture, et des percussions traditionnelles sur les places.", place: "L'Arène, chaque soir", icon: "Music", alt: "Artiste sur scène, turban orange et tenue brodée noire, micro à la main", position: "center 22%" },
-      { id: "ouidah-en-fete", tag: "Traditions vivantes", title: "Ouidah en fête", text: "Places historiques animées, sorties des couvents, Zangbétos protecteurs et Egungun ancestraux.", place: "Cœur historique", icon: "Drum", alt: "Egungun géant, grande cape brune et rouge, dansant devant le public", position: "center 40%" },
-    ],
   },
   guide: {
     eyebrow: "Guide local",
@@ -167,26 +130,6 @@ const fr = {
 };
 
 const en = {
-  meta: {
-    title: "Vodun Days 2027 · Your stay, taken care of · Hope Multiservices",
-    description:
-      "Vodun Days 2027 in Ouidah, 2–9 January: accommodation, vehicle, welcome, guide and home services with Hope Multiservices.",
-  },
-  hero: {
-    badge: "4th edition · Ouidah · 2–9 January 2027",
-    title: "Come and live Vodun Days.",
-    highlight: "Hope takes care of the rest.",
-    text: "Home, vehicle, local guide: book your stay now and enjoy the festival with peace of mind.",
-    alt: "Yellow raffia Zangbeto in the centre of the Vodun Days arena, packed stands all around",
-    cta: "Plan my stay",
-    whatsapp: "WhatsApp Hope",
-    countdown: { label: "Festival starts in", days: "days", hours: "hours", minutes: "min", seconds: "s", live: "Vodun Days have begun: enjoy the festival!" },
-  },
-  messages: {
-    plan: "I would like to plan my stay for Vodun Days 2027",
-    info: "I would like some information about your Vodun Days 2027 offers",
-    program: "I would like to plan my stay during Vodun Days 2027",
-  },
   trust: {
     items: [
       { icon: "Users", title: "One dedicated contact", text: "Home, vehicle, welcome, cleaning: one team handles everything." },
@@ -199,19 +142,8 @@ const en = {
   },
   subnav: {
     label: "On this page",
-    links: { "temps-forts": "Highlights", "reserver-guide": "Local guide", agenda: "Dates", "offres-services": "Our services", faq: "Before you go" },
+    links: { "reserver-guide": "Local guide", "offres-services": "Our services", faq: "Before you go" },
     cta: "Book a guide",
-  },
-  highlights: {
-    eyebrow: "Immersion and celebrations",
-    title: "The highlights",
-    highlight: "of Vodun Days.",
-    link: "See the official programme on vodundays.bj",
-    items: [
-      { id: "ceremonie", tag: "Sacred ceremony", title: "The great Vodun ceremony", text: "A solemn moment, attended by high dignitaries and the keepers of tradition.", place: "Sacred Ouidah", icon: "Landmark", alt: "Vodun dancer in sky-blue dress trimmed with pink, adorned with beads", position: "center 30%" },
-      { id: "scene", tag: "Shows and music", title: "The arts stage", text: "Every evening at the Arena, from the opening Vodun Sunset to the closing Apotheosis, plus traditional drumming in the squares.", place: "The Arena, every evening", icon: "Music", alt: "Artist on stage in an orange turban and black embroidered outfit, holding a microphone", position: "center 22%" },
-      { id: "ouidah-en-fete", tag: "Living traditions", title: "Ouidah celebrates", text: "Lively historic squares, convent processions, protective Zangbetos and ancestral Egungun.", place: "Historic centre", icon: "Drum", alt: "Giant Egungun in a large brown and red cape, dancing in front of the crowd", position: "center 40%" },
-    ],
   },
   guide: {
     eyebrow: "Local guide",
@@ -273,4 +205,4 @@ const en = {
   },
 };
 
-export const vodunDaysContent = { fr, en };
+export const vodunDaysContent = editable("tourisme-sections", { fr, en });

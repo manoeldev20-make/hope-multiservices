@@ -122,10 +122,73 @@
 /* Bande tissée : losanges et rayures latérite / or / indigo / vert */
 @utility vd-weave {
   background-image:
-    linear-gradient(135deg, transparent 37%, rgba(10, 27, 68, 0.9) 37% 63%, transparent 63%),
-    linear-gradient(45deg, transparent 37%, rgba(10, 27, 68, 0.9) 37% 63%, transparent 63%),
-    repeating-linear-gradient(90deg, #c8402b 0 18px, #c9a227 18px 24px, #0b7a4b 24px 30px, #c9a227 30px 36px);
+    linear-gradient(135deg, transparent 37%, color-mix(in srgb, var(--color-vd-night) 90%, transparent) 37% 63%, transparent 63%),
+    linear-gradient(45deg, transparent 37%, color-mix(in srgb, var(--color-vd-night) 90%, transparent) 37% 63%, transparent 63%),
+    repeating-linear-gradient(90deg, var(--color-vd-laterite) 0 18px, var(--color-vd-gold) 18px 24px, var(--color-vd-palm) 24px 30px, var(--color-vd-gold) 30px 36px);
   background-size: 18px 18px, 18px 18px, 36px 100%;
+}
+
+/*
+  Ambiances de la page Tourisme, choisies par événement dans le tableau de bord (vodun : les couleurs ci-dessus).
+  Mêmes composants et mêmes motifs, autres couleurs ; contrastes vérifiés (4,5:1 au moins pour les textes).
+*/
+[data-ambiance="ocean"] {
+  /* Plages, été, fêtes de la côte */
+  --color-vd-night: #06303f;
+  --color-vd-indigo: #0f5a73;
+  --color-vd-laterite: #0b6e7f;
+  --color-vd-laterite-dark: #084f5c;
+  --color-vd-gold: #e0a63a;
+  --color-vd-gold-light: #ffd479;
+  --color-vd-palm: #1a7458;
+  --color-vd-kaolin: #f3f8f8;
+  --color-vd-sand: #d9e8e9;
+}
+[data-ambiance="savane"] {
+  /* Nature, Nord, fêtes des récoltes */
+  --color-vd-night: #24300f;
+  --color-vd-indigo: #4a5f1f;
+  --color-vd-laterite: #a34a17;
+  --color-vd-laterite-dark: #7b3610;
+  --color-vd-gold: #d09a2a;
+  --color-vd-gold-light: #f6cd6b;
+  --color-vd-palm: #47702a;
+  --color-vd-kaolin: #f9f6ec;
+  --color-vd-sand: #eae2cb;
+}
+[data-ambiance="scene"] {
+  /* Concerts et festivals */
+  --color-vd-night: #1d1136;
+  --color-vd-indigo: #4a2592;
+  --color-vd-laterite: #b8245f;
+  --color-vd-laterite-dark: #8c1947;
+  --color-vd-gold: #e2a32f;
+  --color-vd-gold-light: #ffd27a;
+  --color-vd-palm: #1b7466;
+  --color-vd-kaolin: #f8f5fb;
+  --color-vd-sand: #e7def1;
+}
+
+/* Fenêtre d'annonce (components/popup) : arrivée douce, sans animation si le visiteur le demande */
+.popup::backdrop {
+  background: rgba(4, 12, 32, 0.62);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .popup[open],
+  .popup[open]::backdrop {
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  @starting-style {
+    .popup[open] {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .popup[open]::backdrop {
+      opacity: 0;
+    }
+  }
 }
 
 /*

@@ -1,40 +1,43 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, CalendarDays, Check, Clock, Compass, MapPin, Music, Sparkles, Sun } from "lucide-react";
 import { Link } from "react-router";
 
 import wavigoLogo from "~/assets/brand/wavigo-logo.png";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
+import { Img } from "~/components/ui/Img";
 import { iconFor } from "~/components/ui/icons";
 import { FaqList, scrollToId } from "~/components/ui/Page";
 import { fcfaWithEuro } from "~/config/pricing";
 import { site } from "~/config/site";
-import { BUILD_TIME, eventsInOrder, eventStatus, featuredEvent, season } from "~/config/tourism";
+import { BUILD_TIME, eventEnd, eventsInOrder, eventStart, eventStatus, tourismView, visibleSections } from "~/config/tourism";
 import { tourismContent } from "~/content/tourism";
 import { ARENA_PHOTOS, formatHours, programLabels, PROGRAM_DAYS, VIP_SHOP } from "~/content/vodunProgram";
-import { OFFICIAL_SITE, SERVICE_STYLE, VODUN_DATES, vodunDaysContent, vodunImages, WAVIGO_VODUN } from "~/content/vodunDays";
-import { useContent } from "~/hooks/useContent";
+import { OFFICIAL_SITE, SERVICE_STYLE, vodunDaysContent, vodunImages, WAVIGO_VODUN } from "~/content/vodunDays";
+import { tr, useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
 import { cx } from "~/lib/cx";
 import { greeting } from "~/lib/forms";
 import { localePath, whatsappUrl } from "~/lib/links";
 
 /*
-  Page Tourisme (/tourisme), anciennement « Vodun Days 2027 ».
-  Habillage selon la date (config/tourism.js) : un événement à la une (aujourd'hui les Vodun Days,
-  avec hero, temps forts et programme), sinon le hero « Vacances d'été » ou « Le Bénin toute l'année ».
-  Puis, toute l'année : agenda culturel, séjours hors festivals, découvrir le Bénin, guide, services, FAQ.
+  Page Tourisme (/tourisme), gérée depuis le tableau de bord (Contenus, Tourisme).
+  Habillage selon la date et les réglages (config/tourism.js) : un événement à la une, avec son bandeau, ses couleurs,
+  ses temps forts et son programme, sinon le bandeau « Vacances d'été » ou « Le Bénin toute l'année ».
+  Puis les sections communes, dans l'ordre choisi : agenda culturel, séjours, guide, galerie, services, FAQ, appel final.
   Composants du site (cartes arrondies, boutons pilule, filets dorés), dans un univers traditionnel et local :
-  indigo nuit, latérite, or, vert palme, fond kaolin, filigrane géométrique et bande tissée
-  (couleurs vd-* et motifs vd-pattern / vd-weave dans app.css).
+  couleurs vd-*, ambiances (data-ambiance) et motifs vd-pattern / vd-weave dans app.css.
 */
 
 const fadeUp = (ms) => ({ style: { animationDelay: `${ms}ms` } });
 
-/** Date du jour : celle de la construction au pré-rendu, puis celle du navigateur (pas de décalage à l'hydratation). */
-function useNow() {
-  const [now, setNow] = useState(BUILD_TIME);
-  useEffect(() => setNow(Date.now()), []);
-  return now;
+/**
+ * Date du jour et aperçu demandé (?apercu=…) : au pré-rendu, la date de construction,
+ * puis celle du navigateur (pas de décalage à l'hydratation).
+ */
+function useMoment() {
+  const [moment, setMoment] = useState({ now: BUILD_TIME, preview: null });
+  useEffect(() => setMoment({ now: Date.now(), preview: new URLSearchParams(window.location.search).get("apercu") }), []);
+  return moment;
 }
 
 /** Lien WhatsApp avec message pré-rempli, dans la langue de la page. */
@@ -125,64 +128,102 @@ function VdSection({ id, labelledBy, tone = "kaolin", className, children }) {
   );
 }
 
+/** Période d'un événement : le texte de l'équipe, sinon ses dates. */
+function periodOf(event, locale) {
+  const text = tr(event.period, locale);
+  if (text || !event.start) return text;
+  const format = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { timeZone: "Africa/Porto-Novo", day: "numeric", month: "long", year: "numeric" });
+  return format.formatRange(eventStart(event), eventEnd(event));
+}
+
+/** Temps forts et programme : affichés s'ils sont remplis pour l'événement à la une. */
+const hasHighlights = (event) => Boolean(event?.highlights?.items?.length);
+const hasProgram = (event) => Boolean(event?.program?.official || event?.program?.days?.length);
+
 export default function TourismPage() {
   const c = useContent(vodunDaysContent);
   const t = useContent(tourismContent);
-  const now = useNow();
-  const featured = featuredEvent(now);
-  return (
-    <div>
-      <Hero c={c} t={t} featured={featured} seasonKey={season(now)} />
-      <Subnav c={c.subnav} t={t.subnav} featured={featured} />
-      {featured?.module === "vodun" && (
-        <>
-          <Highlights c={c.highlights} />
-          <Agenda c={c} />
-        </>
-      )}
-      <EventCalendar t={t} now={now} />
-      <Stays t={t} />
-      <GuideBanner c={c.guide} />
-      <Gallery c={c.gallery} />
-      <Offers c={c.offers} />
+  const { now, preview } = useMoment();
+  const { event, season } = tourismView(now, preview);
+  const sections = {
+    highlights: hasHighlights(event) && <Highlights event={event} t={t.highlights} />,
+    program: hasProgram(event) && (event.program.official && !event.program.days?.length ? <OfficialProgram event={event} /> : <EventProgram event={event} t={t} now={now} />),
+    calendar: <EventCalendar t={t} now={now} featured={event} />,
+    stays: <Stays t={t} />,
+    guide: <GuideBanner c={c.guide} />,
+    gallery: <Gallery c={c.gallery} event={event} />,
+    offers: <Offers c={c.offers} event={event} />,
+    faq: (
       <VdSection id="faq" labelledBy="vd-faq-title" tone="white">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
           <VdHeading id="vd-faq-title" align="left" eyebrow={c.faq.eyebrow} title={c.faq.title} highlight={c.faq.highlight} text={c.faq.text} />
           <FaqList items={c.faq.items} />
         </div>
       </VdSection>
-      <FinalCta c={c} t={t} />
+    ),
+    cta: <FinalCta c={c} t={t} />,
+  };
+  const shown = visibleSections().filter((id) => sections[id]);
+  return (
+    <div data-ambiance={event?.ambiance}>
+      <Hero c={c} t={t} event={event} season={season} />
+      <Subnav c={c.subnav} t={t.subnav} shown={shown} />
+      {shown.map((id) => (
+        <Fragment key={id}>{sections[id]}</Fragment>
+      ))}
     </div>
   );
 }
 
 /* ───────────── 1. Bandeau ───────────── */
 
-function Hero({ c, t, featured, seasonKey }) {
+const SEASON_PHOTOS = { year: vodunImages.ganvie, summer: vodunImages.grandPopo };
+
+/** Textes du bandeau : ceux de l'événement à la une (à défaut, son nom, son texte et sa photo), sinon ceux de la saison. */
+function heroContent({ t, event, season, locale }) {
+  const { cta, whatsapp } = t.heroes;
+  if (!event) {
+    return { ...t.heroes[season], cta, whatsapp, image: SEASON_PHOTOS[season], slot: `bandeau-${season}`, plan: season === "summer" ? t.stays.summer.message : t.messages.plan, info: t.messages.info };
+  }
+  const h = event.hero ?? {};
+  const text = (key, fallback) => tr(h[key], locale) || fallback;
+  const name = tr(event.name, locale);
+  return {
+    badge: `${t.heroes.featured} · ${text("badge", [tr(event.place, locale), periodOf(event, locale)].filter(Boolean).join(" · "))}`,
+    title: text("title", name),
+    highlight: text("highlight", t.heroes.year.highlight),
+    text: text("text", tr(event.text, locale)),
+    alt: text("alt", name),
+    cta: text("cta", cta),
+    whatsapp,
+    image: h.image || event.image || SEASON_PHOTOS[season],
+    plan: text("message", t.messages.event(name)),
+    info: t.messages.eventInfo(name),
+  };
+}
+
+function Hero({ c, t, event, season }) {
   const wa = useWa();
-  // Événement à la une : textes et photo de l'événement ; sinon hero de saison
-  const event = featured?.module === "vodun";
-  const h = event ? c.hero : { ...t.heroes[seasonKey], cta: t.heroes.cta, whatsapp: t.heroes.whatsapp };
-  const image = event ? vodunImages.hero : seasonKey === "summer" ? vodunImages.grandPopo : vodunImages.ganvie;
-  const plan = event ? c.messages.plan : seasonKey === "summer" ? t.stays.summer.message : t.messages.plan;
-  const info = event ? c.messages.info : t.messages.info;
+  const locale = useLocale();
+  const h = heroContent({ t, event, season, locale });
+  const BadgeIcon = event ? Sparkles : season === "summer" ? Sun : MapPin;
   return (
     <section aria-labelledby="vodun-title" className="px-1 pt-1">
       <div className="relative isolate overflow-hidden rounded-[28px] bg-vd-night xl:rounded-[34px]">
-        <img
-          key={image}
-          src={image}
+        <Img
+          key={h.image}
+          src={h.image}
+          slot={h.slot}
           alt={h.alt}
           fetchPriority="high"
-          style={{ objectPosition: event ? "center 55%" : "center 50%" }}
           className="absolute inset-0 -z-20 size-full object-cover motion-safe:animate-hero-zoom"
         />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-vd-night via-vd-night/55 to-vd-night/30" />
 
         <div className="flex min-h-[640px] flex-col items-center justify-center px-6 pt-16 pb-14 text-center text-white sm:px-10 lg:min-h-[min(88vh,820px)]">
           <p {...fadeUp(100)} className="inline-flex items-center gap-2 rounded-full bg-vd-gold px-4 py-1.5 text-sm font-bold text-vd-night motion-safe:animate-fade-up">
-            {event ? <Sparkles className="size-4" aria-hidden="true" /> : seasonKey === "summer" ? <Sun className="size-4" aria-hidden="true" /> : <MapPin className="size-4" aria-hidden="true" />}
-            {event ? `${t.heroes.featured} · ${h.badge}` : h.badge}
+            <BadgeIcon className="size-4" aria-hidden="true" />
+            {h.badge}
           </p>
           <h1
             id="vodun-title"
@@ -196,14 +237,14 @@ function Hero({ c, t, featured, seasonKey }) {
             {h.text}
           </p>
           <div {...fadeUp(320)} className="mt-9 flex w-full flex-col gap-3 motion-safe:animate-fade-up sm:w-auto sm:flex-row sm:gap-4">
-            <Pill href={wa(plan)} variant="gold" external data-track="whatsapp_click" data-service="tourisme">
+            <Pill href={wa(h.plan)} variant="gold" external data-track="whatsapp_click" data-service="tourisme">
               {h.cta}
             </Pill>
-            <Pill href={wa(info)} variant="glass" icon={WhatsAppIcon} arrow={false} data-track="whatsapp_click">
+            <Pill href={wa(h.info)} variant="glass" icon={WhatsAppIcon} arrow={false} data-track="whatsapp_click">
               {h.whatsapp}
             </Pill>
           </div>
-          {event && <Countdown c={c.hero.countdown} />}
+          {event?.start && event.hero?.countdown !== false && <Countdown event={event} c={t.heroes.countdown} />}
         </div>
         <span aria-hidden="true" className="vd-weave absolute inset-x-0 bottom-0 h-2.5" />
       </div>
@@ -242,7 +283,8 @@ function Hero({ c, t, featured, seasonKey }) {
 }
 
 /* Compte à rebours (calculé dans le navigateur, heure du Bénin) */
-function Countdown({ c }) {
+function Countdown({ event, c }) {
+  const locale = useLocale();
   const [now, setNow] = useState(null);
   useEffect(() => {
     setNow(Date.now());
@@ -250,12 +292,12 @@ function Countdown({ c }) {
     return () => clearInterval(id);
   }, []);
   if (now === null) return <div className="mt-12 h-[88px]" aria-hidden="true" />;
-  const start = new Date(VODUN_DATES.start).getTime();
-  const end = new Date(VODUN_DATES.end).getTime();
-  if (now > end) return null;
+  const start = eventStart(event);
+  if (now > eventEnd(event)) return null;
   if (now >= start) {
-    return <p className="mt-12 rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-vd-gold-light ring-1 ring-white/20">{c.live}</p>;
+    return <p className="mt-12 rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-vd-gold-light ring-1 ring-white/20">{tr(event.hero?.live, locale) || c.live}</p>;
   }
+  const label = tr(event.hero?.countdownLabel, locale) || c.label;
   const s = Math.floor((start - now) / 1000);
   const parts = [
     [Math.floor(s / 86400), c.days],
@@ -264,8 +306,8 @@ function Countdown({ c }) {
     [s % 60, c.seconds],
   ];
   return (
-    <div className="mt-12" role="timer" aria-label={`${c.label} ${parts[0][0]} ${c.days}`}>
-      <p className="text-xs font-semibold tracking-[0.2em] text-white/70 uppercase">{c.label}</p>
+    <div className="mt-12" role="timer" aria-label={`${label} ${parts[0][0]} ${c.days}`}>
+      <p className="text-xs font-semibold tracking-[0.2em] text-white/70 uppercase">{label}</p>
       <ul className="mt-3 flex justify-center gap-2 sm:gap-3">
         {parts.map(([value, label]) => (
           <li key={label} className="w-16 rounded-2xl bg-white/10 py-2.5 ring-1 ring-white/20 backdrop-blur-md sm:w-20">
@@ -280,14 +322,17 @@ function Countdown({ c }) {
 
 /* ───────────── Sous-navigation collante ───────────── */
 
-function Subnav({ c, t, featured }) {
+function Subnav({ c, t, shown }) {
   const locale = useLocale();
-  const links = [
-    ...(featured ? [["temps-forts", t.featured]] : []),
-    ["agenda-culturel", t.agenda],
-    ["sejours", t.stays],
-    ...Object.entries(c.links).filter(([id]) => id !== "temps-forts" && id !== "agenda"),
-  ];
+  const LINKS = {
+    highlights: ["temps-forts", t.featured],
+    calendar: ["agenda-culturel", t.agenda],
+    stays: ["sejours", t.stays],
+    guide: ["reserver-guide", c.links["reserver-guide"]],
+    offers: ["offres-services", c.links["offres-services"]],
+    faq: ["faq", c.links.faq],
+  };
+  const links = shown.map((id) => LINKS[id]).filter(Boolean);
   return (
     <nav aria-label={c.label} className="sticky top-[72px] z-30 px-1 pt-1">
       <div className="flex items-center gap-3 rounded-2xl bg-vd-night px-3 py-2 shadow-[0_12px_32px_-16px_rgba(10,27,68,0.5)] sm:px-5">
@@ -321,37 +366,53 @@ function Subnav({ c, t, featured }) {
 
 /* ───────────── 2. Temps forts ───────────── */
 
-function Highlights({ c }) {
+const COLUMNS = { 1: "mx-auto max-w-xl", 2: "md:grid-cols-2", 4: "sm:grid-cols-2 lg:grid-cols-4" };
+
+function Highlights({ event, t }) {
+  const locale = useLocale();
+  const { items, ...texts } = event.highlights;
+  const text = (key) => tr(texts[key], locale) || t[key];
   return (
     <VdSection id="temps-forts" labelledBy="vd-highlights-title">
-      <VdHeading id="vd-highlights-title" eyebrow={c.eyebrow} title={c.title} highlight={c.highlight} />
-      <ul className="mt-14 grid gap-5 md:grid-cols-3 md:gap-6">
-        {c.items.map((item) => {
+      <VdHeading id="vd-highlights-title" eyebrow={text("eyebrow")} title={text("title")} highlight={text("highlight")} />
+      <ul className={cx("mt-14 grid gap-5 md:gap-6", COLUMNS[items.length] ?? "md:grid-cols-3")}>
+        {items.map((item, i) => {
           const Icon = iconFor(item.icon);
+          const title = tr(item.title, locale);
+          const tag = tr(item.tag, locale);
+          const place = tr(item.place, locale);
           return (
-            <li key={item.id} className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_48px_-32px_rgba(10,27,68,0.35)] ring-1 ring-vd-sand transition duration-300 hover:-translate-y-1.5">
+            <li key={i} className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_48px_-32px_rgba(10,27,68,0.35)] ring-1 ring-vd-sand transition duration-300 hover:-translate-y-1.5">
               <div className="relative h-64 overflow-hidden">
-                <img src={vodunImages.highlights[item.id]} alt={item.alt} loading="lazy" style={{ objectPosition: item.position }} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <span className="absolute top-3 left-3 rounded-full bg-vd-night/85 px-3 py-1 text-xs font-semibold text-vd-gold-light backdrop-blur-md">{item.tag}</span>
+                {item.image ? (
+                  <Img src={item.image} alt={tr(item.alt, locale) || title} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                ) : (
+                  <EventPlaceholder icon={item.icon} />
+                )}
+                {tag && <span className="absolute top-3 left-3 rounded-full bg-vd-night/85 px-3 py-1 text-xs font-semibold text-vd-gold-light backdrop-blur-md">{tag}</span>}
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-xl font-bold tracking-[-0.015em] text-vd-night">{item.title}</h3>
-                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{item.text}</p>
-                <p className="mt-5 flex items-center gap-2 border-t border-vd-sand pt-4 text-xs font-semibold text-vd-laterite">
-                  <Icon className="size-4" aria-hidden="true" />
-                  {item.place}
-                </p>
+                <h3 className="text-xl font-bold tracking-[-0.015em] text-vd-night">{title}</h3>
+                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{tr(item.text, locale)}</p>
+                {place && (
+                  <p className="mt-5 flex items-center gap-2 border-t border-vd-sand pt-4 text-xs font-semibold text-vd-laterite">
+                    <Icon className="size-4" aria-hidden="true" />
+                    {place}
+                  </p>
+                )}
               </div>
             </li>
           );
         })}
       </ul>
-      <p className="mt-10 text-center">
-        <a href={OFFICIAL_SITE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-vd-night/25 pb-1 font-semibold text-vd-night transition-colors hover:text-vd-laterite">
-          {c.link}
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
-      </p>
+      {event.source && (
+        <p className="mt-10 text-center">
+          <a href={event.source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-vd-night/25 pb-1 font-semibold text-vd-night transition-colors hover:text-vd-laterite">
+            {text("link")}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </p>
+      )}
     </VdSection>
   );
 }
@@ -377,22 +438,22 @@ function EventPlaceholder({ icon }) {
   );
 }
 
-function EventCalendar({ t, now }) {
+function EventCalendar({ t, now, featured }) {
   const wa = useWa();
+  const locale = useLocale();
   const k = t.calendar;
   return (
     <VdSection id="agenda-culturel" labelledBy="vd-calendar-title" tone="white">
       <VdHeading id="vd-calendar-title" eyebrow={k.eyebrow} title={k.title} highlight={k.highlight} text={k.text} />
       <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {eventsInOrder(now).map((e) => {
-          const ev = t.events[e.id];
+          const name = tr(e.name, locale);
           const status = eventStatus(e, now);
-          const featuredNow = e.module && featuredEvent(now)?.id === e.id;
           return (
             <li key={e.id} className="group flex flex-col overflow-hidden rounded-3xl bg-vd-kaolin ring-1 ring-vd-sand transition duration-300 hover:-translate-y-1 hover:ring-vd-gold">
               <div className="relative h-40 overflow-hidden">
                 {e.image ? (
-                  <img src={vodunImages[e.image]} alt="" loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Img src={e.image} alt="" loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 ) : (
                   <EventPlaceholder icon={e.icon} />
                 )}
@@ -400,18 +461,18 @@ function EventCalendar({ t, now }) {
                 <span className={cx("absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold", STATUS_STYLE[status])}>{k.status[status]}</span>
                 <span className="absolute bottom-3 left-4 flex items-center gap-1.5 text-sm font-semibold text-white">
                   <CalendarDays className="size-4 text-vd-gold-light" aria-hidden="true" />
-                  {ev.period}
+                  {periodOf(e, locale)}
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-lg leading-snug font-bold text-vd-night">{ev.name}</h3>
+                <h3 className="text-lg leading-snug font-bold text-vd-night">{name}</h3>
                 <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-vd-laterite">
                   <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
-                  {ev.place}
+                  {tr(e.place, locale)}
                 </p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/75">{ev.text}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/75">{tr(e.text, locale)}</p>
                 <div className="mt-5 grid gap-2">
-                  {featuredNow && (
+                  {featured === e && hasProgram(e) && (
                     <button
                       type="button"
                       onClick={() => scrollToId("agenda")}
@@ -422,7 +483,7 @@ function EventCalendar({ t, now }) {
                     </button>
                   )}
                   <a
-                    href={wa(t.messages.event(ev.name))}
+                    href={wa(t.messages.event(name))}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-track="whatsapp_click"
@@ -461,7 +522,7 @@ function Stays({ t }) {
         {k.items.map((item) => (
           <li key={item.id} className="group grid overflow-hidden rounded-3xl bg-white shadow-[0_24px_48px_-32px_rgba(10,27,68,0.35)] ring-1 ring-vd-sand sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <div className="relative h-48 overflow-hidden sm:h-full sm:min-h-64">
-              <img src={vodunImages[item.image]} alt={item.alt} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Img src={vodunImages[item.image]} slot={`sejour-${item.id}`} alt={item.alt} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <span className="absolute top-3 left-3 rounded-full bg-vd-night/85 px-3 py-1 text-xs font-bold text-vd-gold-light backdrop-blur-md">{item.badge}</span>
             </div>
             <div className="flex flex-col p-6">
@@ -538,7 +599,7 @@ function GuideBanner({ c }) {
           </Pill>
         </div>
         <figure className="relative h-72 sm:h-96 lg:h-auto">
-          <img src={vodunImages.drummers} alt={c.alt} loading="lazy" className="size-full object-cover" />
+          <Img src={vodunImages.drummers} slot="guide" alt={c.alt} loading="lazy" className="size-full object-cover" />
           <figcaption className="absolute bottom-4 left-4 rounded-full bg-vd-night/85 px-4 py-2 text-sm font-semibold text-vd-gold-light backdrop-blur-md">
             {c.badge}
           </figcaption>
@@ -552,14 +613,19 @@ function GuideBanner({ c }) {
 
 const SHAPES = { tall: "row-span-2", feature: "col-span-2 row-span-2", square: "" };
 
-function Gallery({ c }) {
+/** Photos de l'événement à la une (la première en grand), sinon celles de la page. */
+function Gallery({ c, event }) {
+  const locale = useLocale();
+  const photos = event?.gallery?.length
+    ? event.gallery.map((src, i) => ({ src, shape: i ? "square" : "feature", alt: tr(event.name, locale) }))
+    : vodunImages.gallery.map((img, i) => ({ ...img, slot: `galerie-${i + 1}`, alt: c.alts[i] }));
   return (
     <VdSection labelledBy="vd-gallery-title">
       <VdHeading id="vd-gallery-title" eyebrow={c.eyebrow} title={c.title} highlight={c.highlight} />
       <ul className="mt-14 grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[180px] sm:gap-4 lg:grid-cols-4 [grid-auto-flow:dense]">
-        {vodunImages.gallery.map((img, i) => (
+        {photos.map((img, i) => (
           <li key={i} className={cx("overflow-hidden rounded-3xl", SHAPES[img.shape])}>
-            <img src={img.src} alt={c.alts[i]} loading="lazy" style={{ objectPosition: img.position }} className="size-full object-cover transition-transform duration-700 hover:scale-105" />
+            <Img src={img.src} slot={img.slot} alt={img.alt} loading="lazy" style={{ objectPosition: img.position }} className="size-full object-cover transition-transform duration-700 hover:scale-105" />
           </li>
         ))}
       </ul>
@@ -567,11 +633,11 @@ function Gallery({ c }) {
   );
 }
 
-/* ───────────── 6. Agenda : programme officiel jour par jour ───────────── */
+/* ───────────── 6. Programme officiel des Vodun Days 2027 (content/vodunProgram.js) ───────────── */
 
 const SLOT_STYLE = "rounded-lg px-1 py-1.5 text-center text-[12px] font-semibold whitespace-nowrap tabular-nums sm:px-2 sm:text-[13px]";
 
-function Agenda({ c }) {
+function OfficialProgram({ event }) {
   const wa = useWa();
   const locale = useLocale();
   const p = useContent(programLabels);
@@ -579,7 +645,7 @@ function Agenda({ c }) {
   // Pendant le festival, le jour du jour est sélectionné d'office
   useEffect(() => {
     const now = Date.now();
-    if (now >= new Date(VODUN_DATES.start).getTime() && now <= new Date(VODUN_DATES.end).getTime()) {
+    if (now >= eventStart(event) && now <= eventEnd(event)) {
       const today = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Porto-Novo" })).getDate();
       if (PROGRAM_DAYS.some((d) => d.day === today)) setDay(today);
     }
@@ -623,7 +689,7 @@ function Agenda({ c }) {
         {/* Spectacle du soir à l'Arène */}
         <article className="flex flex-col overflow-hidden rounded-3xl bg-vd-night text-white shadow-[0_32px_64px_-32px_rgba(10,27,68,0.6)]">
           <div className="relative h-44 sm:h-52 lg:h-auto lg:min-h-52 lg:flex-1">
-            <img
+            <Img
               key={current.day}
               src={vodunImages[photo.key]}
               alt=""
@@ -710,7 +776,7 @@ function Agenda({ c }) {
             <Pill to={localePath(`/tourisme/reserver-un-guide?date=2027-01-${String(current.day).padStart(2, "0")}`, locale)} variant="night" data-track="guide_click">
               {p.guideCta}
             </Pill>
-            <Pill href={wa(c.messages.program)} variant="outline" external data-track="whatsapp_click">
+            <Pill href={wa(tr(event.hero.message, locale))} variant="outline" external data-track="whatsapp_click">
               {p.staysCta}
             </Pill>
           </div>
@@ -727,6 +793,81 @@ function Agenda({ c }) {
   );
 }
 
+/* ───────────── Programme d'un événement, saisi dans le tableau de bord ───────────── */
+
+const dayFormat = (date, locale, options) => new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { timeZone: "UTC", ...options }).format(new Date(`${date}T00:00:00Z`));
+
+function EventProgram({ event, t, now }) {
+  const wa = useWa();
+  const locale = useLocale();
+  const { days, ...texts } = event.program;
+  const text = (key) => tr(texts[key], locale) || t.program[key];
+  const today = new Date(now + 3600000).toISOString().slice(0, 10); // jour en cours, heure du Bénin
+  const [chosen, setChosen] = useState(null);
+  const day = days.find((d) => d.date === chosen) ?? days.find((d) => d.date === today) ?? days[0];
+  return (
+    <VdSection id="agenda" labelledBy="vd-agenda-title" tone="white">
+      <VdHeading id="vd-agenda-title" eyebrow={text("eyebrow")} title={text("title")} highlight={text("highlight")} text={tr(texts.text, locale)} />
+      {days.length > 1 && (
+        <div role="tablist" aria-label={text("title")} className="mt-12 -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
+          {days.map((d) => {
+            const selected = d === day;
+            return (
+              <button
+                key={d.date}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls="vd-day-panel"
+                onClick={() => setChosen(d.date)}
+                className={cx(
+                  "flex min-w-[4.25rem] shrink-0 flex-col items-center rounded-2xl px-3 py-2.5 transition",
+                  selected ? "bg-vd-night text-white ring-2 ring-vd-gold" : "bg-vd-kaolin text-vd-night ring-1 ring-vd-sand hover:ring-vd-gold",
+                )}
+              >
+                <span className={cx("text-[11px] font-semibold uppercase", selected ? "text-vd-gold-light" : "text-vd-laterite")}>{dayFormat(d.date, locale, { weekday: "short" })}</span>
+                <span className="text-xl leading-tight font-bold">{dayFormat(d.date, locale, { day: "numeric" })}</span>
+                <span className={cx("text-[11px]", selected ? "text-white/70" : "text-muted")}>{dayFormat(d.date, locale, { month: "short" })}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div id="vd-day-panel" role={days.length > 1 ? "tabpanel" : undefined} className="mx-auto mt-8 max-w-3xl rounded-3xl bg-vd-kaolin p-5 ring-1 ring-vd-sand sm:p-7">
+        <h3 className="text-lg font-bold text-vd-night first-letter:uppercase">{dayFormat(day.date, locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</h3>
+        <ul className="mt-4 grid gap-3">
+          {day.items.map((item, i) => (
+            <li key={i} className="grid gap-2 rounded-2xl bg-white p-4 ring-1 ring-vd-sand sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
+              <p className="flex items-center gap-2 self-start text-sm font-bold text-vd-laterite">
+                <Clock className="size-4 shrink-0" aria-hidden="true" />
+                {item.time}
+              </p>
+              <div className="min-w-0">
+                <p className="font-bold text-vd-night">{tr(item.title, locale)}</p>
+                {tr(item.place, locale) && (
+                  <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
+                    <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                    {tr(item.place, locale)}
+                  </p>
+                )}
+                {tr(item.text, locale) && <p className="mt-1.5 text-sm leading-relaxed text-ink/75">{tr(item.text, locale)}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <Pill to={localePath(`/tourisme/reserver-un-guide?date=${day.date}`, locale)} variant="night" data-track="guide_click">
+            {t.program.guide}
+          </Pill>
+          <Pill href={wa(tr(event.hero?.message, locale) || t.messages.event(tr(event.name, locale)))} variant="outline" external data-track="whatsapp_click">
+            {t.program.stay}
+          </Pill>
+        </div>
+      </div>
+    </VdSection>
+  );
+}
+
 /* ───────────── 7. Offres « Hope facilite votre séjour » ───────────── */
 
 const OFFER_STYLES = {
@@ -736,7 +877,7 @@ const OFFER_STYLES = {
   wavigo: { card: "bg-[#0B2A38] text-white", badge: "bg-[#E8A33D] text-[#0B2A38]", title: "text-white", text: "text-[#C9D3D7]", check: "text-[#E8A33D]", cta: "wavigo", link: "text-[#E8A33D]" },
 };
 
-function Offers({ c }) {
+function Offers({ c, event }) {
   const wa = useWa();
   const locale = useLocale();
   return (
@@ -748,7 +889,7 @@ function Offers({ c }) {
           return (
             <li key={item.id} className={cx("flex flex-col overflow-hidden rounded-3xl shadow-[0_24px_48px_-32px_rgba(10,27,68,0.45)]", s.card)}>
               <div className="relative h-52 overflow-hidden">
-                <img src={vodunImages.services[item.id]} alt={item.alt} loading="lazy" className="size-full object-cover" />
+                <Img src={vodunImages.services[item.id]} slot={`service-${item.id}`} alt={item.alt} loading="lazy" className="size-full object-cover" />
                 <span className={cx("absolute top-4 left-4 flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold", s.badge)}>
                   {item.id === "wavigo" && <img src={wavigoLogo} alt="" className="h-4 w-auto" />}
                   {item.badge}
@@ -768,7 +909,7 @@ function Offers({ c }) {
                 <div className={cx("mt-7 flex flex-wrap items-center justify-between gap-4 border-t pt-6", item.id === "signature" || item.id === "wavigo" ? "border-white/10" : "border-vd-sand")}>
                   {item.external ? (
                     <a
-                      href={WAVIGO_VODUN}
+                      href={event?.id === "vodun-days" ? WAVIGO_VODUN : "https://wavigo-africa.com/"}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-track="wavigo_click"
@@ -808,7 +949,7 @@ function FinalCta({ c, t }) {
   return (
     <section aria-labelledby="vd-final-title" className="px-1 pt-1">
       <div className="relative isolate overflow-hidden rounded-[28px] bg-vd-night px-6 py-20 text-center text-white sm:px-12 sm:py-24 xl:rounded-[34px]">
-        <img src={vodunImages.stadium} alt="" loading="lazy" style={{ objectPosition: "50% 22%" }} className="absolute inset-0 -z-20 size-full object-cover opacity-35" />
+        <Img src={vodunImages.stadium} slot="appel-final" alt="" loading="lazy" style={{ objectPosition: "50% 22%" }} className="absolute inset-0 -z-20 size-full object-cover opacity-35" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-vd-night/70 to-vd-night" />
         <span aria-hidden="true" className="vd-weave absolute inset-x-0 top-0 h-2.5" />
         <h2 id="vd-final-title" className="mx-auto max-w-3xl text-white text-[2rem] leading-[1.1] font-bold tracking-[-0.03em] sm:text-5xl">

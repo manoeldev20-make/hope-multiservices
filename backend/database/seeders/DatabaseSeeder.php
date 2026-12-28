@@ -9,6 +9,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call([JobOpeningSeeder::class]);
+        $this->call([JobOpeningSeeder::class, TourismEventSeeder::class]);
     }
 }

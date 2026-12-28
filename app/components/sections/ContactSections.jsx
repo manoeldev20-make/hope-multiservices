@@ -7,6 +7,7 @@ import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { Consent, Field, FormError, FormSuccess, Input, Select, SubmitButton, Textarea, Trap } from "~/components/ui/Form";
 import { brands } from "~/config/brands";
 import { site } from "~/config/site";
+import { tr } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
 import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
@@ -69,7 +70,9 @@ export function ContactMain() {
 
 function ContactInfo() {
   const { t } = useTranslation();
-  const { phone, email, hours, address, whatsapp } = site.contact;
+  const locale = useLocale();
+  const { phone, email, address, whatsapp } = site.contact;
+  const hours = tr(site.contact.hours, locale);
 
   const rows = [
     {

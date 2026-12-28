@@ -1,0 +1,379 @@
+{
+ "id": "devis",
+ "name": "Demander un devis",
+ "path": "/demander-un-devis",
+ "photos": [
+  {
+   "key": "photo:/demander-un-devis:hero-care-clean-960",
+   "label": "Hope Care & Clean",
+   "file": "hero-care-clean-960"
+  },
+  {
+   "key": "photo:/demander-un-devis:log-villa-duplex-haie-vive",
+   "label": "Hope Conciergerie",
+   "file": "log-villa-duplex-haie-vive"
+  },
+  {
+   "key": "photo:/demander-un-devis:hero-signature-960",
+   "label": "Hope Signature",
+   "file": "hero-signature-960"
+  },
+  {
+   "key": "photo:/demander-un-devis:hotesses-960",
+   "label": "Hope Welcome",
+   "file": "hotesses-960"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Contenu",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.eyebrow",
+      "en": "orientation:en.quote.eyebrow"
+     },
+     "values": {
+      "fr": "Devis gratuit",
+      "en": "Free quote"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.title",
+      "en": "orientation:en.quote.title"
+     },
+     "values": {
+      "fr": "De quoi avez-vous",
+      "en": "What do you"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.highlight",
+      "en": "orientation:en.quote.highlight"
+     },
+     "values": {
+      "fr": "besoin ?",
+      "en": "need?"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "orientation:fr.quote.text",
+      "en": "orientation:en.quote.text"
+     },
+     "values": {
+      "fr": "Choisissez votre service : le bon formulaire s'ouvre, déjà pré-rempli. Réponse sous 2 h ouvrées.",
+      "en": "Choose your service: the right form opens, already filled in. Reply within 2 business hours."
+     }
+    },
+    {
+     "label": "Marque",
+     "group": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.0.brand",
+      "en": "orientation:en.quote.groups.0.brand"
+     },
+     "values": {
+      "fr": "Hope Care & Clean",
+      "en": "Hope Care & Clean"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Ménage et entretien",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.0.choices.0.title",
+      "en": "orientation:en.quote.groups.0.choices.0.title"
+     },
+     "values": {
+      "fr": "Ménage et entretien",
+      "en": "Cleaning and upkeep"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Garde d'enfants, aide à domicile",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.0.choices.1.title",
+      "en": "orientation:en.quote.groups.0.choices.1.title"
+     },
+     "values": {
+      "fr": "Garde d'enfants, aide à domicile",
+      "en": "Childcare, home help"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Cuisine à domicile",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.0.choices.2.title",
+      "en": "orientation:en.quote.groups.0.choices.2.title"
+     },
+     "values": {
+      "fr": "Cuisine à domicile",
+      "en": "Home cooking"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Bureaux, industrie, chantier",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.0.choices.3.title",
+      "en": "orientation:en.quote.groups.0.choices.3.title"
+     },
+     "values": {
+      "fr": "Bureaux, industrie, chantier",
+      "en": "Offices, industrial, building sites"
+     }
+    },
+    {
+     "label": "Marque",
+     "group": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.1.brand",
+      "en": "orientation:en.quote.groups.1.brand"
+     },
+     "values": {
+      "fr": "Hope Conciergerie",
+      "en": "Hope Conciergerie"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Logement",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.1.choices.0.title",
+      "en": "orientation:en.quote.groups.1.choices.0.title"
+     },
+     "values": {
+      "fr": "Logement",
+      "en": "Accommodation"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Véhicule, avec ou sans chauffeur",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.1.choices.1.title",
+      "en": "orientation:en.quote.groups.1.choices.1.title"
+     },
+     "values": {
+      "fr": "Véhicule, avec ou sans chauffeur",
+      "en": "Vehicle, with or without a driver"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Conciergerie et démarches",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.1.choices.2.title",
+      "en": "orientation:en.quote.groups.1.choices.2.title"
+     },
+     "values": {
+      "fr": "Conciergerie et démarches",
+      "en": "Concierge and errands"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Guide local au Bénin",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.1.choices.3.title",
+      "en": "orientation:en.quote.groups.1.choices.3.title"
+     },
+     "values": {
+      "fr": "Guide local au Bénin",
+      "en": "Local guide in Benin"
+     }
+    },
+    {
+     "label": "Marque",
+     "group": "Élément 3",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.2.brand",
+      "en": "orientation:en.quote.groups.2.brand"
+     },
+     "values": {
+      "fr": "Hope Signature · Entreprises",
+      "en": "Hope Signature · Businesses"
+     }
+    },
+    {
+     "label": "Texte 1",
+     "group": "Élément 3",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.2.alsoFor.0",
+      "en": "orientation:en.quote.groups.2.alsoFor.0"
+     },
+     "values": {
+      "fr": "entreprises",
+      "en": "entreprises"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Demande confidentielle Signature",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.2.choices.0.title",
+      "en": "orientation:en.quote.groups.2.choices.0.title"
+     },
+     "values": {
+      "fr": "Demande confidentielle Signature",
+      "en": "Confidential Signature request"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Offre entreprise",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.2.choices.1.title",
+      "en": "orientation:en.quote.groups.2.choices.1.title"
+     },
+     "values": {
+      "fr": "Offre entreprise",
+      "en": "Business offer"
+     }
+    },
+    {
+     "label": "Marque",
+     "group": "Élément 4",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.3.brand",
+      "en": "orientation:en.quote.groups.3.brand"
+     },
+     "values": {
+      "fr": "Hope Welcome · Hôtesses et accueil",
+      "en": "Hope Welcome · Hostesses and reception"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Hôtesses en entreprise",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.3.choices.0.title",
+      "en": "orientation:en.quote.groups.3.choices.0.title"
+     },
+     "values": {
+      "fr": "Hôtesses en entreprise",
+      "en": "Corporate hostesses"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Hôtesses événementielles",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.3.choices.1.title",
+      "en": "orientation:en.quote.groups.3.choices.1.title"
+     },
+     "values": {
+      "fr": "Hôtesses événementielles",
+      "en": "Event hostesses"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Points de passage, espaces publics",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.3.choices.2.title",
+      "en": "orientation:en.quote.groups.3.choices.2.title"
+     },
+     "values": {
+      "fr": "Points de passage, espaces publics",
+      "en": "Transit points, public spaces"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Personnel d'accueil et d'orientation",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.groups.3.choices.3.title",
+      "en": "orientation:en.quote.groups.3.choices.3.title"
+     },
+     "values": {
+      "fr": "Personnel d'accueil et d'orientation",
+      "en": "Reception and guidance staff"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Pirogue, activité nautique",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.wavigo.title",
+      "en": "orientation:en.quote.wavigo.title"
+     },
+     "values": {
+      "fr": "Pirogue, activité nautique",
+      "en": "Pirogues, water activities"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Pirogue, activité nautique",
+     "type": "long",
+     "keys": {
+      "fr": "orientation:fr.quote.wavigo.text",
+      "en": "orientation:en.quote.wavigo.text"
+     },
+     "values": {
+      "fr": "Sur la plateforme partenaire Wavigo ↗",
+      "en": "On our partner platform Wavigo ↗"
+     }
+    },
+    {
+     "label": "Autre demande",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.quote.other",
+      "en": "orientation:en.quote.other"
+     },
+     "values": {
+      "fr": "Un autre besoin ?",
+      "en": "Something else?"
+     }
+    },
+    {
+     "label": "Message WhatsApp pré-rempli",
+     "type": "long",
+     "keys": {
+      "fr": "orientation:fr.quote.whatsappMessage",
+      "en": "orientation:en.quote.whatsappMessage"
+     },
+     "values": {
+      "fr": "je souhaite un devis.",
+      "en": "I would like a quote."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -6,6 +6,7 @@
 */
 import team from "~/assets/images/why-team.webp";
 import training from "~/assets/images/why-training.webp";
+import { editable } from "~/lib/editable";
 
 export const careersImages = { hero: team, training };
 
@@ -320,4 +321,4 @@ const en = {
   whatsappMessage: "I have a question about recruitment at Hope Multiservices.",
 };
 
-export const careers = { fr, en };
+export const careers = editable("recrutement", { fr, en });

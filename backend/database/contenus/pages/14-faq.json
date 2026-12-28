@@ -1,0 +1,374 @@
+{
+ "id": "faq",
+ "name": "Questions fréquentes",
+ "path": "/faq",
+ "hint": "Les questions de Care & Clean, Conciergerie, Tourisme et Nous rejoindre se modifient sur leur page : elles s'affichent aussi ici.",
+ "photos": [],
+ "sections": [
+  {
+   "label": "En-tête",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "faq:fr.header.eyebrow",
+      "en": "faq:en.header.eyebrow"
+     },
+     "values": {
+      "fr": "FAQ",
+      "en": "FAQ"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "faq:fr.header.title",
+      "en": "faq:en.header.title"
+     },
+     "values": {
+      "fr": "Questions",
+      "en": "Frequently asked"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "faq:fr.header.highlight",
+      "en": "faq:en.header.highlight"
+     },
+     "values": {
+      "fr": "fréquentes.",
+      "en": "questions."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "faq:fr.header.text",
+      "en": "faq:en.header.text"
+     },
+     "values": {
+      "fr": "Toutes les réponses, service par service. Cherchez un mot ou choisissez un thème.",
+      "en": "Every answer, service by service. Search for a word or choose a topic."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Questions générales",
+   "fields": [
+    {
+     "label": "Questions et réponses",
+     "type": "list",
+     "item": "une question",
+     "title": "q",
+     "keys": {
+      "fr": "faq:fr.general.items",
+      "en": "faq:en.general.items"
+     },
+     "values": {
+      "fr": [
+       {
+        "q": "Sous quel délai répondez-vous ?",
+        "a": "Nous répondons sous 2 h ouvrées aux demandes envoyées par nos formulaires. Pour une question rapide, écrivez-nous sur WhatsApp ou appelez-nous."
+       },
+       {
+        "q": "Dans quelles zones intervenez-vous ?",
+        "a": "Nous intervenons à Cotonou et dans les environs : Haie Vive, Cocotiers, Cadjèhoun, Ganhi, Akpakpa, Fidjrossè, Abomey-Calavi. Votre quartier n'est pas dans la liste ? Demandez-nous. Nos chauffeurs, eux, couvrent tout le Bénin."
+       },
+       {
+        "q": "Je vis à l'étranger : puis-je faire appel à vous ?",
+        "a": "Oui. Entretien de votre maison, aide à vos proches, démarches, préparation de vos séjours : tout se règle à distance, par WhatsApp, avec un contrat clair."
+       },
+       {
+        "q": "Que faites-vous de mes informations personnelles ?",
+        "a": "Elles servent uniquement à répondre à votre demande et à réaliser la prestation. Vous pouvez demander à les consulter, à les corriger ou à les faire supprimer : tout est expliqué dans notre politique de confidentialité."
+       }
+      ],
+      "en": [
+       {
+        "q": "How quickly do you reply?",
+        "a": "We reply within 2 business hours to requests sent through our forms. For a quick question, message us on WhatsApp or call us."
+       },
+       {
+        "q": "Which areas do you cover?",
+        "a": "We work in Cotonou and the surrounding area: Haie Vive, Cocotiers, Cadjèhoun, Ganhi, Akpakpa, Fidjrossè, Abomey-Calavi. Your neighbourhood is not on the list? Ask us. Our drivers cover the whole of Benin."
+       },
+       {
+        "q": "I live abroad: can I use your services?",
+        "a": "Yes. Looking after your home, helping your relatives, running errands, preparing your stays: everything is arranged remotely, on WhatsApp, with a clear contract."
+       },
+       {
+        "q": "What do you do with my personal information?",
+        "a": "It is only used to answer your request and provide the service. You can ask to see it, correct it or have it deleted: everything is explained in our privacy policy."
+       }
+      ]
+     },
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "i18n": true
+      },
+      {
+       "key": "a",
+       "label": "Réponse",
+       "type": "long",
+       "i18n": true,
+       "optional": true,
+       "hint": "Sans réponse, la question n'est pas affichée."
+      }
+     ],
+     "keep": [],
+     "blank": {
+      "q": "",
+      "a": ""
+     }
+    }
+   ]
+  },
+  {
+   "label": "Hope Signature",
+   "fields": [
+    {
+     "label": "Questions et réponses",
+     "type": "list",
+     "item": "une question",
+     "title": "q",
+     "keys": {
+      "fr": "faq:fr.signature.items",
+      "en": "faq:en.signature.items"
+     },
+     "values": {
+      "fr": [
+       {
+        "q": "Quels services propose Hope Signature ?",
+        "a": "Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés. Chaque demande est étudiée avec vous et pensée sur mesure."
+       },
+       {
+        "q": "Pourquoi les prix ne sont-ils pas affichés ?",
+        "a": "Parce que chaque demande est étudiée au cas par cas. Le tarif vous est communiqué personnellement, dans un devis établi en toute confidentialité."
+       },
+       {
+        "q": "Faut-il choisir une formule ?",
+        "a": "Non. Aucune formule n'est imposée : la prestation est construite autour de vos besoins, de votre agenda et de vos attentes."
+       }
+      ],
+      "en": [
+       {
+        "q": "What services does Hope Signature offer?",
+        "a": "Private concierge, butler and housekeeper, welcoming delegations and VIPs, private events. Every request is reviewed with you and designed to measure."
+       },
+       {
+        "q": "Why are prices not displayed?",
+        "a": "Because every request is reviewed individually. The price is given to you personally, in a strictly confidential quote."
+       },
+       {
+        "q": "Do I have to choose a package?",
+        "a": "No. There is no set package: the service is built around your needs, your schedule and your expectations."
+       }
+      ]
+     },
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "i18n": true
+      },
+      {
+       "key": "a",
+       "label": "Réponse",
+       "type": "long",
+       "i18n": true,
+       "optional": true,
+       "hint": "Sans réponse, la question n'est pas affichée."
+      }
+     ],
+     "keep": [],
+     "blank": {
+      "q": "",
+      "a": ""
+     }
+    }
+   ]
+  },
+  {
+   "label": "Hope Welcome",
+   "fields": [
+    {
+     "label": "Questions et réponses",
+     "type": "list",
+     "item": "une question",
+     "title": "q",
+     "keys": {
+      "fr": "faq:fr.welcome.items",
+      "en": "faq:en.welcome.items"
+     },
+     "values": {
+      "fr": [
+       {
+        "q": "Où vos hôtesses et agents d'accueil peuvent-ils intervenir ?",
+        "a": "En entreprise, dans les salons, conférences, séminaires, galas et cérémonies, et dans les lieux de passage : aéroports, hôtels, centres commerciaux, gares et espaces d'accueil du public."
+       },
+       {
+        "q": "Peut-on demander une prestation ponctuelle ou permanente ?",
+        "a": "Les deux. Ponctuelle, pour un salon, une conférence ou un lancement de produit ; permanente, pour l'accueil quotidien d'une entreprise, d'un hôtel ou d'un lieu public."
+       },
+       {
+        "q": "Comment les profils sont-ils choisis ?",
+        "a": "Nous mettons à disposition des profils sélectionnés, présentables, dynamiques et professionnels, formés aux exigences de l'accueil et de la relation client."
+       }
+      ],
+      "en": [
+       {
+        "q": "Where can your hostesses and welcome staff work?",
+        "a": "In companies, at trade shows, conferences, seminars, galas and ceremonies, and in busy places: airports, hotels, shopping centres, stations and public reception areas."
+       },
+       {
+        "q": "Can I ask for one-off or permanent staff?",
+        "a": "Both. One-off, for a trade show, a conference or a product launch; permanent, for the daily reception of a company, a hotel or a public place."
+       },
+       {
+        "q": "How are the profiles chosen?",
+        "a": "We provide selected, well-presented, energetic and professional staff, trained in hospitality and customer relations."
+       }
+      ]
+     },
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "i18n": true
+      },
+      {
+       "key": "a",
+       "label": "Réponse",
+       "type": "long",
+       "i18n": true,
+       "optional": true,
+       "hint": "Sans réponse, la question n'est pas affichée."
+      }
+     ],
+     "keep": [],
+     "blank": {
+      "q": "",
+      "a": ""
+     }
+    }
+   ]
+  },
+  {
+   "label": "Fin de page",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "faq:fr.cta.title",
+      "en": "faq:en.cta.title"
+     },
+     "values": {
+      "fr": "Vous ne trouvez pas",
+      "en": "Can't find"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "faq:fr.cta.highlight",
+      "en": "faq:en.cta.highlight"
+     },
+     "values": {
+      "fr": "votre réponse ?",
+      "en": "your answer?"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "faq:fr.cta.text",
+      "en": "faq:en.cta.text"
+     },
+     "values": {
+      "fr": "Posez-nous la question : une personne de l'équipe vous répond.",
+      "en": "Ask us: a member of the team will reply."
+     }
+    },
+    {
+     "label": "Bouton WhatsApp",
+     "type": "text",
+     "keys": {
+      "fr": "faq:fr.cta.whatsapp",
+      "en": "faq:en.cta.whatsapp"
+     },
+     "values": {
+      "fr": "Écrire sur WhatsApp",
+      "en": "Message us on WhatsApp"
+     }
+    },
+    {
+     "label": "Message WhatsApp pré-rempli",
+     "type": "long",
+     "keys": {
+      "fr": "faq:fr.cta.message",
+      "en": "faq:en.cta.message"
+     },
+     "values": {
+      "fr": "j'ai une question que je ne trouve pas dans la FAQ de votre site",
+      "en": "I have a question that I cannot find in your website's FAQ"
+     }
+    },
+    {
+     "label": "Deuxième bouton",
+     "type": "text",
+     "keys": {
+      "fr": "faq:fr.cta.contact",
+      "en": "faq:en.cta.contact"
+     },
+     "values": {
+      "fr": "Nous contacter",
+      "en": "Contact us"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "faq:fr.meta.title",
+      "en": "faq:en.meta.title"
+     },
+     "values": {
+      "fr": "Questions fréquentes · Hope Multiservices",
+      "en": "Frequently asked questions · Hope Multiservices"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "faq:fr.meta.description",
+      "en": "faq:en.meta.description"
+     },
+     "values": {
+      "fr": "Devis, délais, paiement, personnel, logements, véhicules, hôtesses, séjours au Bénin et recrutement : les réponses de Hope Multiservices.",
+      "en": "Quotes, response times, payment, staff, homes, vehicles, hostesses, stays in Benin and careers: answers from Hope Multiservices."
+     }
+    }
+   ]
+  }
+ ]
+}

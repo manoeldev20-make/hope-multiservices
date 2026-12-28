@@ -1,0 +1,750 @@
+{
+ "id": "signature",
+ "name": "Hope Signature",
+ "path": "/signature",
+ "photos": [
+  {
+   "key": "photo:/signature:hero-signature-1920",
+   "label": "Bandeau",
+   "file": "hero-signature-1920"
+  },
+  {
+   "key": "photo:/signature:sig-intro",
+   "label": "L’exigence du détail, la discrétion en plus",
+   "file": "sig-intro"
+  },
+  {
+   "key": "photo:/signature:sig-dining",
+   "label": "Un service à votre mesure : Table de réception dressée à la bougie",
+   "file": "sig-dining"
+  },
+  {
+   "key": "photo:/signature:sig-home",
+   "label": "Un service à votre mesure, photo 2",
+   "file": "sig-home"
+  },
+  {
+   "key": "photo:/signature:sig-arrival",
+   "label": "Un service à votre mesure, photo 3",
+   "file": "sig-arrival"
+  },
+  {
+   "key": "photo:/signature:sig-flowers",
+   "label": "Un service à votre mesure, photo 4",
+   "file": "sig-flowers"
+  },
+  {
+   "key": "photo:/signature:sig-detail",
+   "label": "Un service à votre mesure, photo 5",
+   "file": "sig-detail"
+  },
+  {
+   "key": "photo:/signature:sig-space",
+   "label": "Un service à votre mesure, photo 6",
+   "file": "sig-space"
+  },
+  {
+   "key": "photo:/signature:sig-private",
+   "label": "Les services Hope Signature : Employée souriante présentant un plat sous cloche argentée",
+   "file": "sig-private"
+  },
+  {
+   "key": "photo:/signature:sig-butler",
+   "label": "Les services Hope Signature : Main gantée de blanc ajustant un coussin sur un lit",
+   "file": "sig-butler"
+  },
+  {
+   "key": "photo:/signature:sig-vip",
+   "label": "Les services Hope Signature : Chauffeur en costume devant une berline noire",
+   "file": "sig-vip"
+  },
+  {
+   "key": "photo:/signature:sig-events",
+   "label": "Les services Hope Signature : Table de fête dressée avec bougies dorées et fleurs blanches",
+   "file": "sig-events"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Bandeau",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.hero.eyebrow",
+      "en": "textes:en.signature.hero.eyebrow"
+     },
+     "values": {
+      "fr": "Hope Signature · Pôle premium",
+      "en": "Hope Signature · Premium services"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.hero.titleStart",
+      "en": "textes:en.signature.hero.titleStart"
+     },
+     "values": {
+      "fr": "Le sur-mesure,",
+      "en": "Tailor-made,"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.hero.titleHighlight",
+      "en": "textes:en.signature.hero.titleHighlight"
+     },
+     "values": {
+      "fr": "en toute discrétion.",
+      "en": "with complete discretion."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.hero.text",
+      "en": "textes:en.signature.hero.text"
+     },
+     "values": {
+      "fr": "Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés haut de gamme : à Cotonou, nous prenons en charge chaque détail, pour les particuliers comme pour les institutions.",
+      "en": "Private concierge, butler and housekeeper, delegation and VIP hospitality, high-end private events: in Cotonou, we take care of every detail, for individuals and institutions alike."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.hero.cta",
+      "en": "textes:en.signature.hero.cta"
+     },
+     "values": {
+      "fr": "Demander un devis confidentiel",
+      "en": "Request a confidential quote"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.hero.imageAlt",
+      "en": "textes:en.signature.hero.imageAlt"
+     },
+     "values": {
+      "fr": "Homme en smoking ajustant sa veste",
+      "en": "Man in a tuxedo adjusting his jacket"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Présentation",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.intro.eyebrow",
+      "en": "textes:en.signature.intro.eyebrow"
+     },
+     "values": {
+      "fr": "Sans prix affiché · Sur devis",
+      "en": "No listed prices · On quote"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.intro.title",
+      "en": "textes:en.signature.intro.title"
+     },
+     "values": {
+      "fr": "L’exigence du détail, la discrétion en plus.",
+      "en": "Attention to detail, with discretion."
+     }
+    },
+    {
+     "label": "Texte, premier paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.intro.p1",
+      "en": "textes:en.signature.intro.p1"
+     },
+     "values": {
+      "fr": "Hope Signature est le pôle premium de Hope Multiservices. Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés : chaque demande est étudiée avec vous et pensée sur mesure.",
+      "en": "Hope Signature is the premium division of Hope Multiservices. Private concierge, butler and housekeeper, delegation and VIP hospitality, private events: every request is studied with you and designed around you."
+     }
+    },
+    {
+     "label": "Texte, second paragraphe",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.intro.p2",
+      "en": "textes:en.signature.intro.p2"
+     },
+     "values": {
+      "fr": "Chaque prestation fait l’objet d’un devis personnalisé, établi en toute confidentialité.",
+      "en": "Each service comes with a personalised quote, prepared in strict confidence."
+     }
+    },
+    {
+     "label": "Mention avant la marque",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.intro.brandOf",
+      "en": "textes:en.signature.intro.brandOf"
+     },
+     "values": {
+      "fr": "Une marque de",
+      "en": "A brand of"
+     }
+    },
+    {
+     "label": "Mention du groupe",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.intro.group",
+      "en": "textes:en.signature.intro.group"
+     },
+     "values": {
+      "fr": "Filiale de HOPE Groupe",
+      "en": "A HOPE Groupe company"
+     }
+    },
+    {
+     "label": "Carte : titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.intro.cardTitle",
+      "en": "textes:en.signature.intro.cardTitle"
+     },
+     "values": {
+      "fr": "Hope Signature",
+      "en": "Hope Signature"
+     }
+    },
+    {
+     "label": "Carte : texte",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.intro.cardText",
+      "en": "textes:en.signature.intro.cardText"
+     },
+     "values": {
+      "fr": "Du quotidien à l’exceptionnel, Hope Multiservices vous accompagne.",
+      "en": "From everyday needs to the exceptional, Hope Multiservices is by your side."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.intro.imageAlt",
+      "en": "textes:en.signature.intro.imageAlt"
+     },
+     "values": {
+      "fr": "Café servi à une cliente assise à une table",
+      "en": "Coffee being served to a guest at a table"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pour qui",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.eyebrow",
+      "en": "textes:en.signature.audiences.eyebrow"
+     },
+     "values": {
+      "fr": "Pour qui",
+      "en": "Who it is for"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.title",
+      "en": "textes:en.signature.audiences.title"
+     },
+     "values": {
+      "fr": "Un service à votre mesure",
+      "en": "A service shaped around you"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.text",
+      "en": "textes:en.signature.audiences.text"
+     },
+     "values": {
+      "fr": "Particuliers, institutions ou organisateurs : nous adaptons chaque prestation à votre contexte, à votre agenda et à vos attentes.",
+      "en": "Individuals, institutions or event organisers: we adapt every service to your context, your schedule and your expectations."
+     }
+    },
+    {
+     "label": "Signature",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.byline",
+      "en": "textes:en.signature.audiences.byline"
+     },
+     "values": {
+      "fr": "par Hope Multiservices",
+      "en": "by Hope Multiservices"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.tag",
+      "en": "textes:en.signature.audiences.tag"
+     },
+     "values": {
+      "fr": "Sur devis",
+      "en": "On quote"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.imageAlt",
+      "en": "textes:en.signature.audiences.imageAlt"
+     },
+     "values": {
+      "fr": "Table de réception dressée à la bougie",
+      "en": "Candlelit reception table"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Particuliers et familles",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.items.private.title",
+      "en": "textes:en.signature.audiences.items.private.title"
+     },
+     "values": {
+      "fr": "Particuliers et familles",
+      "en": "Individuals and families"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Particuliers et familles",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.items.private.text",
+      "en": "textes:en.signature.audiences.items.private.text"
+     },
+     "values": {
+      "fr": "Résidences et séjours",
+      "en": "Residences and stays"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Ambassades et entreprises",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.items.institutions.title",
+      "en": "textes:en.signature.audiences.items.institutions.title"
+     },
+     "values": {
+      "fr": "Ambassades et entreprises",
+      "en": "Embassies and companies"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Ambassades et entreprises",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.items.institutions.text",
+      "en": "textes:en.signature.audiences.items.institutions.text"
+     },
+     "values": {
+      "fr": "Délégations et visiteurs de marque",
+      "en": "Delegations and distinguished guests"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Organisateurs d’événements",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.items.events.title",
+      "en": "textes:en.signature.audiences.items.events.title"
+     },
+     "values": {
+      "fr": "Organisateurs d’événements",
+      "en": "Event organisers"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Organisateurs d’événements",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.audiences.items.events.text",
+      "en": "textes:en.signature.audiences.items.events.text"
+     },
+     "values": {
+      "fr": "Réceptions et événements privés",
+      "en": "Receptions and private events"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Promesses",
+   "fields": [
+    {
+     "label": "Titre",
+     "group": "Devis confidentiel",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.promises.quote.title",
+      "en": "textes:en.signature.promises.quote.title"
+     },
+     "values": {
+      "fr": "Devis confidentiel",
+      "en": "Confidential quote"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Devis confidentiel",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.promises.quote.text",
+      "en": "textes:en.signature.promises.quote.text"
+     },
+     "values": {
+      "fr": "Chaque demande est étudiée au cas par cas. Le tarif vous est communiqué personnellement, jamais affiché.",
+      "en": "Every request is studied individually. The price is shared with you personally, never published."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Entièrement sur mesure",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.promises.bespoke.title",
+      "en": "textes:en.signature.promises.bespoke.title"
+     },
+     "values": {
+      "fr": "Entièrement sur mesure",
+      "en": "Fully tailor-made"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Entièrement sur mesure",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.promises.bespoke.text",
+      "en": "textes:en.signature.promises.bespoke.text"
+     },
+     "values": {
+      "fr": "Aucune formule imposée : la prestation est construite autour de vos besoins.",
+      "en": "No fixed packages: the service is built around your needs."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Prestations",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.eyebrow",
+      "en": "textes:en.signature.services.eyebrow"
+     },
+     "values": {
+      "fr": "Nos prestations",
+      "en": "Our services"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.title",
+      "en": "textes:en.signature.services.title"
+     },
+     "values": {
+      "fr": "Les services Hope Signature",
+      "en": "Hope Signature services"
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.cta",
+      "en": "textes:en.signature.services.cta"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.tag",
+      "en": "textes:en.signature.services.tag"
+     },
+     "values": {
+      "fr": "Sur devis",
+      "en": "On quote"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Conciergerie privée",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.private.title",
+      "en": "textes:en.signature.services.items.private.title"
+     },
+     "values": {
+      "fr": "Conciergerie privée",
+      "en": "Private concierge"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Conciergerie privée",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.private.text",
+      "en": "textes:en.signature.services.items.private.text"
+     },
+     "values": {
+      "fr": "Votre quotidien et vos demandes, pris en charge.",
+      "en": "Your daily life and requests, taken care of."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Conciergerie privée",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.private.alt",
+      "en": "textes:en.signature.services.items.private.alt"
+     },
+     "values": {
+      "fr": "Employée souriante présentant un plat sous cloche argentée",
+      "en": "Smiling staff member presenting a dish under a silver cloche"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Majordome et gouvernante",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.butler.title",
+      "en": "textes:en.signature.services.items.butler.title"
+     },
+     "values": {
+      "fr": "Majordome et gouvernante",
+      "en": "Butler and housekeeper"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Majordome et gouvernante",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.butler.text",
+      "en": "textes:en.signature.services.items.butler.text"
+     },
+     "values": {
+      "fr": "La tenue de votre maison, avec le plus grand soin.",
+      "en": "Your home, kept with the utmost care."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Majordome et gouvernante",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.butler.alt",
+      "en": "textes:en.signature.services.items.butler.alt"
+     },
+     "values": {
+      "fr": "Main gantée de blanc ajustant un coussin sur un lit",
+      "en": "White-gloved hand adjusting a cushion on a bed"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Délégations et VIP",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.vip.title",
+      "en": "textes:en.signature.services.items.vip.title"
+     },
+     "values": {
+      "fr": "Délégations et VIP",
+      "en": "Delegations and VIPs"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Délégations et VIP",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.vip.text",
+      "en": "textes:en.signature.services.items.vip.text"
+     },
+     "values": {
+      "fr": "Un accueil soigné pour vos invités de marque.",
+      "en": "Attentive hospitality for your distinguished guests."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Délégations et VIP",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.vip.alt",
+      "en": "textes:en.signature.services.items.vip.alt"
+     },
+     "values": {
+      "fr": "Chauffeur en costume devant une berline noire",
+      "en": "Chauffeur in a suit beside a black car"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Événements privés",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.events.title",
+      "en": "textes:en.signature.services.items.events.title"
+     },
+     "values": {
+      "fr": "Événements privés",
+      "en": "Private events"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Événements privés",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.events.text",
+      "en": "textes:en.signature.services.items.events.text"
+     },
+     "values": {
+      "fr": "Réceptions et moments privés, organisés dans le détail.",
+      "en": "Receptions and private moments, planned to the last detail."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Événements privés",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.services.items.events.alt",
+      "en": "textes:en.signature.services.items.events.alt"
+     },
+     "values": {
+      "fr": "Table de fête dressée avec bougies dorées et fleurs blanches",
+      "en": "Celebration table set with gold candles and white flowers"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Appel final",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.final.titleStart",
+      "en": "textes:en.signature.final.titleStart"
+     },
+     "values": {
+      "fr": "Parlons de votre projet,",
+      "en": "Let’s talk about your project,"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.signature.final.titleHighlight",
+      "en": "textes:en.signature.final.titleHighlight"
+     },
+     "values": {
+      "fr": "en toute confidentialité.",
+      "en": "in complete confidence."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.signature.final.text",
+      "en": "textes:en.signature.final.text"
+     },
+     "values": {
+      "fr": "Décrivez-nous votre besoin : nous revenons vers vous avec une proposition sur mesure.",
+      "en": "Tell us what you need: we will get back to you with a tailor-made proposal."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "textes:fr.meta.signatureTitle",
+      "en": "textes:en.meta.signatureTitle"
+     },
+     "values": {
+      "fr": "Hope Signature · Conciergerie privée et services premium à Cotonou",
+      "en": "Hope Signature · Private concierge and premium services in Cotonou"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "textes:fr.meta.signatureDescription",
+      "en": "textes:en.meta.signatureDescription"
+     },
+     "values": {
+      "fr": "Conciergerie privée, majordome et gouvernante, accueil de délégations et de VIP, événements privés haut de gamme. Sur mesure, sur devis confidentiel. Une marque de Hope Multiservices.",
+      "en": "Private concierge, butler and housekeeper, delegation and VIP hospitality, high-end private events. Tailor-made, on confidential quote. A Hope Multiservices brand."
+     }
+    }
+   ]
+  }
+ ]
+}

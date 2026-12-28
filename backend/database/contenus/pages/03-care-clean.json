@@ -1,0 +1,1676 @@
+{
+ "id": "care-clean",
+ "name": "Hope Care & Clean",
+ "path": "/care-clean",
+ "hint": "Les prix se modifient dans Tarifs.",
+ "photos": [
+  {
+   "key": "photo:/care-clean:bandeau",
+   "label": "Bandeau",
+   "file": "care-hero"
+  },
+  {
+   "key": "photo:/care-clean:hero-care-clean-960",
+   "label": "Des prestations dédiées : Nettoyage de bureaux",
+   "file": "hero-care-clean-960"
+  },
+  {
+   "key": "photo:/care-clean:care-industriel",
+   "label": "Des prestations dédiées : Nettoyage industriel",
+   "file": "care-industriel"
+  },
+  {
+   "key": "photo:/care-clean:care-chantier",
+   "label": "Des prestations dédiées : Nettoyage après chantier",
+   "file": "care-chantier"
+  },
+  {
+   "key": "photo:/care-clean:about-approach",
+   "label": "Des prestations dédiées : Remise en état",
+   "file": "about-approach"
+  },
+  {
+   "key": "photo:/care-clean:why-field",
+   "label": "Des prestations dédiées : Intervenante nettoyant une table dans un intérieur lumineux",
+   "file": "why-field"
+  },
+  {
+   "key": "photo:/care-clean:care-garde-enfants",
+   "label": "Des prestations dédiées : Nounou souriante jouant avec deux enfants autour d'un jeu en bois",
+   "file": "care-garde-enfants"
+  },
+  {
+   "key": "photo:/care-clean:care-cuisine",
+   "label": "Des prestations dédiées : Cuisinier en tenue préparant des légumes frais",
+   "file": "care-cuisine"
+  },
+  {
+   "key": "photo:/care-clean:care-seniors",
+   "label": "Des prestations dédiées : Aide à domicile accompagnant une personne âgée avec son déambulateur",
+   "file": "care-seniors"
+  },
+  {
+   "key": "photo:/care-clean:why-team",
+   "label": "Pourquoi nous faire confiance ?",
+   "file": "why-team"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Bandeau",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.eyebrow",
+      "en": "care-clean:en.hero.eyebrow"
+     },
+     "values": {
+      "fr": "Hope Care & Clean",
+      "en": "Hope Care & Clean"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.title",
+      "en": "care-clean:en.hero.title"
+     },
+     "values": {
+      "fr": "Un intérieur impeccable,",
+      "en": "A spotless home,"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.highlight",
+      "en": "care-clean:en.hero.highlight"
+     },
+     "values": {
+      "fr": "l'esprit serein.",
+      "en": "peace of mind."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.hero.text",
+      "en": "care-clean:en.hero.text"
+     },
+     "values": {
+      "fr": "Des professionnels formés et de confiance pour l'entretien de votre maison et de vos locaux professionnels à Cotonou.",
+      "en": "Trained, trustworthy professionals to look after your home and your business premises in Cotonou."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.cta",
+      "en": "care-clean:en.hero.cta"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Bouton WhatsApp",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.whatsapp",
+      "en": "care-clean:en.hero.whatsapp"
+     },
+     "values": {
+      "fr": "Écrire sur WhatsApp",
+      "en": "Chat on WhatsApp"
+     }
+    },
+    {
+     "label": "Message WhatsApp pré-rempli",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.hero.whatsappMessage",
+      "en": "care-clean:en.hero.whatsappMessage"
+     },
+     "values": {
+      "fr": "je souhaite des informations sur vos prestations Hope Care & Clean",
+      "en": "I would like some information about your Hope Care & Clean services"
+     }
+    },
+    {
+     "label": "Précision",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.note",
+      "en": "care-clean:en.hero.note"
+     },
+     "values": {
+      "fr": "Devis gratuit · réponse sous 2 h ouvrées",
+      "en": "Free quote · reply within 2 business hours"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.hero.alt",
+      "en": "care-clean:en.hero.alt"
+     },
+     "values": {
+      "fr": "Agente d'entretien souriante en polo bleu, gants et seau de produits, dans une cuisine lumineuse",
+      "en": "Smiling cleaner in a blue polo shirt with gloves and a bucket of products, in a bright kitchen"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Réponse sous 2 h ouvrées",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.badge.title",
+      "en": "care-clean:en.hero.badge.title"
+     },
+     "values": {
+      "fr": "Réponse sous 2 h ouvrées",
+      "en": "Reply within 2 business hours"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Réponse sous 2 h ouvrées",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.hero.badge.text",
+      "en": "care-clean:en.hero.badge.text"
+     },
+     "values": {
+      "fr": "Devis gratuit et sur mesure",
+      "en": "Free, tailored quote"
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.trust.0",
+      "en": "care-clean:en.hero.trust.0"
+     },
+     "values": {
+      "fr": "Personnel formé",
+      "en": "Trained staff"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.trust.1",
+      "en": "care-clean:en.hero.trust.1"
+     },
+     "values": {
+      "fr": "Contrat clair",
+      "en": "Clear contract"
+     }
+    },
+    {
+     "label": "Élément 3",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.trust.2",
+      "en": "care-clean:en.hero.trust.2"
+     },
+     "values": {
+      "fr": "Assurance complète",
+      "en": "Fully insured"
+     }
+    },
+    {
+     "label": "Élément 4",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.hero.trust.3",
+      "en": "care-clean:en.hero.trust.3"
+     },
+     "values": {
+      "fr": "Groupe HOPE",
+      "en": "HOPE Group"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Prestations",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.eyebrow",
+      "en": "care-clean:en.services.eyebrow"
+     },
+     "values": {
+      "fr": "Nos prestations",
+      "en": "Our services"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.title",
+      "en": "care-clean:en.services.title"
+     },
+     "values": {
+      "fr": "Des prestations",
+      "en": "Dedicated"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.highlight",
+      "en": "care-clean:en.services.highlight"
+     },
+     "values": {
+      "fr": "dédiées.",
+      "en": "services."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.services.text",
+      "en": "care-clean:en.services.text"
+     },
+     "values": {
+      "fr": "Des interventions calibrées avec rigueur pour les particuliers et les entreprises, à Cotonou et ses environs.",
+      "en": "Carefully planned work for households and businesses in Cotonou and the surrounding area."
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.tabs.maison",
+      "en": "care-clean:en.services.tabs.maison"
+     },
+     "values": {
+      "fr": "Maison & famille",
+      "en": "Home & family"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.tabs.entreprise",
+      "en": "care-clean:en.services.tabs.entreprise"
+     },
+     "values": {
+      "fr": "Entreprises & chantiers",
+      "en": "Businesses & sites"
+     }
+    },
+    {
+     "label": "Mention « devis gratuit »",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.freeQuote",
+      "en": "care-clean:en.services.freeQuote"
+     },
+     "values": {
+      "fr": "Devis gratuit",
+      "en": "Free quote"
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.cta",
+      "en": "care-clean:en.services.cta"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Ménage à domicile",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.menage.title",
+      "en": "care-clean:en.services.items.menage.title"
+     },
+     "values": {
+      "fr": "Ménage à domicile",
+      "en": "Home cleaning"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Ménage à domicile",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.services.items.menage.text",
+      "en": "care-clean:en.services.items.menage.text"
+     },
+     "values": {
+      "fr": "Entretien complet, régulier ou ponctuel, de vos pièces de vie.",
+      "en": "Thorough cleaning of your living spaces, on a regular or one-off basis."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Ménage à domicile",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.menage.alt",
+      "en": "care-clean:en.services.items.menage.alt"
+     },
+     "values": {
+      "fr": "Intervenante nettoyant une table dans un intérieur lumineux",
+      "en": "Cleaner wiping a table in a bright home"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Garde d'enfants",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.garde-enfants.title",
+      "en": "care-clean:en.services.items.garde-enfants.title"
+     },
+     "values": {
+      "fr": "Garde d'enfants",
+      "en": "Childcare"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Garde d'enfants",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.services.items.garde-enfants.text",
+      "en": "care-clean:en.services.items.garde-enfants.text"
+     },
+     "values": {
+      "fr": "Nounous attentionnées et rigoureusement sélectionnées pour vos petits.",
+      "en": "Caring nannies, carefully selected to look after your little ones."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Garde d'enfants",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.garde-enfants.alt",
+      "en": "care-clean:en.services.items.garde-enfants.alt"
+     },
+     "values": {
+      "fr": "Nounou souriante jouant avec deux enfants autour d'un jeu en bois",
+      "en": "Smiling nanny playing with two children and a wooden puzzle"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Cuisine et aide à domicile",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.cuisine.title",
+      "en": "care-clean:en.services.items.cuisine.title"
+     },
+     "values": {
+      "fr": "Cuisine et aide à domicile",
+      "en": "Cooking and home help"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Cuisine et aide à domicile",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.services.items.cuisine.text",
+      "en": "care-clean:en.services.items.cuisine.text"
+     },
+     "values": {
+      "fr": "Préparation de repas équilibrés et gestion soignée des tâches du quotidien.",
+      "en": "Balanced home-cooked meals and careful help with everyday tasks."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Cuisine et aide à domicile",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.cuisine.alt",
+      "en": "care-clean:en.services.items.cuisine.alt"
+     },
+     "values": {
+      "fr": "Cuisinier en tenue préparant des légumes frais",
+      "en": "Chef in whites preparing fresh vegetables"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Accompagnement des personnes âgées",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.seniors.title",
+      "en": "care-clean:en.services.items.seniors.title"
+     },
+     "values": {
+      "fr": "Accompagnement des personnes âgées",
+      "en": "Senior care"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Accompagnement des personnes âgées",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.services.items.seniors.text",
+      "en": "care-clean:en.services.items.seniors.text"
+     },
+     "values": {
+      "fr": "Présence bienveillante, écoute et aide personnalisée aux seniors.",
+      "en": "A caring presence, a listening ear and personalised help for older people."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Accompagnement des personnes âgées",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.seniors.alt",
+      "en": "care-clean:en.services.items.seniors.alt"
+     },
+     "values": {
+      "fr": "Aide à domicile accompagnant une personne âgée avec son déambulateur",
+      "en": "Home carer helping an elderly woman with her walker"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nettoyage de bureaux",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.bureaux.title",
+      "en": "care-clean:en.services.items.bureaux.title"
+     },
+     "values": {
+      "fr": "Nettoyage de bureaux",
+      "en": "Office cleaning"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nettoyage de bureaux",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.services.items.bureaux.text",
+      "en": "care-clean:en.services.items.bureaux.text"
+     },
+     "values": {
+      "fr": "Espaces de travail nets et accueillants pour vos collaborateurs et vos clients.",
+      "en": "Clean, welcoming workspaces for your staff and your clients."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Nettoyage de bureaux",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.bureaux.alt",
+      "en": "care-clean:en.services.items.bureaux.alt"
+     },
+     "values": {
+      "fr": "Agent d'entretien passant l'aspirateur dans un bureau",
+      "en": "Cleaner vacuuming an office"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nettoyage industriel",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.industriel.title",
+      "en": "care-clean:en.services.items.industriel.title"
+     },
+     "values": {
+      "fr": "Nettoyage industriel",
+      "en": "Industrial cleaning"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nettoyage industriel",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.services.items.industriel.text",
+      "en": "care-clean:en.services.items.industriel.text"
+     },
+     "values": {
+      "fr": "Protocoles d'hygiène stricts, adaptés aux sites exigeants et aux dépôts.",
+      "en": "Strict hygiene protocols for demanding sites and warehouses."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Nettoyage industriel",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.industriel.alt",
+      "en": "care-clean:en.services.items.industriel.alt"
+     },
+     "values": {
+      "fr": "Nettoyage à haute pression d'un équipement industriel, en tenue de protection jaune",
+      "en": "High-pressure cleaning of industrial equipment, in yellow protective gear"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nettoyage après chantier",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.chantier.title",
+      "en": "care-clean:en.services.items.chantier.title"
+     },
+     "values": {
+      "fr": "Nettoyage après chantier",
+      "en": "Post-construction cleaning"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nettoyage après chantier",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.services.items.chantier.text",
+      "en": "care-clean:en.services.items.chantier.text"
+     },
+     "values": {
+      "fr": "Élimination minutieuse des poussières, gravats et résidus de travaux.",
+      "en": "Meticulous removal of dust, debris and building residue."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Nettoyage après chantier",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.chantier.alt",
+      "en": "care-clean:en.services.items.chantier.alt"
+     },
+     "values": {
+      "fr": "Agent en salopette rouge nettoyant une baie vitrée",
+      "en": "Staff member in red overalls cleaning a large window"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Remise en état",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.remise-en-etat.title",
+      "en": "care-clean:en.services.items.remise-en-etat.title"
+     },
+     "values": {
+      "fr": "Remise en état",
+      "en": "Deep cleaning"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Remise en état",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.services.items.remise-en-etat.text",
+      "en": "care-clean:en.services.items.remise-en-etat.text"
+     },
+     "values": {
+      "fr": "Nettoyage en profondeur avant un emménagement ou la restitution d'un bail.",
+      "en": "In-depth cleaning before moving in or handing back a lease."
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Remise en état",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.items.remise-en-etat.alt",
+      "en": "care-clean:en.services.items.remise-en-etat.alt"
+     },
+     "values": {
+      "fr": "Gouvernante préparant un lit dans une chambre remise à neuf",
+      "en": "Housekeeper making a bed in a refreshed bedroom"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Pour vos proches, une sélection rigoureuse",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.services.reassurance.title",
+      "en": "care-clean:en.services.reassurance.title"
+     },
+     "values": {
+      "fr": "Pour vos proches, une sélection rigoureuse",
+      "en": "For your loved ones, careful selection"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Pour vos proches, une sélection rigoureuse",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.services.reassurance.text",
+      "en": "care-clean:en.services.reassurance.text"
+     },
+     "values": {
+      "fr": "Garde d'enfants, aide à domicile, accompagnement des seniors : vous nous confiez des personnes et votre foyer, nous prenons cette responsabilité très au sérieux.",
+      "en": "Childcare, home help, senior care: you entrust us with people and your home, and we take that responsibility very seriously."
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Pour vos proches, une sélection rigoureuse",
+     "type": "lines",
+     "keys": {
+      "fr": "care-clean:fr.services.reassurance.bullets",
+      "en": "care-clean:en.services.reassurance.bullets"
+     },
+     "values": {
+      "fr": [
+       "Intervenants rigoureusement sélectionnés",
+       "Vérification des antécédents",
+       "Formation aux gestes professionnels",
+       "Couverts par notre assurance responsabilité civile"
+      ],
+      "en": [
+       "Carefully selected staff",
+       "Background checks",
+       "Professional training",
+       "Covered by our liability insurance"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "label": "Formules",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.plans.eyebrow",
+      "en": "care-clean:en.plans.eyebrow"
+     },
+     "values": {
+      "fr": "Nos formules",
+      "en": "Our plans"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.plans.title",
+      "en": "care-clean:en.plans.title"
+     },
+     "values": {
+      "fr": "Des formules",
+      "en": "Plans that"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.plans.highlight",
+      "en": "care-clean:en.plans.highlight"
+     },
+     "values": {
+      "fr": "adaptées.",
+      "en": "fit you."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.plans.text",
+      "en": "care-clean:en.plans.text"
+     },
+     "values": {
+      "fr": "De l'intervention unique d'urgence au contrat d'entretien régulier pour les entreprises.",
+      "en": "From a one-off emergency visit to a regular cleaning contract for businesses."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Ponctuel",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.0.title",
+      "en": "care-clean:en.plans.items.0.title"
+     },
+     "values": {
+      "fr": "Ponctuel",
+      "en": "One-off"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Ponctuel",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.0.text",
+      "en": "care-clean:en.plans.items.0.text"
+     },
+     "values": {
+      "fr": "Pour un besoin immédiat ou occasionnel, sans engagement.",
+      "en": "For an immediate or occasional need, with no commitment."
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Ponctuel",
+     "type": "lines",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.0.bullets",
+      "en": "care-clean:en.plans.items.0.bullets"
+     },
+     "values": {
+      "fr": [
+       "Intervention rapide sous 24 h / 48 h",
+       "Devis gratuit sur mesure",
+       "Personnel dédié et équipé"
+      ],
+      "en": [
+       "Quick visit within 24–48 h",
+       "Free, tailored quote",
+       "Dedicated, equipped staff"
+      ]
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Ponctuel",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.0.cta",
+      "en": "care-clean:en.plans.items.0.cta"
+     },
+     "values": {
+      "fr": "Choisir la formule ponctuelle",
+      "en": "Choose a one-off visit"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Abonnement",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.1.title",
+      "en": "care-clean:en.plans.items.1.title"
+     },
+     "values": {
+      "fr": "Abonnement",
+      "en": "Subscription"
+     }
+    },
+    {
+     "label": "Étiquette",
+     "group": "Abonnement",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.1.badge",
+      "en": "care-clean:en.plans.items.1.badge"
+     },
+     "values": {
+      "fr": "Le plus choisi",
+      "en": "Most popular"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Abonnement",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.1.text",
+      "en": "care-clean:en.plans.items.1.text"
+     },
+     "values": {
+      "fr": "Pour une régularité parfaite et un intérieur toujours soigné.",
+      "en": "For perfect regularity and a home that always looks its best."
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Abonnement",
+     "type": "lines",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.1.bullets",
+      "en": "care-clean:en.plans.items.1.bullets"
+     },
+     "values": {
+      "fr": [
+       "Intervenant attitré et fidèle",
+       "Planning flexible selon vos besoins",
+       "Tarifs préférentiels mensuels"
+      ],
+      "en": [
+       "Your own regular carer",
+       "Flexible schedule",
+       "Preferential monthly rates"
+      ]
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Abonnement",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.1.cta",
+      "en": "care-clean:en.plans.items.1.cta"
+     },
+     "values": {
+      "fr": "Souscrire à l'abonnement",
+      "en": "Subscribe"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Entreprise (sur devis)",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.2.title",
+      "en": "care-clean:en.plans.items.2.title"
+     },
+     "values": {
+      "fr": "Entreprise (sur devis)",
+      "en": "Business (on quote)"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Entreprise (sur devis)",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.2.text",
+      "en": "care-clean:en.plans.items.2.text"
+     },
+     "values": {
+      "fr": "Solutions complètes et cahier des charges sur mesure pour les professionnels.",
+      "en": "Complete solutions and tailored specifications for professionals."
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Entreprise (sur devis)",
+     "type": "lines",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.2.bullets",
+      "en": "care-clean:en.plans.items.2.bullets"
+     },
+     "values": {
+      "fr": [
+       "Contrat-cadre B2B",
+       "Supervision et contrôle qualité réguliers",
+       "Facturation entreprise conforme"
+      ],
+      "en": [
+       "B2B framework contract",
+       "Regular supervision and quality checks",
+       "Compliant business invoicing"
+      ]
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Entreprise (sur devis)",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.plans.items.2.cta",
+      "en": "care-clean:en.plans.items.2.cta"
+     },
+     "values": {
+      "fr": "Demander une offre B2B",
+      "en": "Request a B2B offer"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Déroulement",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.process.eyebrow",
+      "en": "care-clean:en.process.eyebrow"
+     },
+     "values": {
+      "fr": "Déroulement",
+      "en": "How it works"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.process.title",
+      "en": "care-clean:en.process.title"
+     },
+     "values": {
+      "fr": "Comment se déroule",
+      "en": "How does"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.process.highlight",
+      "en": "care-clean:en.process.highlight"
+     },
+     "values": {
+      "fr": "une intervention ?",
+      "en": "a visit work?"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.process.text",
+      "en": "care-clean:en.process.text"
+     },
+     "values": {
+      "fr": "De votre demande au contrôle qualité final, tout est organisé avec rigueur.",
+      "en": "From your request to the final quality check, everything is carefully organised."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vous demandez un devis",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.process.steps.0.title",
+      "en": "care-clean:en.process.steps.0.title"
+     },
+     "values": {
+      "fr": "Vous demandez un devis",
+      "en": "You request a quote"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vous demandez un devis",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.process.steps.0.text",
+      "en": "care-clean:en.process.steps.0.text"
+     },
+     "values": {
+      "fr": "Remplissez le formulaire en 2 minutes ou écrivez-nous sur WhatsApp.",
+      "en": "Fill in the form in 2 minutes or message us on WhatsApp."
+     }
+    },
+    {
+     "label": "Délai",
+     "group": "Vous demandez un devis",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.process.steps.0.timing",
+      "en": "care-clean:en.process.steps.0.timing"
+     },
+     "values": {
+      "fr": "Réponse sous 2 h ouvrées",
+      "en": "Reply within 2 business hours"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nous confirmons la prestation",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.process.steps.1.title",
+      "en": "care-clean:en.process.steps.1.title"
+     },
+     "values": {
+      "fr": "Nous confirmons la prestation",
+      "en": "We confirm the service"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nous confirmons la prestation",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.process.steps.1.text",
+      "en": "care-clean:en.process.steps.1.text"
+     },
+     "values": {
+      "fr": "Un échange téléphonique pour cerner vos besoins et fixer la date.",
+      "en": "A quick call to understand your needs and set the date."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Une équipe formée intervient",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.process.steps.2.title",
+      "en": "care-clean:en.process.steps.2.title"
+     },
+     "values": {
+      "fr": "Une équipe formée intervient",
+      "en": "A trained team steps in"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Une équipe formée intervient",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.process.steps.2.text",
+      "en": "care-clean:en.process.steps.2.text"
+     },
+     "values": {
+      "fr": "Nos agents, en tenue et équipés, réalisent la mission avec soin.",
+      "en": "Our uniformed, fully equipped staff carry out the job with care."
+     }
+    },
+    {
+     "label": "Délai",
+     "group": "Une équipe formée intervient",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.process.steps.2.timing",
+      "en": "care-clean:en.process.steps.2.timing"
+     },
+     "values": {
+      "fr": "Sous 24 h / 48 h en formule ponctuelle",
+      "en": "Within 24–48 h for one-off visits"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vous validez la qualité",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.process.steps.3.title",
+      "en": "care-clean:en.process.steps.3.title"
+     },
+     "values": {
+      "fr": "Vous validez la qualité",
+      "en": "You check the quality"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vous validez la qualité",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.process.steps.3.text",
+      "en": "care-clean:en.process.steps.3.text"
+     },
+     "values": {
+      "fr": "Un contrôle de fin d'intervention, pour votre totale satisfaction.",
+      "en": "An end-of-visit check, for your complete satisfaction."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.process.cta",
+      "en": "care-clean:en.process.cta"
+     },
+     "values": {
+      "fr": "Demander mon devis",
+      "en": "Request my quote"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Engagements",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.why.eyebrow",
+      "en": "care-clean:en.why.eyebrow"
+     },
+     "values": {
+      "fr": "Nos engagements",
+      "en": "Our commitments"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.why.title",
+      "en": "care-clean:en.why.title"
+     },
+     "values": {
+      "fr": "Pourquoi nous faire",
+      "en": "Why"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.why.highlight",
+      "en": "care-clean:en.why.highlight"
+     },
+     "values": {
+      "fr": "confiance ?",
+      "en": "trust us?"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.why.alt",
+      "en": "care-clean:en.why.alt"
+     },
+     "values": {
+      "fr": "Équipe d'agents d'entretien en tenue de travail",
+      "en": "Team of cleaners in work uniforms"
+     }
+    },
+    {
+     "label": "Légende",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.why.caption",
+      "en": "care-clean:en.why.caption"
+     },
+     "values": {
+      "fr": "Équipes formées et équipées",
+      "en": "Trained, equipped teams"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Formation professionnelle",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.why.pillars.0.title",
+      "en": "care-clean:en.why.pillars.0.title"
+     },
+     "values": {
+      "fr": "Formation professionnelle",
+      "en": "Professional training"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Formation professionnelle",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.why.pillars.0.text",
+      "en": "care-clean:en.why.pillars.0.text"
+     },
+     "values": {
+      "fr": "Tous nos intervenants suivent un cursus d'hygiène, de sécurité et de savoir-être.",
+      "en": "All our staff follow a course in hygiene, safety and professional conduct."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Contrat transparent",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.why.pillars.1.title",
+      "en": "care-clean:en.why.pillars.1.title"
+     },
+     "values": {
+      "fr": "Contrat transparent",
+      "en": "A transparent contract"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Contrat transparent",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.why.pillars.1.text",
+      "en": "care-clean:en.why.pillars.1.text"
+     },
+     "values": {
+      "fr": "Des engagements clairs, un cahier des charges précis et le respect des horaires.",
+      "en": "Clear commitments, precise specifications and punctuality."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Assurance responsabilité civile",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.why.pillars.2.title",
+      "en": "care-clean:en.why.pillars.2.title"
+     },
+     "values": {
+      "fr": "Assurance responsabilité civile",
+      "en": "Liability insurance"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Assurance responsabilité civile",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.why.pillars.2.text",
+      "en": "care-clean:en.why.pillars.2.text"
+     },
+     "values": {
+      "fr": "Vos biens et votre espace sont couverts pendant toute la prestation.",
+      "en": "Your property and your home are covered throughout the service."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Appartenance au Groupe HOPE",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.why.pillars.3.title",
+      "en": "care-clean:en.why.pillars.3.title"
+     },
+     "values": {
+      "fr": "Appartenance au Groupe HOPE",
+      "en": "Part of the HOPE Group"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Appartenance au Groupe HOPE",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.why.pillars.3.text",
+      "en": "care-clean:en.why.pillars.3.text"
+     },
+     "values": {
+      "fr": "La solidité et l'exigence d'un groupe panafricain ancré à Cotonou.",
+      "en": "The strength and standards of a pan-African group based in Cotonou."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Bandeau Vodun Days",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.vodun.titleStart",
+      "en": "care-clean:en.vodun.titleStart"
+     },
+     "values": {
+      "fr": "Vous venez pour",
+      "en": "Coming for"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.vodun.titleHighlight",
+      "en": "care-clean:en.vodun.titleHighlight"
+     },
+     "values": {
+      "fr": "les Vodun Days ?",
+      "en": "Vodun Days?"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.vodun.text",
+      "en": "care-clean:en.vodun.text"
+     },
+     "values": {
+      "fr": "Ménage et remise en état express, garde d'enfants à domicile ou à l'hôtel, accompagnement des personnes âgées : nous nous occupons de votre séjour.",
+      "en": "Express cleaning, childcare at home or at your hotel, senior care: we take care of your stay."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.vodun.cta",
+      "en": "care-clean:en.vodun.cta"
+     },
+     "values": {
+      "fr": "Découvrir l'offre Vodun Days",
+      "en": "See the Vodun Days offer"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Devis",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.quote.eyebrow",
+      "en": "care-clean:en.quote.eyebrow"
+     },
+     "values": {
+      "fr": "Devis gratuit",
+      "en": "Free quote"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.quote.title",
+      "en": "care-clean:en.quote.title"
+     },
+     "values": {
+      "fr": "Demandez votre devis",
+      "en": "Request your quote"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.quote.text",
+      "en": "care-clean:en.quote.text"
+     },
+     "values": {
+      "fr": "Cinq informations suffisent. Nous vous répondons sous 2 h ouvrées.",
+      "en": "Five details are enough. We reply within 2 business hours."
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "type": "lines",
+     "keys": {
+      "fr": "care-clean:fr.quote.points",
+      "en": "care-clean:en.quote.points"
+     },
+     "values": {
+      "fr": [
+       "Devis gratuit et sur mesure",
+       "Réponse sous 2 h ouvrées",
+       "Un appel pour confirmer vos besoins"
+      ],
+      "en": [
+       "Free, tailored quote",
+       "Reply within 2 business hours",
+       "A call to confirm your needs"
+      ]
+     }
+    },
+    {
+     "label": "Bouton d'envoi",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.quote.submit",
+      "en": "care-clean:en.quote.submit"
+     },
+     "values": {
+      "fr": "Envoyer ma demande",
+      "en": "Send my request"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Questions fréquentes et zones",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.faq.eyebrow",
+      "en": "care-clean:en.faq.eyebrow"
+     },
+     "values": {
+      "fr": "Questions fréquentes",
+      "en": "Frequently asked questions"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.faq.title",
+      "en": "care-clean:en.faq.title"
+     },
+     "values": {
+      "fr": "Tout savoir avant",
+      "en": "Everything to know"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.faq.highlight",
+      "en": "care-clean:en.faq.highlight"
+     },
+     "values": {
+      "fr": "de réserver.",
+      "en": "before booking."
+     }
+    },
+    {
+     "label": "Zones : titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.faq.zonesTitle",
+      "en": "care-clean:en.faq.zonesTitle"
+     },
+     "values": {
+      "fr": "Où intervenons-nous ?",
+      "en": "Where do we work?"
+     }
+    },
+    {
+     "label": "Zones : texte",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.faq.zonesText",
+      "en": "care-clean:en.faq.zonesText"
+     },
+     "values": {
+      "fr": "Sur toute la métropole de Cotonou et la commune voisine d'Abomey-Calavi.",
+      "en": "Across the Cotonou metropolitan area and neighbouring Abomey-Calavi."
+     }
+    },
+    {
+     "label": "Zones : question",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.faq.zonesOther",
+      "en": "care-clean:en.faq.zonesOther"
+     },
+     "values": {
+      "fr": "Votre quartier n'est pas listé ?",
+      "en": "Your neighbourhood isn't listed?"
+     }
+    },
+    {
+     "label": "Zones : bouton",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.faq.zonesCta",
+      "en": "care-clean:en.faq.zonesCta"
+     },
+     "values": {
+      "fr": "Écrivez-nous",
+      "en": "Message us"
+     }
+    },
+    {
+     "label": "Zones : message WhatsApp pré-rempli",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.faq.zonesMessage",
+      "en": "care-clean:en.faq.zonesMessage"
+     },
+     "values": {
+      "fr": "je voudrais savoir si vous intervenez dans mon quartier",
+      "en": "I would like to know if you work in my neighbourhood"
+     }
+    },
+    {
+     "label": "Questions et réponses",
+     "type": "list",
+     "item": "une question",
+     "title": "q",
+     "keys": {
+      "fr": "care-clean:fr.faq.items",
+      "en": "care-clean:en.faq.items"
+     },
+     "values": {
+      "fr": [
+       {
+        "q": "Quels sont les services proposés par Hope Care & Clean ?",
+        "a": "L'entretien de la maison, la garde d'enfants, la cuisine à domicile, l'aide aux seniors, ainsi que le nettoyage professionnel de bureaux, de chantiers et de locaux industriels."
+       },
+       {
+        "q": "Comment obtenir un devis personnalisé ?",
+        "a": "Complétez le formulaire en ligne ou laissez-nous un message WhatsApp. Nous étudions votre besoin et vous transmettons une offre sous 2 h ouvrées."
+       },
+       {
+        "q": "Comment sont fixés les prix ?",
+        "a": "Chaque prestation fait l'objet d'un devis gratuit, établi selon vos besoins. L'abonnement bénéficie de tarifs préférentiels lissés au mois."
+       },
+       {
+        "q": "Puis-je souscrire un abonnement régulier ?",
+        "a": "Oui : la formule abonnement vous attribue un intervenant dédié, avec un planning hebdomadaire sur mesure et des tarifs préférentiels."
+       },
+       {
+        "q": "Puis-je demander une intervention en urgence ?",
+        "a": "La formule ponctuelle est pensée pour les besoins immédiats : intervention rapide sous 24 h / 48 h."
+       },
+       {
+        "q": "Votre personnel est-il formé et assuré ?",
+        "a": "Oui. Nos agents sont sélectionnés avec vérification des antécédents, formés aux gestes professionnels et couverts par notre assurance responsabilité civile."
+       },
+       {
+        "q": "Mes biens sont-ils protégés pendant l'intervention ?",
+        "a": "Oui. Notre assurance responsabilité civile couvre vos biens et votre espace pendant toute la prestation."
+       },
+       {
+        "q": "Proposez-vous des contrats pour les entreprises ?",
+        "a": "Oui : contrat-cadre B2B, supervision et contrôle qualité réguliers, et facturation entreprise conforme. Demandez une offre sur mesure via le formulaire."
+       }
+      ],
+      "en": [
+       {
+        "q": "What services does Hope Care & Clean offer?",
+        "a": "Home cleaning, childcare, home cooking and senior care, as well as professional cleaning of offices, building sites and industrial premises."
+       },
+       {
+        "q": "How do I get a personalised quote?",
+        "a": "Fill in the online form or send us a WhatsApp message. We review your needs and send you an offer within 2 business hours."
+       },
+       {
+        "q": "How are prices set?",
+        "a": "Every service comes with a free quote, based on your needs. Subscriptions benefit from preferential monthly rates."
+       },
+       {
+        "q": "Can I take out a regular subscription?",
+        "a": "Yes: the subscription gives you a dedicated carer, a tailored weekly schedule and preferential rates."
+       },
+       {
+        "q": "Can I book an emergency visit?",
+        "a": "The one-off plan is designed for immediate needs: a quick visit within 24–48 hours."
+       },
+       {
+        "q": "Are your staff trained and insured?",
+        "a": "Yes. Our staff are selected after background checks, professionally trained and covered by our liability insurance."
+       },
+       {
+        "q": "Is my property protected during the visit?",
+        "a": "Yes. Our liability insurance covers your property and your home throughout the service."
+       },
+       {
+        "q": "Do you offer contracts for businesses?",
+        "a": "Yes: a B2B framework contract, regular supervision and quality checks, and compliant business invoicing. Request a tailored offer with the form."
+       }
+      ]
+     },
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "i18n": true
+      },
+      {
+       "key": "a",
+       "label": "Réponse",
+       "type": "long",
+       "i18n": true,
+       "optional": true,
+       "hint": "Sans réponse, la question n'est pas affichée."
+      }
+     ],
+     "keep": [],
+     "blank": {
+      "q": "",
+      "a": ""
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "care-clean:fr.meta.title",
+      "en": "care-clean:en.meta.title"
+     },
+     "values": {
+      "fr": "Hope Care & Clean · Ménage, garde d'enfants et nettoyage à Cotonou",
+      "en": "Hope Care & Clean · Housekeeping, childcare and cleaning in Cotonou"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "care-clean:fr.meta.description",
+      "en": "care-clean:en.meta.description"
+     },
+     "values": {
+      "fr": "Ménage à domicile, garde d'enfants, aide aux seniors, nettoyage de bureaux et de chantiers à Cotonou. Devis gratuit.",
+      "en": "Home cleaning, childcare, senior care, office and post-construction cleaning in Cotonou. Free quote."
+     }
+    }
+   ]
+  }
+ ]
+}

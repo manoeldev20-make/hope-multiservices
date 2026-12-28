@@ -1,4 +1,4 @@
-import { Banknote, Briefcase, Building2, CalendarCheck, CalendarDays, Car, ChevronDown, Download, FileText, Handshake, House, Inbox, LogOut, Menu, Repeat, RotateCcw, Search, Settings, Tags, Undo2, Users, X } from "lucide-react";
+import { Banknote, Briefcase, Building2, CalendarCheck, CalendarDays, Car, ChevronDown, Compass, Download, FileText, Handshake, House, Inbox, LogOut, Megaphone, Menu, Repeat, RotateCcw, Search, Settings, Tags, Undo2, Users, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import logo from "~/assets/logo-hope-multiservices-blanc.svg";
@@ -28,8 +28,10 @@ const NAV = [
   { title: "Catalogue et site", items: [
     { to: "/logements", label: "Logements", icon: Building2, right: "listings.edit" },
     { to: "/vehicules", label: "Véhicules", icon: Car, right: "vehicles.edit" },
-    { to: "/tarifs", label: "Tarifs et règles", icon: Tags, right: "pricing.edit" },
-    { to: "/contenus", label: "Contenus", icon: FileText, right: "content.edit" },
+    { to: "/tarifs", label: "Tarifs", icon: Tags, right: "pricing.edit" },
+    { to: "/contenus", label: "Contenus du site", icon: FileText, right: "content.edit" },
+    { to: "/tourisme", label: "Page Tourisme", icon: Compass, right: "content.edit" },
+    { to: "/pop-up", label: "Pop-up du site", icon: Megaphone, right: "content.edit" },
   ] },
   { title: "Gestion", items: [
     { to: "/recrutement", label: "Recrutement", icon: Briefcase, right: "jobs.edit", todo: "applications" },

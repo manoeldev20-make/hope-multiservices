@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Car, Check, ChevronDown, House, KeyRound, Plane, RotateCcw, Search, Building2 } from "lucide-react";
 import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
@@ -9,14 +9,14 @@ import { ButtonLink } from "~/components/ui/Button";
 import { Consent, Field, FormCard, FormError, FormSuccess, Input, Select, SubmitButton, Textarea, Trap } from "~/components/ui/Form";
 import { iconFor } from "~/components/ui/icons";
 import { FaqList, Heading, PageHero, Photo, scrollToId, Section } from "~/components/ui/Page";
-import { priceLabel, SHOW_DRAFT_PRICES } from "~/config/pricing";
+import { priceLabel, servicePriceText, showPrices } from "~/config/pricing";
 import { site } from "~/config/site";
 import {
   conciergerie,
   conciergerieImages,
   DRIVER_OPTIONS,
   GUEST_OPTIONS,
-  LODGING_AREAS,
+  lodgingAreas,
   LODGING_TYPES,
   LODGINGS,
   VEHICLE_TYPES,
@@ -64,13 +64,16 @@ export default function ConciergeriePage() {
     }
   }, [params]);
 
+  // Première partie affichée du catalogue ; tout est masqué : le formulaire
+  const catalogue = LODGINGS.length ? "logements" : VEHICLES.length ? "vehicules" : "reservation";
+
   const openForm = (tab, choice = "") => {
     setForm((f) => ({ tab, choice, tick: f.tick + 1 }));
     scrollToId("reservation");
   };
 
-  const lodgings = useMemo(() => LODGINGS.filter((i) => matchLodging(i, lodgingFilter)), [lodgingFilter]);
-  const vehicles = useMemo(() => VEHICLES.filter((i) => matchVehicle(i, vehicleFilter)), [vehicleFilter]);
+  const lodgings = LODGINGS.filter((i) => matchLodging(i, lodgingFilter));
+  const vehicles = VEHICLES.filter((i) => matchVehicle(i, vehicleFilter));
   const lodgingFiltered = Object.values(lodgingFilter).some(Boolean);
   const vehicleFiltered = Object.values(vehicleFilter).some(Boolean);
 
@@ -92,10 +95,10 @@ export default function ConciergeriePage() {
         actions={
           <>
             <ButtonLink
-              href="#logements"
+              href={`#${catalogue}`}
               onClick={(e) => {
                 e.preventDefault();
-                scrollToId("logements");
+                scrollToId(catalogue);
               }}
               className="justify-between sm:justify-start"
             >
@@ -116,73 +119,79 @@ export default function ConciergeriePage() {
         }
       />
 
-      <SearchPanel
-        c={c.search}
-        tab={searchTab}
-        setTab={setSearchTab}
-        lodgingFilter={lodgingFilter}
-        setLodgingFilter={setLodgingFilter}
-        vehicleFilter={vehicleFilter}
-        setVehicleFilter={setVehicleFilter}
-        count={searchTab === "logement" ? lodgings.length : vehicles.length}
-        filtered={searchTab === "logement" ? lodgingFiltered : vehicleFiltered}
-      />
+      {LODGINGS.length > 0 && VEHICLES.length > 0 && (
+        <SearchPanel
+          c={c.search}
+          tab={searchTab}
+          setTab={setSearchTab}
+          lodgingFilter={lodgingFilter}
+          setLodgingFilter={setLodgingFilter}
+          vehicleFilter={vehicleFilter}
+          setVehicleFilter={setVehicleFilter}
+          count={searchTab === "logement" ? lodgings.length : vehicles.length}
+          filtered={searchTab === "logement" ? lodgingFiltered : vehicleFiltered}
+        />
+      )}
 
       {/* Logements */}
-      <Section id="logements" labelledBy="lodgings-title">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <Heading id="lodgings-title" align="left" eyebrow={c.lodgings.eyebrow} title={c.lodgings.title} highlight={c.lodgings.highlight} text={c.lodgings.text} />
-          <ChipGroup
-            label={c.search.lodgingType}
-            value={lodgingFilter.type}
-            allLabel={c.lodgings.all}
-            options={Object.entries(LODGING_TYPES).map(([value, label]) => ({ value, label: tr(label, locale) }))}
-            onChange={(type) => setLodgingFilter((f) => ({ ...f, type }))}
-          />
-        </div>
-        <CatalogueGrid
-          items={lodgings}
-          kind="logement"
-          filtered={lodgingFiltered}
-          label={c.lodgings.label}
-          grid={c.grid}
-          onReset={() => setLodgingFilter(EMPTY_LODGING)}
-          onSelect={openForm}
-        />
-        {SHOW_DRAFT_PRICES && <p className="mt-6 text-center text-xs text-muted">{priceLabel("note", locale)}</p>}
-      </Section>
-
-      {/* Véhicules */}
-      <Section id="vehicules" labelledBy="vehicles-title" tone="surface">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <Heading id="vehicles-title" align="left" eyebrow={c.vehicles.eyebrow} title={c.vehicles.title} highlight={c.vehicles.highlight} text={c.vehicles.text} />
-          <div className="flex flex-col gap-3 lg:items-end">
+      {LODGINGS.length > 0 && (
+        <Section id="logements" labelledBy="lodgings-title">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <Heading id="lodgings-title" align="left" eyebrow={c.lodgings.eyebrow} title={c.lodgings.title} highlight={c.lodgings.highlight} text={c.lodgings.text} />
             <ChipGroup
-              label={c.search.category}
-              value={vehicleFilter.type}
-              allLabel={c.vehicles.all}
-              options={Object.entries(VEHICLE_TYPES).map(([value, label]) => ({ value, label: tr(label, locale) }))}
-              onChange={(type) => setVehicleFilter((f) => ({ ...f, type }))}
-            />
-            <Segmented
-              label={c.search.driver}
-              value={vehicleFilter.driver}
-              options={[{ value: "", label: c.search.any }, ...DRIVER_OPTIONS.map((o) => ({ value: o.value, label: tr(o.label, locale) }))]}
-              onChange={(driver) => setVehicleFilter((f) => ({ ...f, driver }))}
+              label={c.search.lodgingType}
+              value={lodgingFilter.type}
+              allLabel={c.lodgings.all}
+              options={Object.entries(LODGING_TYPES).map(([value, label]) => ({ value, label: tr(label, locale) }))}
+              onChange={(type) => setLodgingFilter((f) => ({ ...f, type }))}
             />
           </div>
-        </div>
-        <CatalogueGrid
-          items={vehicles}
-          kind="vehicule"
-          filtered={vehicleFiltered}
-          label={c.vehicles.label}
-          grid={c.grid}
-          onReset={() => setVehicleFilter(EMPTY_VEHICLE)}
-          onSelect={openForm}
-        />
-        {SHOW_DRAFT_PRICES && <p className="mt-6 text-center text-xs text-muted">{priceLabel("note", locale)}</p>}
-      </Section>
+          <CatalogueGrid
+            items={lodgings}
+            kind="logement"
+            filtered={lodgingFiltered}
+            label={c.lodgings.label}
+            grid={c.grid}
+            onReset={() => setLodgingFilter(EMPTY_LODGING)}
+            onSelect={openForm}
+          />
+          {showPrices() && <p className="mt-6 text-center text-xs text-muted">{priceLabel("note", locale)}</p>}
+        </Section>
+      )}
+
+      {/* Véhicules */}
+      {VEHICLES.length > 0 && (
+        <Section id="vehicules" labelledBy="vehicles-title" tone="surface">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <Heading id="vehicles-title" align="left" eyebrow={c.vehicles.eyebrow} title={c.vehicles.title} highlight={c.vehicles.highlight} text={c.vehicles.text} />
+            <div className="flex flex-col gap-3 lg:items-end">
+              <ChipGroup
+                label={c.search.category}
+                value={vehicleFilter.type}
+                allLabel={c.vehicles.all}
+                options={Object.entries(VEHICLE_TYPES).map(([value, label]) => ({ value, label: tr(label, locale) }))}
+                onChange={(type) => setVehicleFilter((f) => ({ ...f, type }))}
+              />
+              <Segmented
+                label={c.search.driver}
+                value={vehicleFilter.driver}
+                options={[{ value: "", label: c.search.any }, ...DRIVER_OPTIONS.map((o) => ({ value: o.value, label: tr(o.label, locale) }))]}
+                onChange={(driver) => setVehicleFilter((f) => ({ ...f, driver }))}
+              />
+            </div>
+          </div>
+          <CatalogueGrid
+            items={vehicles}
+            kind="vehicule"
+            filtered={vehicleFiltered}
+            label={c.vehicles.label}
+            grid={c.grid}
+            onReset={() => setVehicleFilter(EMPTY_VEHICLE)}
+            onSelect={openForm}
+          />
+          {showPrices() && <p className="mt-6 text-center text-xs text-muted">{priceLabel("note", locale)}</p>}
+        </Section>
+      )}
 
       <ConciergeServices c={c.services} onCta={() => openForm("conciergerie")} />
       <ArrivalPack c={c.arrival} onCta={() => openForm("conciergerie")} />
@@ -249,7 +258,7 @@ function SearchPanel({ c, tab, setTab, lodgingFilter, setLodgingFilter, vehicleF
                   <Field label={c.area} htmlFor={`${id}-area`}>
                     <Select id={`${id}-area`} value={lodgingFilter.area} onChange={setL("area")}>
                       <option value="">{c.allAreas}</option>
-                      {LODGING_AREAS.map((a) => (
+                      {lodgingAreas().map((a) => (
                         <option key={a}>{a}</option>
                       ))}
                     </Select>
@@ -418,12 +427,14 @@ function CatalogueGrid({ items, kind, filtered, label, grid, onReset, onSelect }
 /* ───────────── Services de conciergerie ───────────── */
 
 function ConciergeServices({ c, onCta }) {
+  const locale = useLocale();
   return (
     <Section labelledBy="concierge-services-title">
       <Heading id="concierge-services-title" eyebrow={c.eyebrow} title={c.title} highlight={c.highlight} text={c.text} />
       <ul className="mt-14 grid gap-5 md:grid-cols-3 md:gap-6">
-        {c.items.map((item) => {
+        {c.items.map((item, i) => {
           const Icon = iconFor(item.icon);
+          const price = servicePriceText(`conciergerie-service-${i + 1}`, locale);
           return (
             <li
               key={item.title}
@@ -434,6 +445,7 @@ function ConciergeServices({ c, onCta }) {
               </span>
               <h3 className="mt-6 font-sans text-lg font-bold text-ink">{item.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink/65">{item.text}</p>
+              {price && <p className="mt-4 text-sm font-bold text-brand">{price}</p>}
             </li>
           );
         })}
@@ -456,6 +468,7 @@ function ConciergeServices({ c, onCta }) {
 /* ───────────── Pack arrivée : bandeau bleu compact ───────────── */
 
 function ArrivalPack({ c, onCta }) {
+  const price = servicePriceText("conciergerie-pack-arrivee", useLocale());
   return (
     <Section id="pack-arrivee" labelledBy="arrival-title" className="py-10! sm:py-12! xl:py-14!">
       <div className="relative overflow-hidden rounded-3xl bg-brand p-4 sm:p-5 lg:grid lg:grid-cols-[220px_minmax(0,1fr)_auto] lg:items-center lg:gap-8 lg:p-5 lg:pr-10">
@@ -472,6 +485,7 @@ function ArrivalPack({ c, onCta }) {
             {c.title} <span className="text-gold">{c.highlight}</span>
           </h2>
           <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-white/80">{c.text}</p>
+          {price && <p className="mt-2 text-lg font-bold text-gold">{price}</p>}
           <ul className="mt-4 flex flex-wrap gap-2">
             {c.items.map((item) => (
               <li key={item} className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-medium text-white ring-1 ring-white/15">

@@ -43,7 +43,7 @@ export function FeedbackProvider({ children }) {
             </div>
           </Modal>
         )}
-        <div ref={box} popover="manual" role="status" className="fixed inset-x-4 top-auto bottom-5 mx-auto w-fit max-w-[min(32rem,calc(100vw-2rem))] rounded-xl bg-ink px-4 py-3 text-white shadow-xl">
+        <div ref={box} popover="manual" role="status" className="fixed inset-x-4 top-auto bottom-5 mx-auto in-[body:has(.publish-bar)]:bottom-28 w-fit max-w-[min(32rem,calc(100vw-2rem))] rounded-xl bg-ink px-4 py-3 text-white shadow-xl">
           {message && (
             <p key={message.key} className="flex items-start gap-2.5">
               {message.tone === "error" ? <CircleAlert className="mt-0.5 size-4 shrink-0 text-[#ffb4a8]" /> : <CircleCheck className="mt-0.5 size-4 shrink-0 text-gold" />}

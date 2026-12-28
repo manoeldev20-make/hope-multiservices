@@ -8,6 +8,7 @@ import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { brands } from "~/config/brands";
 import { BrandAnchor } from "~/components/ui/BrandAnchor";
 import { site } from "~/config/site";
+import { tr } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
 import { callHref, localePath, whatsappUrl } from "~/lib/links";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -35,7 +36,8 @@ const linkClass = "text-[15px] text-ink/70 transition-colors hover:text-brand";
 export function Footer() {
   const { t } = useTranslation();
   const locale = useLocale();
-  const { phone, email, address, hours, whatsapp } = site.contact;
+  const { phone, email, address, whatsapp } = site.contact;
+  const hours = tr(site.contact.hours, locale);
 
   return (
     <footer className="px-1 pt-1 pb-1">

@@ -1,10 +1,11 @@
-import { ArrowRight, ArrowUpRight, Check, Clock, House, Phone } from "lucide-react";
-import { Link, useLocation, useSearchParams } from "react-router";
+import { ArrowRight, ArrowUpRight, Check, House, Phone } from "lucide-react";
+import { Link, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import wavigoLogo from "~/assets/brand/wavigo-logo.png";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { ButtonLink } from "~/components/ui/Button";
+import { Img } from "~/components/ui/Img";
 import { iconFor } from "~/components/ui/icons";
 import { Breadcrumbs, Photo, Section } from "~/components/ui/Page";
 import { getBrand, wavigoTheme } from "~/config/brands";
@@ -15,10 +16,10 @@ import { useContent } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
 import { cx } from "~/lib/cx";
 import { greeting } from "~/lib/forms";
-import { brandLink, localePath, stripLocale, whatsappUrl } from "~/lib/links";
+import { brandLink, localePath, whatsappUrl } from "~/lib/links";
 
 /* En-tête simple des pages d'orientation (carte blanche, fil d'Ariane, titre) */
-function SimpleHeader({ id, crumb, eyebrow, title, highlight, text, children }) {
+export function SimpleHeader({ id, crumb, eyebrow, title, highlight, text, children }) {
   return (
     <section aria-labelledby={id} className="px-1 pt-1">
       <div className="rounded-[28px] bg-white px-5 pt-8 pb-14 sm:px-10 lg:px-12 xl:rounded-[34px] xl:pb-20">
@@ -102,7 +103,7 @@ export function ServicesPage() {
           style={{ backgroundColor: wavigoTheme.deep }}
           data-track="wavigo_click"
         >
-          <img src={hubImages.wavigo} alt="" className="absolute inset-0 -z-10 size-full object-cover opacity-25 transition-opacity group-hover:opacity-35" />
+          <Img src={hubImages.wavigo} alt="" className="absolute inset-0 -z-10 size-full object-cover opacity-25 transition-opacity group-hover:opacity-35" />
           <img src={wavigoLogo} alt="WaviGo" className="h-12 w-auto rounded-lg" />
           <span>
             <span className="block text-[11px] font-bold tracking-[0.18em] uppercase" style={{ color: wavigoTheme.gold }}>
@@ -210,46 +211,6 @@ export function QuotePage() {
               {site.contact.phone}
             </a>
           )}
-        </div>
-      </div>
-    </SimpleHeader>
-  );
-}
-
-/* ───────────── Pages d'attente ───────────── */
-
-export function ComingSoonPage() {
-  const c = useContent(hubs).soon;
-  const locale = useLocale();
-  const path = stripLocale(useLocation().pathname).replace(/\/$/, "");
-  const page = c.pages[path] ?? c.pages["/faq"];
-
-  return (
-    <SimpleHeader id="soon-title" crumb={page.title} eyebrow={page.eyebrow} title={page.title} text={page.text}>
-      <div className="mx-auto mt-10 flex max-w-xl flex-col items-center">
-        <span className="inline-flex items-center gap-2 rounded-full bg-gold-soft px-4 py-1.5 text-sm font-semibold text-gold-dark ring-1 ring-gold/25">
-          <Clock className="size-4" aria-hidden="true" />
-          {c.badge}
-        </span>
-        <ul className="mt-8 grid w-full gap-2">
-          {page.links.map((l) => {
-            const Icon = iconFor(l.icon);
-            return (
-              <li key={l.label}>
-                <Link to={localePath(l.to, locale)} className="group flex items-center gap-3 rounded-2xl bg-surface px-5 py-4 transition-colors hover:bg-brand-soft">
-                  <Icon className="size-5 text-gold-dark" aria-hidden="true" />
-                  <span className="flex-1 font-semibold text-ink">{l.label}</span>
-                  <ArrowRight className="size-4 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <ButtonLink href={whatsappUrl(site.contact.whatsapp, `${greeting(locale)}${page.title}.`)} variant="secondary" icon={WhatsAppIcon} target="_blank" rel="noopener noreferrer">
-            {c.whatsapp}
-          </ButtonLink>
-          <ButtonLink to={localePath("/", locale)}>{c.home}</ButtonLink>
         </div>
       </div>
     </SimpleHeader>

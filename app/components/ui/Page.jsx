@@ -2,6 +2,7 @@ import { ChevronRight, ImageOff, Plus } from "lucide-react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 
+import { Img } from "~/components/ui/Img";
 import { useLocale } from "~/hooks/useLocale";
 import { cx } from "~/lib/cx";
 import { localePath } from "~/lib/links";
@@ -187,7 +188,8 @@ export function PageHero({
 
         <figure className="relative mx-6 mb-6 aspect-[4/3] overflow-hidden rounded-2xl bg-surface sm:mx-10 sm:mb-10 lg:absolute lg:inset-y-0 lg:right-0 lg:m-0 lg:aspect-auto lg:w-[60%] lg:rounded-none lg:bg-transparent">
           {image ? (
-            <img
+            <Img
+              slot="bandeau"
               src={image}
               alt={imageAlt}
               fetchPriority="high"
@@ -308,7 +310,7 @@ export function PhotoSoon({ className, label }) {
 export function Photo({ src, alt = "", position, className, eager = false }) {
   if (!src) return <PhotoSoon className={className} />;
   return (
-    <img
+    <Img
       src={src}
       alt={alt}
       loading={eager ? "eager" : "lazy"}

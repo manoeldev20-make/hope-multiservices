@@ -10,8 +10,8 @@ export function useContent(content) {
   return content[locale] ?? content.fr;
 }
 
-/** Petite valeur bilingue { fr, en } → texte dans la langue voulue (sinon la valeur telle quelle). */
+/** Petite valeur bilingue { fr, en } → texte dans la langue voulue, en français s'il n'est pas traduit (sinon la valeur telle quelle). */
 export function tr(value, locale) {
-  if (value && typeof value === "object" && "fr" in value) return value[locale] ?? value.fr;
+  if (value && typeof value === "object" && "fr" in value) return value[locale] || value.fr;
   return value;
 }

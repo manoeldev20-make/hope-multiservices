@@ -1,0 +1,1038 @@
+{
+ "id": "conciergerie",
+ "name": "Hope Conciergerie",
+ "path": "/conciergerie",
+ "hint": "Les logements, les véhicules et leurs prix se modifient dans leurs propres écrans.",
+ "photos": [
+  {
+   "key": "photo:/conciergerie:bandeau",
+   "label": "Bandeau",
+   "file": "log-villa-duplex-haie-vive"
+  },
+  {
+   "key": "photo:/conciergerie:keys",
+   "label": "Vous arrivez au Bénin ?",
+   "file": "keys"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Bandeau",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.hero.eyebrow",
+      "en": "conciergerie:en.hero.eyebrow"
+     },
+     "values": {
+      "fr": "Hope Conciergerie",
+      "en": "Hope Conciergerie"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.hero.title",
+      "en": "conciergerie:en.hero.title"
+     },
+     "values": {
+      "fr": "Logement, voiture, accueil :",
+      "en": "Home, car, welcome:"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.hero.highlight",
+      "en": "conciergerie:en.hero.highlight"
+     },
+     "values": {
+      "fr": "votre séjour organisé.",
+      "en": "your stay, organised."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.hero.text",
+      "en": "conciergerie:en.hero.text"
+     },
+     "values": {
+      "fr": "Appartements, villas, véhicules avec ou sans chauffeur et accueil à l'aéroport : une seule équipe à Cotonou.",
+      "en": "Apartments, villas, vehicles with or without a driver and airport welcome: one team in Cotonou."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.hero.cta",
+      "en": "conciergerie:en.hero.cta"
+     },
+     "values": {
+      "fr": "Voir les logements",
+      "en": "See our homes"
+     }
+    },
+    {
+     "label": "Bouton WhatsApp",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.hero.whatsapp",
+      "en": "conciergerie:en.hero.whatsapp"
+     },
+     "values": {
+      "fr": "Écrire sur WhatsApp",
+      "en": "Chat on WhatsApp"
+     }
+    },
+    {
+     "label": "Message WhatsApp pré-rempli",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.hero.whatsappMessage",
+      "en": "conciergerie:en.hero.whatsappMessage"
+     },
+     "values": {
+      "fr": "je souhaite des informations sur Hope Conciergerie (logement, véhicule ou conciergerie)",
+      "en": "I would like some information about Hope Conciergerie (home, vehicle or concierge service)"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.hero.alt",
+      "en": "conciergerie:en.hero.alt"
+     },
+     "values": {
+      "fr": "Villa blanche avec piscine et jardin à Cotonou",
+      "en": "White villa with pool and garden in Cotonou"
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.hero.trust.0",
+      "en": "conciergerie:en.hero.trust.0"
+     },
+     "values": {
+      "fr": "Logements meublés",
+      "en": "Furnished homes"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.hero.trust.1",
+      "en": "conciergerie:en.hero.trust.1"
+     },
+     "values": {
+      "fr": "Avec ou sans chauffeur",
+      "en": "With or without a driver"
+     }
+    },
+    {
+     "label": "Élément 3",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.hero.trust.2",
+      "en": "conciergerie:en.hero.trust.2"
+     },
+     "values": {
+      "fr": "Accueil à l'aéroport",
+      "en": "Airport welcome"
+     }
+    },
+    {
+     "label": "Élément 4",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.hero.trust.3",
+      "en": "conciergerie:en.hero.trust.3"
+     },
+     "values": {
+      "fr": "Groupe HOPE",
+      "en": "HOPE Group"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Titre des logements",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.lodgings.eyebrow",
+      "en": "conciergerie:en.lodgings.eyebrow"
+     },
+     "values": {
+      "fr": "Logements",
+      "en": "Homes"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.lodgings.title",
+      "en": "conciergerie:en.lodgings.title"
+     },
+     "values": {
+      "fr": "Appartements",
+      "en": "Apartments"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.lodgings.highlight",
+      "en": "conciergerie:en.lodgings.highlight"
+     },
+     "values": {
+      "fr": "et villas.",
+      "en": "and villas."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.lodgings.text",
+      "en": "conciergerie:en.lodgings.text"
+     },
+     "values": {
+      "fr": "Des logements meublés à Cotonou, pour un court ou un long séjour.",
+      "en": "Furnished homes in Cotonou, for short or long stays."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Titre des véhicules",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.vehicles.eyebrow",
+      "en": "conciergerie:en.vehicles.eyebrow"
+     },
+     "values": {
+      "fr": "Véhicules",
+      "en": "Vehicles"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.vehicles.title",
+      "en": "conciergerie:en.vehicles.title"
+     },
+     "values": {
+      "fr": "Véhicules avec ou",
+      "en": "Vehicles with or"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.vehicles.highlight",
+      "en": "conciergerie:en.vehicles.highlight"
+     },
+     "values": {
+      "fr": "sans chauffeur.",
+      "en": "without a driver."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.vehicles.text",
+      "en": "conciergerie:en.vehicles.text"
+     },
+     "values": {
+      "fr": "SUV, berlines, 4x4 et minibus, à la journée ou pour toute la durée de votre séjour.",
+      "en": "SUVs, saloons, 4x4s and minibuses, by the day or for your whole stay."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Services de conciergerie",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.services.eyebrow",
+      "en": "conciergerie:en.services.eyebrow"
+     },
+     "values": {
+      "fr": "Conciergerie",
+      "en": "Concierge"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.services.title",
+      "en": "conciergerie:en.services.title"
+     },
+     "values": {
+      "fr": "Nos services",
+      "en": "Our concierge"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.services.highlight",
+      "en": "conciergerie:en.services.highlight"
+     },
+     "values": {
+      "fr": "de conciergerie.",
+      "en": "services."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.services.text",
+      "en": "conciergerie:en.services.text"
+     },
+     "values": {
+      "fr": "Pour les particuliers comme pour les entreprises.",
+      "en": "For individuals and businesses alike."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Intendance",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.services.items.0.title",
+      "en": "conciergerie:en.services.items.0.title"
+     },
+     "values": {
+      "fr": "Intendance",
+      "en": "Household management"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Intendance",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.services.items.0.text",
+      "en": "conciergerie:en.services.items.0.text"
+     },
+     "values": {
+      "fr": "Gestion de votre logement et de votre quotidien, pour les particuliers comme pour les entreprises.",
+      "en": "Looking after your home and your daily life, for individuals and businesses."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Démarches",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.services.items.1.title",
+      "en": "conciergerie:en.services.items.1.title"
+     },
+     "values": {
+      "fr": "Démarches",
+      "en": "Errands and paperwork"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Démarches",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.services.items.1.text",
+      "en": "conciergerie:en.services.items.1.text"
+     },
+     "values": {
+      "fr": "Assistance personnelle et gestion de vos démarches et demandes.",
+      "en": "Personal assistance and handling of your errands and requests."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Coordination",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.services.items.2.title",
+      "en": "conciergerie:en.services.items.2.title"
+     },
+     "values": {
+      "fr": "Coordination",
+      "en": "Coordination"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Coordination",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.services.items.2.text",
+      "en": "conciergerie:en.services.items.2.text"
+     },
+     "values": {
+      "fr": "Organisation et coordination de prestations : accueil, transport, services à domicile.",
+      "en": "Organising and coordinating services: welcome, transport, home services."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.services.cta",
+      "en": "conciergerie:en.services.cta"
+     },
+     "values": {
+      "fr": "Demander un service de conciergerie",
+      "en": "Request a concierge service"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pack arrivée",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.arrival.eyebrow",
+      "en": "conciergerie:en.arrival.eyebrow"
+     },
+     "values": {
+      "fr": "Pack arrivée",
+      "en": "Arrival pack"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.arrival.title",
+      "en": "conciergerie:en.arrival.title"
+     },
+     "values": {
+      "fr": "Vous arrivez",
+      "en": "Arriving"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.arrival.highlight",
+      "en": "conciergerie:en.arrival.highlight"
+     },
+     "values": {
+      "fr": "au Bénin ?",
+      "en": "in Benin?"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.arrival.text",
+      "en": "conciergerie:en.arrival.text"
+     },
+     "values": {
+      "fr": "Logement, véhicule avec chauffeur et accueil à l'aéroport, réunis dans une seule demande.",
+      "en": "A home, a car with driver and an airport welcome, all in one request."
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.arrival.items.0",
+      "en": "conciergerie:en.arrival.items.0"
+     },
+     "values": {
+      "fr": "Chauffeur à la sortie de l'aéroport",
+      "en": "Driver waiting at the airport"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.arrival.items.1",
+      "en": "conciergerie:en.arrival.items.1"
+     },
+     "values": {
+      "fr": "Logement prêt à votre arrivée",
+      "en": "Home ready when you arrive"
+     }
+    },
+    {
+     "label": "Élément 3",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.arrival.items.2",
+      "en": "conciergerie:en.arrival.items.2"
+     },
+     "values": {
+      "fr": "Carte SIM locale",
+      "en": "Local SIM card"
+     }
+    },
+    {
+     "label": "Élément 4",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.arrival.items.3",
+      "en": "conciergerie:en.arrival.items.3"
+     },
+     "values": {
+      "fr": "Courses de première nécessité",
+      "en": "Essential groceries"
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.arrival.cta",
+      "en": "conciergerie:en.arrival.cta"
+     },
+     "values": {
+      "fr": "Composer mon séjour",
+      "en": "Plan my stay"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Étapes",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.steps.eyebrow",
+      "en": "conciergerie:en.steps.eyebrow"
+     },
+     "values": {
+      "fr": "Comment ça marche",
+      "en": "How it works"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.steps.title",
+      "en": "conciergerie:en.steps.title"
+     },
+     "values": {
+      "fr": "Votre séjour préparé",
+      "en": "Your stay, ready"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.steps.highlight",
+      "en": "conciergerie:en.steps.highlight"
+     },
+     "values": {
+      "fr": "avant votre arrivée.",
+      "en": "before you land."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vous choisissez",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.steps.items.0.title",
+      "en": "conciergerie:en.steps.items.0.title"
+     },
+     "values": {
+      "fr": "Vous choisissez",
+      "en": "You choose"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vous choisissez",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.steps.items.0.text",
+      "en": "conciergerie:en.steps.items.0.text"
+     },
+     "values": {
+      "fr": "Logement, véhicule avec ou sans chauffeur, options d'accueil.",
+      "en": "A home, a vehicle with or without a driver, welcome options."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nous confirmons",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.steps.items.1.title",
+      "en": "conciergerie:en.steps.items.1.title"
+     },
+     "values": {
+      "fr": "Nous confirmons",
+      "en": "We confirm"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nous confirmons",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.steps.items.1.text",
+      "en": "conciergerie:en.steps.items.1.text"
+     },
+     "values": {
+      "fr": "Notre équipe à Cotonou vérifie la disponibilité avec vous.",
+      "en": "Our team in Cotonou checks availability with you."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vous validez",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.steps.items.2.title",
+      "en": "conciergerie:en.steps.items.2.title"
+     },
+     "values": {
+      "fr": "Vous validez",
+      "en": "You approve"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vous validez",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.steps.items.2.text",
+      "en": "conciergerie:en.steps.items.2.text"
+     },
+     "values": {
+      "fr": "Un devis clair, que vous validez avant toute réservation.",
+      "en": "A clear quote, which you approve before any booking."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Nous vous accueillons",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.steps.items.3.title",
+      "en": "conciergerie:en.steps.items.3.title"
+     },
+     "values": {
+      "fr": "Nous vous accueillons",
+      "en": "We welcome you"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Nous vous accueillons",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.steps.items.3.text",
+      "en": "conciergerie:en.steps.items.3.text"
+     },
+     "values": {
+      "fr": "Remise des clés et véhicule prêt à votre arrivée.",
+      "en": "Keys handed over and vehicle ready when you arrive."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Formulaire",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.form.eyebrow",
+      "en": "conciergerie:en.form.eyebrow"
+     },
+     "values": {
+      "fr": "Réservation",
+      "en": "Booking"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.form.title",
+      "en": "conciergerie:en.form.title"
+     },
+     "values": {
+      "fr": "Exprimez votre besoin",
+      "en": "Tell us what you need"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.form.text",
+      "en": "conciergerie:en.form.text"
+     },
+     "values": {
+      "fr": "Sans paiement en ligne : notre équipe vous recontacte pour confirmer la disponibilité.",
+      "en": "No online payment: our team contacts you to confirm availability."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Questions fréquentes",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.faq.eyebrow",
+      "en": "conciergerie:en.faq.eyebrow"
+     },
+     "values": {
+      "fr": "Questions fréquentes",
+      "en": "Frequently asked questions"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.faq.title",
+      "en": "conciergerie:en.faq.title"
+     },
+     "values": {
+      "fr": "Vos questions",
+      "en": "Your questions"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.faq.highlight",
+      "en": "conciergerie:en.faq.highlight"
+     },
+     "values": {
+      "fr": "sur la Conciergerie.",
+      "en": "about our concierge."
+     }
+    },
+    {
+     "label": "Questions et réponses",
+     "type": "list",
+     "item": "une question",
+     "title": "q",
+     "keys": {
+      "fr": "conciergerie:fr.faq.items",
+      "en": "conciergerie:en.faq.items"
+     },
+     "values": {
+      "fr": [
+       {
+        "q": "Comment se passe le paiement, notamment depuis l'étranger ?",
+        "a": "Aucun paiement n'est demandé sur le site. Une fois votre demande confirmée, notre équipe vous envoie un lien de paiement sécurisé (carte bancaire ou Mobile Money). Modalités à confirmer."
+       },
+       {
+        "q": "Les logements disposent-ils d'un groupe électrogène et de la fibre ?",
+        "a": "Chaque fiche précise les équipements du logement (connexion internet, solution de secours électrique…). Posez-nous la question pour un bien précis."
+       },
+       {
+        "q": "Puis-je réserver un chauffeur pour des déplacements hors de Cotonou ?",
+        "a": "Oui. Nos chauffeurs couvrent l'ensemble du territoire béninois (Porto-Novo, Ouidah, Abomey, Parakou…)."
+       },
+       {
+        "q": "Proposez-vous des factures conformes pour les entreprises et les ONG ?",
+        "a": "Oui, Hope Multiservices délivre des factures normalisées avec IFU pour vos notes de frais et vos missions."
+       },
+       {
+        "q": "Que se passe-t-il si mon vol a du retard ?",
+        "a": "Nous suivons votre numéro de vol. Votre chauffeur et votre concierge vous attendent sans frais supplémentaires, quelle que soit l'heure d'atterrissage."
+       }
+      ],
+      "en": [
+       {
+        "q": "How does payment work, especially from abroad?",
+        "a": "No payment is taken on the website. Once your request is confirmed, our team sends you a secure payment link (bank card or Mobile Money). Terms to be confirmed."
+       },
+       {
+        "q": "Do the homes have a generator and fibre internet?",
+        "a": "Each listing details the home's equipment (internet connection, back-up power…). Ask us about a specific property."
+       },
+       {
+        "q": "Can I book a driver for trips outside Cotonou?",
+        "a": "Yes. Our drivers cover the whole of Benin (Porto-Novo, Ouidah, Abomey, Parakou…)."
+       },
+       {
+        "q": "Do you issue compliant invoices for businesses and NGOs?",
+        "a": "Yes, Hope Multiservices issues standard invoices with a tax ID (IFU) for your expense claims and assignments."
+       },
+       {
+        "q": "What if my flight is delayed?",
+        "a": "We track your flight number. Your driver and concierge wait for you at no extra cost, whatever time you land."
+       }
+      ]
+     },
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "i18n": true
+      },
+      {
+       "key": "a",
+       "label": "Réponse",
+       "type": "long",
+       "i18n": true,
+       "optional": true,
+       "hint": "Sans réponse, la question n'est pas affichée."
+      }
+     ],
+     "keep": [],
+     "blank": {
+      "q": "",
+      "a": ""
+     }
+    }
+   ]
+  },
+  {
+   "label": "Titres des pages détaillées",
+   "fields": [
+    {
+     "label": "Atouts",
+     "group": "Logements",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.logement.highlights",
+      "en": "fiches:en.logement.highlights"
+     },
+     "values": {
+      "fr": "Les atouts du logement",
+      "en": "Why you'll like it"
+     }
+    },
+    {
+     "label": "Équipements",
+     "group": "Logements",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.logement.amenities",
+      "en": "fiches:en.logement.amenities"
+     },
+     "values": {
+      "fr": "Équipements",
+      "en": "Amenities"
+     }
+    },
+    {
+     "label": "Première date",
+     "group": "Logements",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.logement.start",
+      "en": "fiches:en.logement.start"
+     },
+     "values": {
+      "fr": "Arrivée",
+      "en": "Arrival"
+     }
+    },
+    {
+     "label": "Seconde date",
+     "group": "Logements",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.logement.end",
+      "en": "fiches:en.logement.end"
+     },
+     "values": {
+      "fr": "Départ",
+      "en": "Departure"
+     }
+    },
+    {
+     "label": "Produits similaires",
+     "group": "Logements",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.logement.similar",
+      "en": "fiches:en.logement.similar"
+     },
+     "values": {
+      "fr": "Logements similaires",
+      "en": "Similar homes"
+     }
+    },
+    {
+     "label": "Lien vers la liste",
+     "group": "Logements",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.logement.all",
+      "en": "fiches:en.logement.all"
+     },
+     "values": {
+      "fr": "Tous les logements",
+      "en": "All homes"
+     }
+    },
+    {
+     "label": "Atouts",
+     "group": "Véhicules",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.vehicule.highlights",
+      "en": "fiches:en.vehicule.highlights"
+     },
+     "values": {
+      "fr": "Inclus dans la location",
+      "en": "Included in the rental"
+     }
+    },
+    {
+     "label": "Équipements",
+     "group": "Véhicules",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.vehicule.amenities",
+      "en": "fiches:en.vehicule.amenities"
+     },
+     "values": {
+      "fr": "Équipements",
+      "en": "Features"
+     }
+    },
+    {
+     "label": "Pièces à fournir",
+     "group": "Véhicules",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.vehicule.requirements",
+      "en": "fiches:en.vehicule.requirements"
+     },
+     "values": {
+      "fr": "Pièces à fournir",
+      "en": "Documents required"
+     }
+    },
+    {
+     "label": "Première date",
+     "group": "Véhicules",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.vehicule.start",
+      "en": "fiches:en.vehicule.start"
+     },
+     "values": {
+      "fr": "Prise en charge",
+      "en": "Pick-up"
+     }
+    },
+    {
+     "label": "Seconde date",
+     "group": "Véhicules",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.vehicule.end",
+      "en": "fiches:en.vehicule.end"
+     },
+     "values": {
+      "fr": "Restitution",
+      "en": "Return"
+     }
+    },
+    {
+     "label": "Produits similaires",
+     "group": "Véhicules",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.vehicule.similar",
+      "en": "fiches:en.vehicule.similar"
+     },
+     "values": {
+      "fr": "Autres véhicules",
+      "en": "Other vehicles"
+     }
+    },
+    {
+     "label": "Lien vers la liste",
+     "group": "Véhicules",
+     "type": "text",
+     "keys": {
+      "fr": "fiches:fr.vehicule.all",
+      "en": "fiches:en.vehicule.all"
+     },
+     "values": {
+      "fr": "Tous les véhicules",
+      "en": "All vehicles"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "conciergerie:fr.meta.title",
+      "en": "conciergerie:en.meta.title"
+     },
+     "values": {
+      "fr": "Hope Conciergerie · Logements, véhicules et intendance à Cotonou",
+      "en": "Hope Conciergerie · Homes, vehicles and household management in Cotonou"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "conciergerie:fr.meta.description",
+      "en": "conciergerie:en.meta.description"
+     },
+     "values": {
+      "fr": "Location d'appartements, de villas et de véhicules avec ou sans chauffeur, intendance et démarches à Cotonou.",
+      "en": "Apartments, villas and vehicles to rent with or without a driver, household management and errands in Cotonou."
+     }
+    }
+   ]
+  }
+ ]
+}

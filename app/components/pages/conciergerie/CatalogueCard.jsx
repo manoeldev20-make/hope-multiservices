@@ -1,30 +1,33 @@
 import { ArrowRight, Car, House, MapPin } from "lucide-react";
 import { Link } from "react-router";
 
+import { Img } from "~/components/ui/Img";
 import { PhotoSoon } from "~/components/ui/Page";
-import { euro, fcfa, SHOW_DRAFT_PRICES, unit } from "~/config/pricing";
-import { conciergerie, FICHE_PATHS, LODGING_TYPES, VEHICLE_TYPES } from "~/content/conciergerie";
+import { euro, fcfa, showPrices, unit } from "~/config/pricing";
+import { conciergerie, LODGING_TYPES, productPath, VEHICLE_TYPES } from "~/content/conciergerie";
 import { tr } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
 import { cx } from "~/lib/cx";
 import { localePath } from "~/lib/links";
 
-/** Lien d'une offre : sa fiche, ou le formulaire de réservation pré-rempli. */
+/** Lien d'une offre : sa page détaillée, ou le formulaire de réservation pré-rempli. */
 export function itemPath(item, kind, locale) {
-  if (item.fiche && FICHE_PATHS[item.fiche]) return localePath(FICHE_PATHS[item.fiche], locale);
+  const page = productPath(item, kind);
+  if (page) return localePath(page, locale);
   const choice = encodeURIComponent(tr(item.title, locale));
   return localePath(`/conciergerie?type=${kind}&choix=${choice}#reservation`, locale);
 }
 
 /**
  * Carte commune aux logements et aux véhicules (page Conciergerie et « similaires » des fiches).
- * onSelect (page Conciergerie) : une offre sans fiche ouvre le formulaire de la page, sans recharger.
+ * onSelect (page Conciergerie) : une offre sans page détaillée ouvre le formulaire de la page, sans recharger.
  */
 export function CatalogueCard({ item, kind, onSelect }) {
   const locale = useLocale();
   const c = conciergerie[locale].card;
   const isVehicle = kind === "vehicule";
-  const hasFiche = Boolean(item.fiche && FICHE_PATHS[item.fiche]);
+  const hasFiche = Boolean(productPath(item, kind));
+  const priced = showPrices() && typeof item.price === "number";
   const type = tr((isVehicle ? VEHICLE_TYPES : LODGING_TYPES)[item.type], locale);
   const title = tr(item.title, locale);
   const facts = isVehicle
@@ -46,7 +49,7 @@ export function CatalogueCard({ item, kind, onSelect }) {
     >
       <div className={cx("relative w-[38%] shrink-0 overflow-hidden sm:aspect-[4/3] sm:w-auto", item.contain ? "bg-white" : "bg-surface")}>
         {item.image ? (
-          <img
+          <Img
             src={item.image}
             alt={tr(item.alt, locale) || title}
             loading="lazy"
@@ -80,9 +83,9 @@ export function CatalogueCard({ item, kind, onSelect }) {
           <span>
             <span className="block text-[14px] font-bold whitespace-nowrap text-brand sm:text-[15px]">
               {fcfa(item.price, locale)}
-              {SHOW_DRAFT_PRICES && <span className="font-medium text-muted"> {unit(item.unit, locale)}</span>}
+              {priced && <span className="font-medium text-muted"> {unit(item.unit, locale)}</span>}
             </span>
-            {SHOW_DRAFT_PRICES && <span className="block text-xs text-muted">{euro(item.price, locale)}</span>}
+            {priced && <span className="block text-xs text-muted">{euro(item.price, locale)}</span>}
           </span>
           <span
             title={hasFiche ? c.see : c.book}

@@ -9,6 +9,7 @@ import evenement from "~/assets/images/hotesses-evenement.webp";
 import hero from "~/assets/images/hotesses-hero.webp";
 import orientation from "~/assets/images/hotesses-orientation.webp";
 import passage from "~/assets/images/hotesses-passage.webp";
+import { editable } from "~/lib/editable";
 
 export const hostessImages = { hero, services: { entreprise, evenement, passage, orientation } };
 
@@ -256,4 +257,4 @@ const en = {
   ],
 };
 
-export const hotesses = { fr, en };
+export const hotesses = editable("hope-welcome", { fr, en });

@@ -35,7 +35,7 @@ export function stripLocale(pathname) {
  * Tant que le numéro n'est pas fourni, wa.me ouvre le choix du contact.
  */
 export function whatsappUrl(number, message) {
-  return `https://wa.me/${number ?? ""}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${String(number ?? "").replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 }
 
 /** Lien d'appel en un clic ; à défaut de numéro, renvoie vers la page Contact. */

@@ -7,6 +7,7 @@ import bannerImage from "~/assets/images/about-banner.webp";
 import introImage from "~/assets/images/about-intro.webp";
 import { ButtonLink } from "~/components/ui/Button";
 import { Trap } from "~/components/ui/Form";
+import { Img } from "~/components/ui/Img";
 import { useLocale } from "~/hooks/useLocale";
 import { useQuoteLink } from "~/hooks/useQuoteLink";
 import { useRequestForm } from "~/hooks/useRequestForm";
@@ -56,7 +57,7 @@ function FramedPhoto({ src, alt, position, className }) {
         aria-hidden="true"
         className="absolute top-5 right-0 bottom-0 left-5 rounded-2xl bg-gold"
       />
-      <img
+      <Img
         src={src}
         alt={alt}
         loading="lazy"
@@ -79,7 +80,7 @@ export function AboutBanner() {
   return (
     <section aria-labelledby="about-title" className="px-1 pt-1">
       <div className="relative isolate flex flex-col overflow-hidden rounded-[28px] bg-[#01266a] text-center sm:min-h-[580px] sm:justify-end lg:min-h-[640px] xl:rounded-[34px]">
-        <img
+        <Img
           src={bannerImage}
           alt={t("about.banner.imageAlt")}
           fetchPriority="high"

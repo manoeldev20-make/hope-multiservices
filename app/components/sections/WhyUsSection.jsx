@@ -4,6 +4,7 @@ import whyField from "~/assets/images/why-field.webp";
 import whyTeam from "~/assets/images/why-team.webp";
 import whyTraining from "~/assets/images/why-training.webp";
 import { ButtonLink } from "~/components/ui/Button";
+import { Img } from "~/components/ui/Img";
 import { site } from "~/config/site";
 import { useQuoteLink } from "~/hooks/useQuoteLink";
 import { cx } from "~/lib/cx";
@@ -108,7 +109,7 @@ function Photo({ id, className }) {
   return (
     <figure className={cx("relative overflow-hidden rounded-3xl", tone, className)}>
       {src ? (
-        <img
+        <Img
           src={src}
           alt={t(`why.photos.${id}.alt`)}
           loading="lazy"

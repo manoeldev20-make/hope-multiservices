@@ -1,0 +1,788 @@
+{
+ "id": "hope-welcome",
+ "name": "Hope Welcome",
+ "path": "/hotesses-accueil",
+ "photos": [
+  {
+   "key": "photo:/hotesses-accueil:bandeau",
+   "label": "Bandeau",
+   "file": "hotesses-hero"
+  },
+  {
+   "key": "photo:/hotesses-accueil:hotesses-entreprise",
+   "label": "Un accueil professionnel, partout où vous recevez : Hôtesse et visiteuse remplissant une fiche au comptoir d'accueil",
+   "file": "hotesses-entreprise"
+  },
+  {
+   "key": "photo:/hotesses-accueil:hotesses-evenement",
+   "label": "Un accueil professionnel, partout où vous recevez : Femme et homme souriants, badge autour du cou, lors d'une conférence",
+   "file": "hotesses-evenement"
+  },
+  {
+   "key": "photo:/hotesses-accueil:hotesses-passage",
+   "label": "Un accueil professionnel, partout où vous recevez : Hôtesse en manteau camel, badge autour du cou, devant un immeuble moderne",
+   "file": "hotesses-passage"
+  },
+  {
+   "key": "photo:/hotesses-accueil:hotesses-orientation",
+   "label": "Un accueil professionnel, partout où vous recevez : Agente d'accueil en veste claire consultant une tablette dans un hall",
+   "file": "hotesses-orientation"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Bandeau",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.eyebrow",
+      "en": "hope-welcome:en.hero.eyebrow"
+     },
+     "values": {
+      "fr": "Hope Multiservices",
+      "en": "Hope Multiservices"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.title",
+      "en": "hope-welcome:en.hero.title"
+     },
+     "values": {
+      "fr": "Hope Welcome",
+      "en": "Hope Welcome"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.highlight",
+      "en": "hope-welcome:en.hero.highlight"
+     },
+     "values": {
+      "fr": "Hôtesses & Services d'accueil",
+      "en": "Hostess & Reception Services"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.text",
+      "en": "hope-welcome:en.hero.text"
+     },
+     "values": {
+      "fr": "Hope Multiservices propose désormais des solutions de mise à disposition d'hôtesses et d'agents d'accueil qualifiés pour accompagner les entreprises, les institutions, les organisateurs d'événements et les établissements recevant du public.",
+      "en": "Hope Multiservices now provides qualified hostesses and reception staff to support businesses, institutions, event organisers and venues open to the public."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.cta",
+      "en": "hope-welcome:en.hero.cta"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Bouton WhatsApp",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.whatsapp",
+      "en": "hope-welcome:en.hero.whatsapp"
+     },
+     "values": {
+      "fr": "Écrire sur WhatsApp",
+      "en": "Chat on WhatsApp"
+     }
+    },
+    {
+     "label": "Message WhatsApp pré-rempli",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.whatsappMessage",
+      "en": "hope-welcome:en.hero.whatsappMessage"
+     },
+     "values": {
+      "fr": "je souhaite des informations sur Hope Welcome (hôtesses et services d'accueil)",
+      "en": "I would like some information about Hope Welcome (hostess and reception services)"
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.alt",
+      "en": "hope-welcome:en.hero.alt"
+     },
+     "values": {
+      "fr": "Deux hôtesses d'accueil souriantes, en tailleur, badge autour du cou",
+      "en": "Two smiling hostesses in tailored jackets, wearing name badges"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Ponctuel ou permanent",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.badge.title",
+      "en": "hope-welcome:en.hero.badge.title"
+     },
+     "values": {
+      "fr": "Ponctuel ou permanent",
+      "en": "One-off or permanent"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Ponctuel ou permanent",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.badge.text",
+      "en": "hope-welcome:en.hero.badge.text"
+     },
+     "values": {
+      "fr": "Selon vos besoins",
+      "en": "According to your needs"
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.trust.0",
+      "en": "hope-welcome:en.hero.trust.0"
+     },
+     "values": {
+      "fr": "Profils sélectionnés",
+      "en": "Selected profiles"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.trust.1",
+      "en": "hope-welcome:en.hero.trust.1"
+     },
+     "values": {
+      "fr": "Formés à l'accueil",
+      "en": "Trained in reception"
+     }
+    },
+    {
+     "label": "Élément 3",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.hero.trust.2",
+      "en": "hope-welcome:en.hero.trust.2"
+     },
+     "values": {
+      "fr": "Relation client",
+      "en": "Customer relations"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Prestations",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.eyebrow",
+      "en": "hope-welcome:en.services.eyebrow"
+     },
+     "values": {
+      "fr": "Nos prestations",
+      "en": "Our services"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.title",
+      "en": "hope-welcome:en.services.title"
+     },
+     "values": {
+      "fr": "Un accueil professionnel,",
+      "en": "A professional welcome,"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.highlight",
+      "en": "hope-welcome:en.services.highlight"
+     },
+     "values": {
+      "fr": "partout où vous recevez.",
+      "en": "wherever you receive guests."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.cta",
+      "en": "hope-welcome:en.services.cta"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Hôtesses d'accueil en entreprise",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.entreprise.title",
+      "en": "hope-welcome:en.services.items.entreprise.title"
+     },
+     "values": {
+      "fr": "Hôtesses d'accueil en entreprise",
+      "en": "Corporate hostesses"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Hôtesses d'accueil en entreprise",
+     "type": "lines",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.entreprise.points",
+      "en": "hope-welcome:en.services.items.entreprise.points"
+     },
+     "values": {
+      "fr": [
+       "Accueil et orientation des visiteurs",
+       "Gestion de l'accueil physique",
+       "Information et accompagnement des clients",
+       "Gestion des espaces de réception"
+      ],
+      "en": [
+       "Welcoming and directing visitors",
+       "Front desk management",
+       "Informing and assisting customers",
+       "Managing reception areas"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Hôtesses d'accueil en entreprise",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.entreprise.alt",
+      "en": "hope-welcome:en.services.items.entreprise.alt"
+     },
+     "values": {
+      "fr": "Hôtesse et visiteuse remplissant une fiche au comptoir d'accueil",
+      "en": "Hostess and visitor filling in a form at the reception desk"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Hôtesses événementielles",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.evenement.title",
+      "en": "hope-welcome:en.services.items.evenement.title"
+     },
+     "values": {
+      "fr": "Hôtesses événementielles",
+      "en": "Event hostesses"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Hôtesses événementielles",
+     "type": "lines",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.evenement.points",
+      "en": "hope-welcome:en.services.items.evenement.points"
+     },
+     "values": {
+      "fr": [
+       "Salons professionnels et foires",
+       "Conférences, séminaires et forums",
+       "Galas, cérémonies et soirées privées",
+       "Lancements de produits et événements institutionnels",
+       "Accueil et accompagnement des invités VIP"
+      ],
+      "en": [
+       "Trade shows and fairs",
+       "Conferences, seminars and forums",
+       "Galas, ceremonies and private parties",
+       "Product launches and institutional events",
+       "Welcoming and escorting VIP guests"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Hôtesses événementielles",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.evenement.alt",
+      "en": "hope-welcome:en.services.items.evenement.alt"
+     },
+     "values": {
+      "fr": "Femme et homme souriants, badge autour du cou, lors d'une conférence",
+      "en": "Smiling woman and man wearing badges at a conference"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Hôtesses pour points de passage et espaces publics",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.passage.title",
+      "en": "hope-welcome:en.services.items.passage.title"
+     },
+     "values": {
+      "fr": "Hôtesses pour points de passage et espaces publics",
+      "en": "Hostesses for transit points and public spaces"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Hôtesses pour points de passage et espaces publics",
+     "type": "lines",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.passage.points",
+      "en": "hope-welcome:en.services.items.passage.points"
+     },
+     "values": {
+      "fr": [
+       "Aéroports et espaces de transit",
+       "Hôtels et établissements touristiques",
+       "Centres commerciaux et espaces commerciaux",
+       "Gares, terminaux et espaces de transport",
+       "Points d'information et espaces d'accueil du public"
+      ],
+      "en": [
+       "Airports and transit areas",
+       "Hotels and tourist establishments",
+       "Shopping centres and retail spaces",
+       "Stations, terminals and transport hubs",
+       "Information points and public reception areas"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Hôtesses pour points de passage et espaces publics",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.passage.alt",
+      "en": "hope-welcome:en.services.items.passage.alt"
+     },
+     "values": {
+      "fr": "Hôtesse en manteau camel, badge autour du cou, devant un immeuble moderne",
+      "en": "Hostess in a camel coat, wearing a name badge, outside a modern building"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Personnel d'accueil et d'orientation",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.orientation.title",
+      "en": "hope-welcome:en.services.items.orientation.title"
+     },
+     "values": {
+      "fr": "Personnel d'accueil et d'orientation",
+      "en": "Reception and guidance staff"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Personnel d'accueil et d'orientation",
+     "type": "lines",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.orientation.points",
+      "en": "hope-welcome:en.services.items.orientation.points"
+     },
+     "values": {
+      "fr": [
+       "Agents d'accueil",
+       "Personnel d'information",
+       "Gestion des flux de visiteurs",
+       "Orientation et assistance du public"
+      ],
+      "en": [
+       "Reception agents",
+       "Information staff",
+       "Visitor flow management",
+       "Guidance and assistance for the public"
+      ]
+     }
+    },
+    {
+     "label": "Description de la photo",
+     "group": "Personnel d'accueil et d'orientation",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.services.items.orientation.alt",
+      "en": "hope-welcome:en.services.items.orientation.alt"
+     },
+     "values": {
+      "fr": "Agente d'accueil en veste claire consultant une tablette dans un hall",
+      "en": "Reception agent in a light jacket checking a tablet in a lobby"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Engagement",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.commitment.title",
+      "en": "hope-welcome:en.commitment.title"
+     },
+     "values": {
+      "fr": "Notre",
+      "en": "Our"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.commitment.highlight",
+      "en": "hope-welcome:en.commitment.highlight"
+     },
+     "values": {
+      "fr": "engagement",
+      "en": "commitment"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.commitment.text",
+      "en": "hope-welcome:en.commitment.text"
+     },
+     "values": {
+      "fr": "Hope Multiservices met à disposition des profils sélectionnés, présentables, dynamiques, professionnels et formés aux exigences de l'accueil et de la relation client.",
+      "en": "Hope Multiservices provides selected, well-presented, dynamic and professional staff, trained to meet the demands of reception work and customer relations."
+     }
+    },
+    {
+     "label": "Formules : texte",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.commitment.plansText",
+      "en": "hope-welcome:en.commitment.plansText"
+     },
+     "values": {
+      "fr": "Nous proposons des prestations ponctuelles ou permanentes, adaptées aux besoins de chaque client.",
+      "en": "We offer one-off or permanent services, tailored to each client's needs."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Prestation ponctuelle",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.commitment.plans.ponctuelle.title",
+      "en": "hope-welcome:en.commitment.plans.ponctuelle.title"
+     },
+     "values": {
+      "fr": "Prestation ponctuelle",
+      "en": "One-off service"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Prestation ponctuelle",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.commitment.plans.ponctuelle.text",
+      "en": "hope-welcome:en.commitment.plans.ponctuelle.text"
+     },
+     "values": {
+      "fr": "Pour un salon, une conférence, une cérémonie ou un lancement de produit.",
+      "en": "For a trade show, a conference, a ceremony or a product launch."
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Prestation permanente",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.commitment.plans.permanente.title",
+      "en": "hope-welcome:en.commitment.plans.permanente.title"
+     },
+     "values": {
+      "fr": "Prestation permanente",
+      "en": "Permanent service"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Prestation permanente",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.commitment.plans.permanente.text",
+      "en": "hope-welcome:en.commitment.plans.permanente.text"
+     },
+     "values": {
+      "fr": "Pour l'accueil au quotidien d'une entreprise, d'un hôtel ou d'un lieu public.",
+      "en": "For the day-to-day reception of a business, a hotel or a public place."
+     }
+    },
+    {
+     "label": "Bouton",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.commitment.choose",
+      "en": "hope-welcome:en.commitment.choose"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Phrase de conclusion",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.commitment.closing",
+      "en": "hope-welcome:en.commitment.closing"
+     },
+     "values": {
+      "fr": "Hope Multiservices – Votre partenaire pour un accueil professionnel et une expérience client de qualité.",
+      "en": "Hope Multiservices – Your partner for a professional welcome and a quality customer experience."
+     }
+    }
+   ]
+  },
+  {
+   "label": "Devis",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.quote.eyebrow",
+      "en": "hope-welcome:en.quote.eyebrow"
+     },
+     "values": {
+      "fr": "Devis",
+      "en": "Quote"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.quote.title",
+      "en": "hope-welcome:en.quote.title"
+     },
+     "values": {
+      "fr": "Demandez votre devis",
+      "en": "Request your quote"
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.quote.text",
+      "en": "hope-welcome:en.quote.text"
+     },
+     "values": {
+      "fr": "Entreprises, institutions, organisateurs d'événements : décrivez votre besoin, nous vous répondons sous 2 h ouvrées.",
+      "en": "Businesses, institutions, event organisers: describe your needs and we reply within 2 business hours."
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "type": "lines",
+     "keys": {
+      "fr": "hope-welcome:fr.quote.points",
+      "en": "hope-welcome:en.quote.points"
+     },
+     "values": {
+      "fr": [
+       "Une offre adaptée à votre besoin",
+       "Prestation ponctuelle ou permanente",
+       "Réponse sous 2 h ouvrées"
+      ],
+      "en": [
+       "An offer tailored to your needs",
+       "One-off or permanent service",
+       "Reply within 2 business hours"
+      ]
+     }
+    },
+    {
+     "label": "Élément 1",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.quote.plans.ponctuelle",
+      "en": "hope-welcome:en.quote.plans.ponctuelle"
+     },
+     "values": {
+      "fr": "Ponctuelle",
+      "en": "One-off"
+     }
+    },
+    {
+     "label": "Élément 2",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.quote.plans.permanente",
+      "en": "hope-welcome:en.quote.plans.permanente"
+     },
+     "values": {
+      "fr": "Permanente",
+      "en": "Permanent"
+     }
+    },
+    {
+     "label": "Bouton d'envoi",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.quote.submit",
+      "en": "hope-welcome:en.quote.submit"
+     },
+     "values": {
+      "fr": "Envoyer ma demande",
+      "en": "Send my request"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Fin de page",
+   "fields": [
+    {
+     "label": "Titre",
+     "group": "Un accueil VIP sur mesure ?",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.more.0.title",
+      "en": "hope-welcome:en.more.0.title"
+     },
+     "values": {
+      "fr": "Un accueil VIP sur mesure ?",
+      "en": "A bespoke VIP welcome?"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Un accueil VIP sur mesure ?",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.more.0.text",
+      "en": "hope-welcome:en.more.0.text"
+     },
+     "values": {
+      "fr": "Hope Signature organise l'accueil de vos délégations et invités de marque.",
+      "en": "Hope Signature organises the welcome of your delegations and distinguished guests."
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Un accueil VIP sur mesure ?",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.more.0.cta",
+      "en": "hope-welcome:en.more.0.cta"
+     },
+     "values": {
+      "fr": "Découvrir Hope Signature",
+      "en": "Discover Hope Signature"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vous êtes hôtesse ou agent d'accueil ?",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.more.1.title",
+      "en": "hope-welcome:en.more.1.title"
+     },
+     "values": {
+      "fr": "Vous êtes hôtesse ou agent d'accueil ?",
+      "en": "Are you a hostess or a reception agent?"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vous êtes hôtesse ou agent d'accueil ?",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.more.1.text",
+      "en": "hope-welcome:en.more.1.text"
+     },
+     "values": {
+      "fr": "Envoyez-nous votre candidature.",
+      "en": "Send us your application."
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Vous êtes hôtesse ou agent d'accueil ?",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.more.1.cta",
+      "en": "hope-welcome:en.more.1.cta"
+     },
+     "values": {
+      "fr": "Nous rejoindre",
+      "en": "Join us"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Google et partages WhatsApp",
+   "fields": [
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "hope-welcome:fr.meta.title",
+      "en": "hope-welcome:en.meta.title"
+     },
+     "values": {
+      "fr": "Hope Welcome · Hôtesses & Services d'accueil à Cotonou",
+      "en": "Hope Welcome · Hostess & Reception Services in Cotonou"
+     }
+    },
+    {
+     "label": "Description",
+     "type": "long",
+     "keys": {
+      "fr": "hope-welcome:fr.meta.description",
+      "en": "hope-welcome:en.meta.description"
+     },
+     "values": {
+      "fr": "Mise à disposition d'hôtesses et d'agents d'accueil qualifiés pour les entreprises, les événements et les lieux recevant du public. Prestations ponctuelles ou permanentes, sur devis.",
+      "en": "Qualified hostesses and reception staff for businesses, events and places open to the public. One-off or permanent services, on request."
+     }
+    }
+   ]
+  }
+ ]
+}

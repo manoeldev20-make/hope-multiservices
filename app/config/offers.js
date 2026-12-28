@@ -1,12 +1,13 @@
+import { editable } from "~/lib/editable";
+
 /**
- * « Offres du moment » de l'accueil (TDR §5).
+ * « Offres du moment » de l'accueil (TDR §5), modifiables dans le tableau de bord (Contenus, Accueil).
  * Une entrée : { brand: "care-clean" | "conciergerie" | "signature" | …,
- *                title: { fr, en }, text: { fr, en }, price?: { fr, en } }
+ *                title: { fr, en }, text: { fr, en }, price?: { fr, en }, from?, to? (jours inclus, "AAAA-MM-JJ") }
  * Tant que la liste est vide, la section est masquée sur le site en ligne
  * (des emplacements provisoires s'affichent seulement en développement).
  * Textes proposés le 2026-11-12, détails à confirmer par HOPE Groupe
  * (fréquences, interlocuteur unique, disponibilité Signature).
- * Passera dans le back-office en phase back-office.
  */
 export const offers = [
   {
@@ -34,3 +35,5 @@ export const offers = [
     },
   },
 ];
+
+editable("offres", { items: offers });

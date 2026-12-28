@@ -1,0 +1,1616 @@
+{
+ "id": "tarifs",
+ "name": "Tarifs",
+ "path": "/services",
+ "screen": "/tarifs",
+ "right": "pricing.edit",
+ "photos": [],
+ "sections": [
+  {
+   "label": "Cartes de l'accueil",
+   "fields": [
+    {
+     "label": "Hope Care & Clean",
+     "type": "price",
+     "key": "tarifs:services.accueil-care-clean",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Devis gratuit »"
+    },
+    {
+     "label": "Hope Conciergerie",
+     "type": "price",
+     "key": "tarifs:services.accueil-conciergerie",
+     "value": {
+      "price": 50000,
+      "unit": "jour",
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Sur devis »"
+    },
+    {
+     "label": "Hope Welcome",
+     "type": "price",
+     "key": "tarifs:services.accueil-hotesses-accueil",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Sur devis »"
+    },
+    {
+     "label": "Hope Signature",
+     "type": "price",
+     "key": "tarifs:services.accueil-signature",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Sur devis »"
+    }
+   ]
+  },
+  {
+   "label": "Care & Clean",
+   "fields": [
+    {
+     "label": "Ménage à domicile",
+     "type": "price",
+     "key": "tarifs:services.care-menage",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Devis gratuit »"
+    },
+    {
+     "label": "Garde d'enfants",
+     "type": "price",
+     "key": "tarifs:services.care-garde-enfants",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Devis gratuit »"
+    },
+    {
+     "label": "Cuisine et aide à domicile",
+     "type": "price",
+     "key": "tarifs:services.care-cuisine",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Devis gratuit »"
+    },
+    {
+     "label": "Accompagnement des personnes âgées",
+     "type": "price",
+     "key": "tarifs:services.care-seniors",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Devis gratuit »"
+    },
+    {
+     "label": "Nettoyage de bureaux",
+     "type": "price",
+     "key": "tarifs:services.care-bureaux",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Devis gratuit »"
+    },
+    {
+     "label": "Nettoyage industriel",
+     "type": "price",
+     "key": "tarifs:services.care-industriel",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Devis gratuit »"
+    },
+    {
+     "label": "Nettoyage après chantier",
+     "type": "price",
+     "key": "tarifs:services.care-chantier",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Devis gratuit »"
+    },
+    {
+     "label": "Remise en état",
+     "type": "price",
+     "key": "tarifs:services.care-remise-en-etat",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Devis gratuit »"
+    },
+    {
+     "label": "Formule Ponctuel",
+     "type": "price",
+     "key": "tarifs:services.care-formule-ponctuel",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    },
+    {
+     "label": "Formule Abonnement",
+     "type": "price",
+     "key": "tarifs:services.care-formule-abonnement",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    },
+    {
+     "label": "Formule Entreprise (sur devis)",
+     "type": "price",
+     "key": "tarifs:services.care-formule-entreprise",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    }
+   ]
+  },
+  {
+   "label": "Conciergerie",
+   "fields": [
+    {
+     "label": "Intendance",
+     "type": "price",
+     "key": "tarifs:services.conciergerie-service-1",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    },
+    {
+     "label": "Démarches",
+     "type": "price",
+     "key": "tarifs:services.conciergerie-service-2",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    },
+    {
+     "label": "Coordination",
+     "type": "price",
+     "key": "tarifs:services.conciergerie-service-3",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    },
+    {
+     "label": "Pack arrivée",
+     "type": "price",
+     "key": "tarifs:services.conciergerie-pack-arrivee",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    }
+   ]
+  },
+  {
+   "label": "Hope Welcome",
+   "fields": [
+    {
+     "label": "Hôtesses d'accueil en entreprise",
+     "type": "price",
+     "key": "tarifs:services.hotesses-entreprise",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    },
+    {
+     "label": "Hôtesses événementielles",
+     "type": "price",
+     "key": "tarifs:services.hotesses-evenement",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    },
+    {
+     "label": "Hôtesses pour points de passage et espaces publics",
+     "type": "price",
+     "key": "tarifs:services.hotesses-passage",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    },
+    {
+     "label": "Personnel d'accueil et d'orientation",
+     "type": "price",
+     "key": "tarifs:services.hotesses-orientation",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    },
+    {
+     "label": "Formule : Prestation ponctuelle",
+     "type": "price",
+     "key": "tarifs:services.hotesses-formule-ponctuelle",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    },
+    {
+     "label": "Formule : Prestation permanente",
+     "type": "price",
+     "key": "tarifs:services.hotesses-formule-permanente",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "rien n'est affiché"
+    }
+   ]
+  },
+  {
+   "label": "Guide touristique",
+   "fields": [
+    {
+     "label": "Demi-journée",
+     "type": "price",
+     "key": "tarifs:services.guide-demi-journee",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Communiqué avec la confirmation »"
+    },
+    {
+     "label": "Journée",
+     "type": "price",
+     "key": "tarifs:services.guide-journee",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Communiqué avec la confirmation »"
+    },
+    {
+     "label": "2 jours ou plus",
+     "type": "price",
+     "key": "tarifs:services.guide-multi-jours",
+     "value": {
+      "price": null,
+      "unit": null,
+      "from": true,
+      "text": null
+     },
+     "units": [
+      {
+       "value": "heure",
+       "label": "par heure"
+      },
+      {
+       "value": "jour",
+       "label": "par jour"
+      },
+      {
+       "value": "nuit",
+       "label": "par nuit"
+      },
+      {
+       "value": "semaine",
+       "label": "par semaine"
+      },
+      {
+       "value": "mois",
+       "label": "par mois"
+      },
+      {
+       "value": "séjour",
+       "label": "par séjour"
+      },
+      {
+       "value": "personne",
+       "label": "par personne"
+      },
+      {
+       "value": "prestation",
+       "label": "par prestation"
+      },
+      {
+       "value": "m2",
+       "label": "par m²"
+      }
+     ],
+     "without": "« Communiqué avec la confirmation »"
+    }
+   ]
+  },
+  {
+   "label": "Offres du moment",
+   "fields": [
+    {
+     "label": "Offres du moment",
+     "type": "list",
+     "item": "une offre",
+     "title": "title",
+     "key": "offres:items",
+     "value": [
+      {
+       "brand": "care-clean",
+       "title": {
+        "fr": "Formule Sérénité Maison",
+        "en": "Peace of Mind Home Plan"
+       },
+       "text": {
+        "fr": "Une maison entretenue, sans y penser. Nos équipes formées et vérifiées interviennent au rythme que vous choisissez, selon un contrat clair et ajustable.",
+        "en": "A well-kept home, without giving it a thought. Our trained and vetted teams come at the pace you choose, under a clear, adjustable contract."
+       }
+      },
+      {
+       "brand": "conciergerie",
+       "title": {
+        "fr": "Formule Temps Retrouvé",
+        "en": "Time Regained Plan"
+       },
+       "text": {
+        "fr": "Vos démarches avancent, votre temps vous appartient. Courses, formalités, coordination de vos prestataires : un interlocuteur unique s'occupe de tout, pour vous ou pour vos équipes.",
+        "en": "Your errands get done, your time is your own. Shopping, paperwork, coordinating your service providers: a single point of contact handles everything, for you or for your teams."
+       }
+      },
+      {
+       "brand": "signature",
+       "title": {
+        "fr": "Séjour Signature",
+        "en": "Signature Stay"
+       },
+       "text": {
+        "fr": "Votre séjour, pensé dans les moindres détails. Accueil, intendance et moments privés : une équipe dédiée vous accompagne avec discrétion, sur mesure.",
+        "en": "Your stay, planned down to the last detail. Welcome, household management and private moments: a dedicated team looks after you, discreetly and made to measure."
+       }
+      }
+     ],
+     "fields": [
+      {
+       "key": "brand",
+       "label": "Marque",
+       "type": "select",
+       "options": [
+        {
+         "value": "care-clean",
+         "label": "Hope Care & Clean"
+        },
+        {
+         "value": "conciergerie",
+         "label": "Hope Conciergerie"
+        },
+        {
+         "value": "signature",
+         "label": "Hope Signature"
+        },
+        {
+         "value": "hotesses-accueil",
+         "label": "Hope Welcome"
+        }
+       ]
+      },
+      {
+       "key": "title",
+       "label": "Titre",
+       "type": "text",
+       "i18n": true
+      },
+      {
+       "key": "text",
+       "label": "Texte",
+       "type": "long",
+       "i18n": true
+      },
+      {
+       "key": "price",
+       "label": "Prix affiché",
+       "type": "text",
+       "i18n": true,
+       "optional": true
+      },
+      {
+       "key": "from",
+       "label": "Visible du",
+       "type": "date",
+       "optional": true
+      },
+      {
+       "key": "to",
+       "label": "Au (inclus)",
+       "type": "date",
+       "optional": true,
+       "hint": "Sans dates, l'offre reste affichée."
+      },
+      {
+       "key": "off",
+       "label": "Masqué sur le site",
+       "type": "bool"
+      }
+     ],
+     "keep": [],
+     "blank": {
+      "brand": "care-clean",
+      "title": {
+       "fr": "",
+       "en": ""
+      },
+      "text": {
+       "fr": "",
+       "en": ""
+      },
+      "price": {
+       "fr": "",
+       "en": ""
+      },
+      "from": null,
+      "to": null
+     }
+    }
+   ]
+  },
+  {
+   "label": "Affichage des prix",
+   "fields": [
+    {
+     "label": "Afficher les prix sur le site",
+     "type": "bool",
+     "key": "tarifs:show",
+     "value": true,
+     "hint": "Sans prix, le site affiche « Tarif sur demande » partout."
+    },
+    {
+     "label": "Afficher l'équivalent en euros",
+     "type": "bool",
+     "key": "tarifs:euros",
+     "value": true
+    },
+    {
+     "label": "Mention avant un prix",
+     "type": "text",
+     "keys": {
+      "fr": "tarifs:fr.from",
+      "en": "tarifs:en.from"
+     },
+     "values": {
+      "fr": "À partir de",
+      "en": "From"
+     }
+    },
+    {
+     "label": "Précision sous les prix",
+     "type": "long",
+     "keys": {
+      "fr": "tarifs:fr.note",
+      "en": "tarifs:en.note"
+     },
+     "values": {
+      "fr": "Tarifs indicatifs en FCFA (équivalent en euros arrondi), confirmés avec votre devis.",
+      "en": "Indicative prices in CFA francs (rounded euro equivalent), confirmed with your quote."
+     }
+    },
+    {
+     "label": "Texte sans prix",
+     "type": "text",
+     "keys": {
+      "fr": "tarifs:fr.onRequest",
+      "en": "tarifs:en.onRequest"
+     },
+     "values": {
+      "fr": "Tarif sur demande",
+      "en": "Price on request"
+     }
+    }
+   ]
+  }
+ ]
+}

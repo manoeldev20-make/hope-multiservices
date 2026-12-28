@@ -5,7 +5,9 @@ import { ButtonLink } from "~/components/ui/Button";
 import { SectionHeading } from "~/components/ui/SectionHeading";
 import { getBrand } from "~/config/brands";
 import { offers } from "~/config/offers";
+import { tr } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
+import { useNow } from "~/hooks/useNow";
 import { useQuoteLink } from "~/hooks/useQuoteLink";
 
 // Emplacements provisoires, visibles uniquement en développement
@@ -19,7 +21,9 @@ export function OffersSection() {
   const { t } = useTranslation();
   const quote = useQuoteLink();
   const locale = useLocale();
-  const items = offers.length > 0 ? offers : import.meta.env.DEV ? PLACEHOLDERS : [];
+  const today = new Date(useNow() + 3600000).toISOString().slice(0, 10); // heure du Bénin
+  const current = offers.filter((o) => (!o.from || o.from <= today) && (!o.to || o.to >= today));
+  const items = current.length > 0 ? current : import.meta.env.DEV ? PLACEHOLDERS : [];
   if (items.length === 0) return null;
 
   return (
@@ -54,13 +58,13 @@ export function OffersSection() {
                 ) : (
                   <>
                     <h3 className="mt-4 font-sans text-xl font-bold tracking-[-0.01em] text-ink">
-                      {offer.title[locale]}
+                      {tr(offer.title, locale)}
                     </h3>
                     <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink/65">
-                      {offer.text[locale]}
+                      {tr(offer.text, locale)}
                     </p>
-                    {offer.price && (
-                      <p className="mt-5 text-lg font-bold text-brand">{offer.price[locale]}</p>
+                    {tr(offer.price, locale) && (
+                      <p className="mt-5 text-lg font-bold text-brand">{tr(offer.price, locale)}</p>
                     )}
                   </>
                 )}

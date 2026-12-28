@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { ButtonLink } from "~/components/ui/Button";
 import { getBrand } from "~/config/brands";
-import { euro, fcfa, SHOW_DRAFT_PRICES, unit } from "~/config/pricing";
+import { euro, fcfa, priceLabel, servicePrice, unit } from "~/config/pricing";
 import { brandPath } from "~/config/navigation";
 import { useLocale } from "~/hooks/useLocale";
 import { localePath } from "~/lib/links";
@@ -50,6 +50,7 @@ export function ServicesSection() {
           {SERVICE_BRANDS.map((id) => {
             const brand = getBrand(id);
             const Icon = brand.icon;
+            const price = servicePrice(`accueil-${id}`, locale);
             return (
               <li
                 key={id}
@@ -66,21 +67,20 @@ export function ServicesSection() {
                   {t(`services.items.${id}`)}
                 </p>
 
-                {/* Tarif indicatif « à partir de » en FCFA et en euros (config/pricing.js) ;
-                    Care & Clean : devis gratuit ; Signature : sur devis, sans prix (TDR §5) */}
+                {/* Prix réglé dans le tableau de bord (config/pricing.js) ; sans prix : « Devis gratuit » ou « Sur devis » */}
                 <p className="mt-5 text-sm text-muted">
-                  {brand.showPrices && brand.priceFrom && SHOW_DRAFT_PRICES ? (
+                  {price && !price.text ? (
                     <>
-                      {t("services.priceFrom")}{" "}
+                      {price.from && <>{priceLabel("from", locale)} </>}
                       <strong className="text-base font-bold whitespace-nowrap text-brand">
-                        {fcfa(brand.priceFrom, locale)}
+                        {fcfa(price.price, locale)}
                       </strong>{" "}
-                      <span className="whitespace-nowrap">{unit(brand.priceUnit, locale)}</span>
-                      <span className="mt-0.5 block text-xs">{euro(brand.priceFrom, locale)}</span>
+                      <span className="whitespace-nowrap">{unit(price.unit, locale)}</span>
+                      <span className="mt-0.5 block text-xs">{euro(price.price, locale)}</span>
                     </>
                   ) : (
                     <strong className="text-base font-bold text-brand">
-                      {brand.freeQuote ? t("services.freeQuote") : t("services.onQuote")}
+                      {price?.text ?? (brand.freeQuote ? t("services.freeQuote") : t("services.onQuote"))}
                     </strong>
                   )}
                 </p>

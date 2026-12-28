@@ -1,10 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useOutletContext } from "react-router";
-import { Badge, DemoBadge, Empty, PageHeader, Panel, cx } from "~/components/ui";
+import { Badge, DemoBadge, Empty, PageHeader, Panel, Resource, cx } from "~/components/ui";
+import { useResource } from "~/hooks/useResource";
 import { addDays, duration, fcfa, formatDay, formatMonth, formatStamp, toDay } from "~/lib/format";
 import { BRANDS, METHODS, REFUND_STATUS, REQUEST_TYPES } from "~/lib/labels";
-import { customerName, itemName, vehicleName } from "~/lib/lookup";
+import { customerName, itemName } from "~/lib/lookup";
 import { useTodo } from "~/lib/useTodo";
 import { useStore } from "~/store/StoreProvider";
 
@@ -37,24 +38,35 @@ const Group = ({ title, rows, total = rows.length, demo, render }) => rows.lengt
   </section>
 );
 
-function Movements({ day, title }) {
-  const { db } = useStore();
-  const rows = [
-    ...db.bookings.filter((b) => b.from === day && ["confirmee", "en_cours"].includes(b.status)).map((b) => ({ b, type: "Arrivée", time: b.fromTime })),
-    ...db.bookings.filter((b) => b.to === day && b.status === "en_cours").map((b) => ({ b, type: "Départ", time: b.toTime })),
-  ].sort((a, z) => a.time.localeCompare(z.time));
+/** Arrivées et départs du planning. Une demande encore en option n'est pas une arrivée. */
+function Movements({ day, title, planning }) {
+  const rows = planning.data.filter((e) => e.type === "reservation").flatMap((e) => [e.start === day && { e, type: "Arrivée" }, e.end === day && { e, type: "Départ" }].filter(Boolean));
+  const name = (e) => planning.products.find((p) => p.kind === e.kind && p.id === e.product)?.name ?? "";
   return (
     <div>
       <h3 className="px-4 pt-4 pb-1 text-[13px] sm:px-5">{title} <span className="font-medium text-muted">· {formatDay(day)}</span></h3>
       {rows.length ? (
         <ul className="divide-y divide-line">
-          {rows.map(({ b, type, time }) => (
-            <Row key={type + b.id} to={`/reservations/${b.id}`} title={customerName(db, b.customerId)} sub={vehicleName(db, b.vehicleId) || itemName(db, b.kind, b.itemId)}
-              aside={<span className="text-right"><span className="block font-bold tabular-nums">{time}</span><span className={cx("text-xs font-semibold", type === "Arrivée" ? "text-ok" : "text-gold-dark")}>{type}</span></span>} />
-          ))}
+          {rows.map(({ e, type }) => <Row key={type + e.id} to="/planning" title={e.name || "Client à préciser"} sub={name(e)} aside={<span className={cx("text-xs font-semibold", type === "Arrivée" ? "text-ok" : "text-gold-dark")}>{type}</span>} />)}
         </ul>
       ) : <p className="px-4 pb-4 text-muted sm:px-5">Aucune arrivée ni départ.</p>}
     </div>
+  );
+}
+
+function Today() {
+  const today = toDay();
+  const tomorrow = addDays(today, 1);
+  const planning = useResource("/planning", { params: { from: today, to: tomorrow } });
+  return (
+    <Panel title="Arrivées et départs" action={<Link to="/planning" className="font-semibold text-brand hover:underline">Planning</Link>} flush>
+      <Resource {...planning}>
+        {planning.data && <>
+          <Movements day={today} title="Aujourd'hui" planning={planning.data} />
+          <div className="border-t border-line"><Movements day={tomorrow} title="Demain" planning={planning.data} /></div>
+        </>}
+      </Resource>
+    </Panel>
   );
 }
 
@@ -80,7 +92,7 @@ export function Home() {
   const todo = useTodo();
   const { total, items } = useOutletContext().data?.requests ?? { total: 0, items: [] };
   const count = Object.values(todo).reduce((sum, list) => sum + list.length, total);
-  const side = can("bookings.edit") || can("payments.view");
+  const side = can("planning.edit") || can("payments.view");
   return (
     <>
       <PageHeader title={`Bonjour ${user.name.split(" ")[0]}`} text={count ? `${count} élément${count > 1 ? "s" : ""} à traiter.` : "Tout est à jour."} />
@@ -105,12 +117,7 @@ export function Home() {
         </Panel>
         {side && (
           <div className="grid gap-5">
-            {can("bookings.edit") && (
-              <Panel title="Arrivées et départs" action={<DemoBadge />} flush>
-                <Movements day={toDay()} title="Aujourd'hui" />
-                <div className="border-t border-line"><Movements day={addDays(toDay(), 1)} title="Demain" /></div>
-              </Panel>
-            )}
+            {can("planning.edit") && <Today />}
             {can("payments.view") && <Month />}
           </div>
         )}

@@ -7,46 +7,89 @@ import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { CatalogueCard } from "~/components/pages/conciergerie/CatalogueCard";
 import { ButtonLink } from "~/components/ui/Button";
 import { Consent, Field, FormError, Input, SubmitButton, Trap } from "~/components/ui/Form";
+import { Img } from "~/components/ui/Img";
 import { iconFor } from "~/components/ui/icons";
 import { Breadcrumbs, Photo, Section } from "~/components/ui/Page";
-import { euro, fcfa, fcfaWithEuro, priceLabel, SHOW_DRAFT_PRICES, unit } from "~/config/pricing";
+import { euro, extra, fcfa, fcfaWithEuro, priceLabel, showPrices, unit } from "~/config/pricing";
 import { site } from "~/config/site";
-import { conciergerie, LODGINGS, VEHICLES } from "~/content/conciergerie";
-import { ficheLabels, FICHES } from "~/content/fiches";
+import { conciergerie, LODGING_TYPES, LODGINGS, productPage, VEHICLE_TYPES, VEHICLES } from "~/content/conciergerie";
+import { ficheLabels, ficheTitles } from "~/content/fiches";
 import { useSetActionBarMain } from "~/hooks/useActionBar";
 import { tr } from "~/hooks/useContent";
 import { useLocale } from "~/hooks/useLocale";
 import { useRequestForm } from "~/hooks/useRequestForm";
 import { cx } from "~/lib/cx";
+import { useContentReady } from "~/lib/editable";
 import { formatDate, greeting, todayIso } from "~/lib/forms";
 import { localePath, whatsappUrl } from "~/lib/links";
 
 /*
-  Modèle commun des fiches Hope Conciergerie (logement ou véhicule), repris de la version v3.
-  Contenu : content/fiches.js. La carte de réservation envoie une demande (pas de paiement en ligne).
+  Modèle commun des pages détaillées de Hope Conciergerie (logement ou véhicule), repris de la version v3.
+  Contenu : le produit du catalogue (content/conciergerie.js), modifiable dans les écrans Logements et Véhicules.
+  Ce qui n'est pas rempli est masqué. La carte de réservation envoie une demande (pas de paiement en ligne).
 */
+
+const lines = (value, locale) => (value?.[locale]?.length ? value[locale] : value?.fr) ?? [];
+
+/** Textes du produit dans la langue de la page. */
+function inLocale(item, kind, locale) {
+  const text = (value) => tr(value, locale) ?? "";
+  const list = (items, fields) => (items ?? []).map((x) => ({ ...x, ...Object.fromEntries(fields.map((f) => [f, text(x[f])])) }));
+  const type = (kind === "logement" ? LODGING_TYPES : VEHICLE_TYPES)[item.type];
+  const details = text(item.details);
+  return {
+    category: text(type),
+    title: text(item.pageTitle) || text(item.title),
+    subtitle: text(item.subtitle) || item.area,
+    meta: text(item.meta) || `${text(item.title)}, ${item.area}. ${details}`,
+    facts: item.facts?.length ? list(item.facts, ["label"]) : details.split(" · ").filter(Boolean).map((label) => ({ icon: "CircleCheck", label })),
+    highlights: list(item.highlights, ["title", "text"]),
+    description: text(item.description).split(/\n+/).filter(Boolean),
+    rooms: (item.rooms ?? []).map((r) => ({ ...r, title: text(r.title), items: lines(r.items, locale) })),
+    amenities: list(item.amenities, ["label"]),
+    requirements: lines(item.requirements, locale),
+    requirementsNote: text(item.requirementsNote),
+    location: text(item.location),
+    locationNote: text(item.locationNote),
+    pois: list(item.pois, ["label", "detail"]),
+    conditions: list(item.conditions, ["title", "text"]),
+    options: list(item.options, ["label"]),
+    titles: ficheTitles[locale][kind],
+  };
+}
+
+/** Titre et description de la page pour Google et WhatsApp (routes/conciergerie-fiche.jsx). */
+export function ficheMeta(slug, locale) {
+  const found = productPage(slug);
+  if (!found) return null;
+  const { title, meta } = inLocale(found.item, found.kind, locale);
+  return { title, meta };
+}
 
 export default function FichePage() {
   const { slug } = useParams();
   const locale = useLocale();
-  const fiche = FICHES[slug];
+  const ready = useContentReady();
+  const { item, kind } = productPage(slug) ?? {};
   const L = ficheLabels[locale];
   const crumbs = conciergerie[locale].breadcrumb;
 
   // Barre mobile : le prix et « Réserver » restent sous le pouce, la carte de réservation est plus bas
-  const price = fiche?.booking.price;
+  const priced = showPrices() && typeof item?.price === "number";
   useSetActionBarMain(
-    fiche
+    item
       ? {
           label: L.bar,
-          sub: SHOW_DRAFT_PRICES ? `${L.barFrom} ${fcfa(price, locale)} ${unit(fiche.booking.unit, locale)}` : undefined,
+          sub: priced ? `${L.barFrom} ${fcfa(item.price, locale)} ${unit(item.unit, locale)}` : undefined,
           track: "fiche_bar",
           onClick: () => document.getElementById("reserver")?.scrollIntoView({ behavior: "smooth", block: "start" }),
         }
       : null,
   );
 
-  if (!fiche) {
+  if (!item) {
+    // Produit ajouté depuis la dernière mise en ligne : on attend le contenu publié avant de dire qu'il n'existe pas
+    if (!ready) return <Section><div className="h-96" aria-busy="true" /></Section>;
     return (
       <Section>
         <p className="text-center text-lg text-ink/70">{L.notFound}</p>
@@ -57,10 +100,10 @@ export default function FichePage() {
     );
   }
 
-  const f = fiche[locale];
-  const isLodging = fiche.kind === "logement";
+  const f = inLocale(item, kind, locale);
+  const isLodging = kind === "logement";
   const listPath = isLodging ? "/conciergerie#logements" : "/conciergerie#vehicules";
-  const similar = (isLodging ? LODGINGS : VEHICLES).filter((i) => i.fiche !== fiche.id && i.image).slice(0, 3);
+  const similar = (isLodging ? LODGINGS : VEHICLES).filter((i) => i.id !== item.id && i.image).slice(0, 3);
 
   return (
     <>
@@ -80,16 +123,16 @@ export default function FichePage() {
             </h1>
             <p className="mt-3 flex items-center gap-2 text-[15px] text-muted">
               {isLodging ? <MapPin className="size-4 text-gold-dark" aria-hidden="true" /> : <Car className="size-4 text-gold-dark" aria-hidden="true" />}
-              {f.subtitle} · {L.ref} {fiche.ref}
+              {f.subtitle}{item.ref && ` · ${L.ref} ${item.ref}`}
             </p>
-            <Gallery gallery={fiche.gallery} locale={locale} label={L.photo} />
+            <Gallery gallery={item.photos?.length ? item.photos : [{ src: item.image, alt: item.alt, contain: item.contain }]} locale={locale} label={L.photo} />
           </div>
         </div>
       </section>
 
       <Section tone="surface">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
-          <div className="grid gap-6">
+          <div className="grid content-start gap-6">
             <ul className="flex flex-wrap gap-2.5">
               {f.facts.map((fact) => {
                 const Icon = iconFor(fact.icon);
@@ -102,28 +145,30 @@ export default function FichePage() {
               })}
             </ul>
 
-            <Block title={f.highlightsTitle}>
-              <ul className="grid gap-4">
-                {f.highlights.map((h) => {
-                  const Icon = iconFor(h.icon);
-                  return (
-                    <li key={h.title} className="flex gap-4">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-gold">
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <span>
-                        <span className="block font-semibold text-ink">{h.title}</span>
-                        {h.text && <span className="mt-1 block text-[15px] leading-relaxed text-muted">{h.text}</span>}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Block>
+            {f.highlights.length > 0 && (
+              <Block title={f.titles.highlights}>
+                <ul className="grid gap-4">
+                  {f.highlights.map((h) => {
+                    const Icon = iconFor(h.icon);
+                    return (
+                      <li key={h.title} className="flex gap-4">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-gold">
+                          <Icon className="size-5" aria-hidden="true" />
+                        </span>
+                        <span>
+                          <span className="block font-semibold text-ink">{h.title}</span>
+                          {h.text && <span className="mt-1 block text-[15px] leading-relaxed text-muted">{h.text}</span>}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Block>
+            )}
 
-            {f.description && <About paragraphs={f.description} L={L} />}
+            {f.description.length > 0 && <About paragraphs={f.description} L={L} />}
 
-            {f.rooms && (
+            {f.rooms.length > 0 && (
               <Block title={L.rooms}>
                 <ul className="grid gap-4 sm:grid-cols-3">
                   {f.rooms.map((room) => {
@@ -144,8 +189,8 @@ export default function FichePage() {
               </Block>
             )}
 
-            {f.amenities && (
-              <Block title={f.amenitiesTitle}>
+            {f.amenities.length > 0 && (
+              <Block title={f.titles.amenities}>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {f.amenities.map((a) => {
                     const Icon = iconFor(a.icon);
@@ -160,63 +205,69 @@ export default function FichePage() {
               </Block>
             )}
 
-            {f.requirements && (
-              <Block title={f.requirements.title}>
+            {f.requirements.length > 0 && (
+              <Block title={f.titles.requirements}>
                 <ul className="grid gap-3">
-                  {f.requirements.items.map((line) => (
+                  {f.requirements.map((line) => (
                     <li key={line} className="flex items-start gap-3 text-[15px] text-ink">
                       <Check className="mt-0.5 size-4 shrink-0 text-gold-dark" strokeWidth={2.75} aria-hidden="true" />
                       {line}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 rounded-xl bg-gold-soft px-4 py-3 text-sm font-medium text-gold-dark">{f.requirements.note}</p>
+                {f.requirementsNote && <p className="mt-4 rounded-xl bg-gold-soft px-4 py-3 text-sm font-medium text-gold-dark">{f.requirementsNote}</p>}
               </Block>
             )}
 
             {f.location && (
               <Block title={L.location}>
-                <p className="text-[15px] leading-relaxed text-ink/75">{f.location.text}</p>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-3">
-                  {f.location.pois.map((poi) => {
-                    const Icon = iconFor(poi.icon);
-                    return (
-                      <li key={poi.label} className="rounded-2xl bg-surface p-4">
-                        <Icon className="size-5 text-brand" aria-hidden="true" />
-                        <p className="mt-2 text-sm font-semibold text-ink">{poi.label}</p>
-                        <p className="text-sm text-muted">{poi.detail}</p>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-                  <LockKeyhole className="size-4 text-gold-dark" aria-hidden="true" />
-                  {f.location.note}
-                </p>
+                <p className="text-[15px] leading-relaxed text-ink/75">{f.location}</p>
+                {f.pois.length > 0 && (
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+                    {f.pois.map((poi) => {
+                      const Icon = iconFor(poi.icon);
+                      return (
+                        <li key={poi.label} className="rounded-2xl bg-surface p-4">
+                          <Icon className="size-5 text-brand" aria-hidden="true" />
+                          <p className="mt-2 text-sm font-semibold text-ink">{poi.label}</p>
+                          <p className="text-sm text-muted">{poi.detail}</p>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+                {f.locationNote && (
+                  <p className="mt-4 flex items-center gap-2 text-sm text-muted">
+                    <LockKeyhole className="size-4 text-gold-dark" aria-hidden="true" />
+                    {f.locationNote}
+                  </p>
+                )}
               </Block>
             )}
 
-            <Block title={L.conditions}>
-              <div className="grid gap-2">
-                {f.conditions.map((cond, i) => {
-                  const Icon = iconFor(cond.icon);
-                  return (
-                    <details key={cond.title} open={i === 0} className="group rounded-2xl bg-surface px-5">
-                      <summary className="flex cursor-pointer list-none items-center gap-3 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                        <Icon className="size-5 text-brand" aria-hidden="true" />
-                        <span className="flex-1">{cond.title}</span>
-                        <ChevronDown className="size-4 text-muted transition-transform group-open:rotate-180" aria-hidden="true" />
-                      </summary>
-                      <p className="pb-5 text-[15px] leading-relaxed text-ink/70">{cond.text}</p>
-                    </details>
-                  );
-                })}
-              </div>
-            </Block>
+            {f.conditions.length > 0 && (
+              <Block title={L.conditions}>
+                <div className="grid gap-2">
+                  {f.conditions.map((cond, i) => {
+                    const Icon = iconFor(cond.icon);
+                    return (
+                      <details key={cond.title} open={i === 0} className="group rounded-2xl bg-surface px-5">
+                        <summary className="flex cursor-pointer list-none items-center gap-3 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                          <Icon className="size-5 text-brand" aria-hidden="true" />
+                          <span className="flex-1">{cond.title}</span>
+                          <ChevronDown className="size-4 text-muted transition-transform group-open:rotate-180" aria-hidden="true" />
+                        </summary>
+                        <p className="pb-5 text-[15px] leading-relaxed text-ink/70">{cond.text}</p>
+                      </details>
+                    );
+                  })}
+                </div>
+              </Block>
+            )}
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <BookingCard fiche={fiche} f={f} L={L} />
+            <BookingCard item={item} kind={kind} f={f} L={L} />
           </aside>
         </div>
       </Section>
@@ -225,17 +276,17 @@ export default function FichePage() {
         <Section labelledBy="similar-title">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h2 id="similar-title" className="text-[1.75rem] font-bold tracking-[-0.03em] text-ink sm:text-4xl">
-              {f.similar}
+              {f.titles.similar}
             </h2>
             <Link to={localePath(listPath, locale)} className="flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:text-brand-dark">
-              {f.all}
+              {f.titles.all}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {similar.map((item) => (
-              <li key={item.id}>
-                <CatalogueCard item={item} kind={fiche.kind} />
+            {similar.map((other) => (
+              <li key={other.id}>
+                <CatalogueCard item={other} kind={kind} />
               </li>
             ))}
           </ul>
@@ -267,7 +318,7 @@ function Gallery({ gallery, locale, label }) {
           current.contain ? "bg-white ring-1 ring-line" : "bg-surface",
         )}
       >
-        <img
+        <Img
           src={current.src}
           alt={tr(current.alt, locale)}
           fetchPriority="high"
@@ -370,14 +421,18 @@ function About({ paragraphs, L }) {
 
 /* ───────────── Carte de réservation ───────────── */
 
-function BookingCard({ fiche, f, L }) {
+function BookingCard({ item, kind, f, L }) {
   const locale = useLocale();
   const id = useId();
-  const { booking } = fiche;
+  const vehicle = kind === "vehicule";
+  const both = vehicle && item.driver.length === 2; // avec ou sans chauffeur, au choix
   const B = L.booking;
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
-  const [withDriver, setWithDriver] = useState(true);
+  const [driver, setDriver] = useState(true);
+  const withDriver = both ? driver : vehicle && item.driver.includes("avec");
+  const price = both && driver && typeof item.driverPrice === "number" ? item.driverPrice : item.price;
+  const priced = showPrices() && typeof price === "number";
   const [options, setOptions] = useState([]);
   const [contact, setContact] = useState({ name: "", phone: "" });
   const request = useRequestForm();
@@ -391,14 +446,14 @@ function BookingCard({ fiche, f, L }) {
       type: "conciergerie",
       form: e.currentTarget,
       locale,
-      title: B.mailTitle(f.title, fiche.ref),
-      details: [["listing", B.listing, `${f.title} (${L.ref} ${fiche.ref})`]],
+      title: B.mailTitle(f.title, item.ref),
+      details: [["listing", B.listing, item.ref ? `${f.title} (${L.ref} ${item.ref})` : f.title]],
       fields: [
-        ["start", f.startLabel, formatDate(start)],
-        ["end", f.endLabel, formatDate(end)],
-        ...(booking.driverChoice ? [["formula", B.formula, withDriver ? B.withDriver : B.withoutDriver]] : []),
-        ["options", B.options, options.map((o) => f.options[o]).join(", ")],
-        ["price", priceLabel("from", locale), `${fcfaWithEuro(booking.price, locale)} ${unit(booking.unit, locale)}`],
+        ["start", f.titles.start, formatDate(start)],
+        ["end", f.titles.end, formatDate(end)],
+        ...(vehicle ? [["formula", B.formula, withDriver ? B.withDriver : B.withoutDriver]] : []),
+        ["options", B.options, f.options.filter((o) => options.includes(o.id)).map((o) => [o.label, extra(o, locale)].filter(Boolean).join(" : ")).join(", ")],
+        ["price", priceLabel("from", locale), priced ? `${fcfaWithEuro(price, locale)} ${unit(item.unit, locale)}` : fcfa(price, locale)],
         ["name", t("form.name"), contact.name.trim()],
         ["phone", t("form.phone"), contact.phone.trim()],
       ],
@@ -408,16 +463,16 @@ function BookingCard({ fiche, f, L }) {
   return (
     <form id="reserver" onSubmit={onSubmit} className="scroll-mt-24 rounded-3xl bg-white p-6 shadow-[0_24px_60px_-30px_rgba(1,49,131,0.35)] ring-1 ring-line sm:p-7">
       <p className="text-2xl font-bold tracking-[-0.02em] text-brand">
-        {fcfa(booking.price, locale)}
-        {SHOW_DRAFT_PRICES && <span className="text-base font-medium text-muted"> {unit(booking.unit, locale)}</span>}
+        {fcfa(price, locale)}
+        {priced && <span className="text-base font-medium text-muted"> {unit(item.unit, locale)}</span>}
       </p>
-      {SHOW_DRAFT_PRICES && (
+      {priced && (
         <p className="mt-1 text-xs text-muted">
-          {euro(booking.price, locale)} {unit(booking.unit, locale)} · {priceLabel("note", locale)}
+          {euro(price, locale) && `${euro(price, locale)} ${unit(item.unit, locale)} · `}{priceLabel("note", locale)}
         </p>
       )}
 
-      {booking.driverChoice && (
+      {both && (
         <div role="group" aria-label={B.formula} className="mt-6 grid grid-cols-2 rounded-full bg-surface p-1 ring-1 ring-line">
           {[
             [false, B.withoutDriver],
@@ -427,7 +482,7 @@ function BookingCard({ fiche, f, L }) {
               key={label}
               type="button"
               aria-pressed={withDriver === value}
-              onClick={() => setWithDriver(value)}
+              onClick={() => setDriver(value)}
               className={cx("rounded-full py-2.5 text-sm font-semibold transition-colors", withDriver === value ? "bg-brand text-white" : "text-ink/70 hover:text-brand")}
             >
               {label}
@@ -437,27 +492,30 @@ function BookingCard({ fiche, f, L }) {
       )}
 
       <div className="mt-5 grid grid-cols-2 gap-3">
-        <Field label={f.startLabel} required htmlFor={`${id}-start`}>
+        <Field label={f.titles.start} required htmlFor={`${id}-start`}>
           <Input id={`${id}-start`} type="date" required min={todayIso()} value={start} onChange={(e) => setStart(e.target.value)} className="px-3" />
         </Field>
-        <Field label={f.endLabel} required htmlFor={`${id}-end`}>
+        <Field label={f.titles.end} required htmlFor={`${id}-end`}>
           <Input id={`${id}-end`} type="date" required min={start || todayIso()} value={end} onChange={(e) => setEnd(e.target.value)} className="px-3" />
         </Field>
       </div>
 
-      <fieldset className="mt-5">
-        <legend className="mb-2 text-sm font-medium text-ink">{B.options}</legend>
-        <ul className="grid gap-2">
-          {booking.options.map((o) => (
-            <li key={o}>
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl bg-surface px-3.5 py-3 text-sm text-ink">
-                <input type="checkbox" checked={options.includes(o)} onChange={() => toggle(o)} className="size-4 accent-[#013183]" />
-                {f.options[o]}
-              </label>
-            </li>
-          ))}
-        </ul>
-      </fieldset>
+      {f.options.length > 0 && (
+        <fieldset className="mt-5">
+          <legend className="mb-2 text-sm font-medium text-ink">{B.options}</legend>
+          <ul className="grid gap-2">
+            {f.options.map((o) => (
+              <li key={o.id}>
+                <label className="flex cursor-pointer items-center gap-3 rounded-xl bg-surface px-3.5 py-3 text-sm text-ink">
+                  <input type="checkbox" checked={options.includes(o.id)} onChange={() => toggle(o.id)} className="size-4 accent-[#013183]" />
+                  <span className="flex-1">{o.label}</span>
+                  {extra(o, locale) && <span className="font-semibold text-brand">{extra(o, locale)}</span>}
+                </label>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      )}
 
       {site.apiBaseUrl && (
         <div className="mt-5 grid gap-4">
@@ -472,7 +530,7 @@ function BookingCard({ fiche, f, L }) {
         </div>
       )}
 
-      <SubmitButton disabled={request.sending} className="mt-6 w-full" data-track="booking_submit" data-service={fiche.id}>
+      <SubmitButton disabled={request.sending} className="mt-6 w-full" data-track="booking_submit" data-service={item.id}>
         {B.submit}
       </SubmitButton>
       <p className="mt-3 text-center text-xs text-muted">{B.note}</p>
@@ -489,7 +547,7 @@ function BookingCard({ fiche, f, L }) {
       )}
       {request.status === "error" && <FormError {...request} className="mt-4 text-center" />}
       <a
-        href={whatsappUrl(site.contact.whatsapp, `${greeting(locale)}${B.questionMessage(f.title, fiche.ref)}`)}
+        href={whatsappUrl(site.contact.whatsapp, `${greeting(locale)}${B.questionMessage(f.title, item.ref)}`)}
         target="_blank"
         rel="noopener noreferrer"
         data-track="whatsapp_click"

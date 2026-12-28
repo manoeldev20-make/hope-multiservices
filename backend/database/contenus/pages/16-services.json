@@ -1,0 +1,360 @@
+{
+ "id": "services",
+ "name": "Nos services",
+ "path": "/services",
+ "photos": [
+  {
+   "key": "photo:/services:hero-care-clean-960",
+   "label": "Hope Care & Clean",
+   "file": "hero-care-clean-960"
+  },
+  {
+   "key": "photo:/services:log-villa-duplex-haie-vive",
+   "label": "Hope Conciergerie",
+   "file": "log-villa-duplex-haie-vive"
+  },
+  {
+   "key": "photo:/services:hero-signature-960",
+   "label": "Hope Signature",
+   "file": "hero-signature-960"
+  },
+  {
+   "key": "photo:/services:hotesses-960",
+   "label": "Hope Welcome",
+   "file": "hotesses-960"
+  },
+  {
+   "key": "photo:/services:hero-wavigo-960",
+   "label": "Wavigo",
+   "file": "hero-wavigo-960"
+  }
+ ],
+ "sections": [
+  {
+   "label": "Contenu",
+   "fields": [
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.eyebrow",
+      "en": "orientation:en.services.eyebrow"
+     },
+     "values": {
+      "fr": "Nos services",
+      "en": "Our services"
+     }
+    },
+    {
+     "label": "Titre",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.title",
+      "en": "orientation:en.services.title"
+     },
+     "values": {
+      "fr": "Un seul interlocuteur",
+      "en": "One contact"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.highlight",
+      "en": "orientation:en.services.highlight"
+     },
+     "values": {
+      "fr": "pour tous vos besoins.",
+      "en": "for all your needs."
+     }
+    },
+    {
+     "label": "Texte",
+     "type": "long",
+     "keys": {
+      "fr": "orientation:fr.services.text",
+      "en": "orientation:en.services.text"
+     },
+     "values": {
+      "fr": "Du quotidien à l'exceptionnel : quatre marques Hope Multiservices et notre partenaire nautique Wavigo.",
+      "en": "From everyday to exceptional: four Hope Multiservices brands and our water-activities partner Wavigo."
+     }
+    },
+    {
+     "label": "Lien",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.discover",
+      "en": "orientation:en.services.discover"
+     },
+     "values": {
+      "fr": "Découvrir",
+      "en": "Discover"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Hope Care & Clean",
+     "type": "lines",
+     "keys": {
+      "fr": "orientation:fr.services.brands.care-clean.points",
+      "en": "orientation:en.services.brands.care-clean.points"
+     },
+     "values": {
+      "fr": [
+       "Ménage à domicile",
+       "Garde d'enfants et aide à domicile",
+       "Cuisine à domicile",
+       "Bureaux, industrie, après chantier"
+      ],
+      "en": [
+       "Home cleaning",
+       "Childcare and home help",
+       "Home cooking",
+       "Offices, industrial, post-construction"
+      ]
+     }
+    },
+    {
+     "label": "Libellé",
+     "group": "Demander un devis",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.brands.care-clean.links.0.label",
+      "en": "orientation:en.services.brands.care-clean.links.0.label"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Hope Conciergerie",
+     "type": "lines",
+     "keys": {
+      "fr": "orientation:fr.services.brands.conciergerie.points",
+      "en": "orientation:en.services.brands.conciergerie.points"
+     },
+     "values": {
+      "fr": [
+       "Intendance et assistance personnelle",
+       "Démarches et coordination de prestations",
+       "Appartements et villas",
+       "Véhicules avec ou sans chauffeur"
+      ],
+      "en": [
+       "Household management and personal assistance",
+       "Errands and service coordination",
+       "Apartments and villas",
+       "Vehicles with or without a driver"
+      ]
+     }
+    },
+    {
+     "label": "Libellé",
+     "group": "Logements",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.brands.conciergerie.links.0.label",
+      "en": "orientation:en.services.brands.conciergerie.links.0.label"
+     },
+     "values": {
+      "fr": "Logements",
+      "en": "Homes"
+     }
+    },
+    {
+     "label": "Libellé",
+     "group": "Véhicules",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.brands.conciergerie.links.1.label",
+      "en": "orientation:en.services.brands.conciergerie.links.1.label"
+     },
+     "values": {
+      "fr": "Véhicules",
+      "en": "Vehicles"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Hope Signature",
+     "type": "lines",
+     "keys": {
+      "fr": "orientation:fr.services.brands.signature.points",
+      "en": "orientation:en.services.brands.signature.points"
+     },
+     "values": {
+      "fr": [
+       "Conciergerie privée",
+       "Majordome et gouvernante",
+       "Accueil de délégations et de VIP",
+       "Événements privés sur mesure"
+      ],
+      "en": [
+       "Private concierge",
+       "Butler and housekeeper",
+       "Welcoming delegations and VIPs",
+       "Bespoke private events"
+      ]
+     }
+    },
+    {
+     "label": "Libellé",
+     "group": "Demande confidentielle",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.brands.signature.links.0.label",
+      "en": "orientation:en.services.brands.signature.links.0.label"
+     },
+     "values": {
+      "fr": "Demande confidentielle",
+      "en": "Confidential request"
+     }
+    },
+    {
+     "label": "Points, un par ligne",
+     "group": "Hope Welcome",
+     "type": "lines",
+     "keys": {
+      "fr": "orientation:fr.services.brands.hotesses-accueil.points",
+      "en": "orientation:en.services.brands.hotesses-accueil.points"
+     },
+     "values": {
+      "fr": [
+       "Hôtesses d'accueil en entreprise",
+       "Hôtesses événementielles",
+       "Points de passage et espaces publics",
+       "Personnel d'accueil et d'orientation"
+      ],
+      "en": [
+       "Corporate hostesses",
+       "Event hostesses",
+       "Transit points and public spaces",
+       "Reception and guidance staff"
+      ]
+     }
+    },
+    {
+     "label": "Libellé",
+     "group": "Demander un devis",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.brands.hotesses-accueil.links.0.label",
+      "en": "orientation:en.services.brands.hotesses-accueil.links.0.label"
+     },
+     "values": {
+      "fr": "Demander un devis",
+      "en": "Request a quote"
+     }
+    },
+    {
+     "label": "Petite ligne au-dessus du titre",
+     "group": "Le Bénin se raconte",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.wavigo.eyebrow",
+      "en": "orientation:en.services.wavigo.eyebrow"
+     },
+     "values": {
+      "fr": "Partenaire",
+      "en": "Partner"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Le Bénin se raconte",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.wavigo.title",
+      "en": "orientation:en.services.wavigo.title"
+     },
+     "values": {
+      "fr": "Le Bénin se raconte",
+      "en": "Benin's story,"
+     }
+    },
+    {
+     "label": "Titre, partie en couleur",
+     "group": "Le Bénin se raconte",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.wavigo.highlight",
+      "en": "orientation:en.services.wavigo.highlight"
+     },
+     "values": {
+      "fr": "au fil de l'eau.",
+      "en": "told on the water."
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Le Bénin se raconte",
+     "type": "long",
+     "keys": {
+      "fr": "orientation:fr.services.wavigo.text",
+      "en": "orientation:en.services.wavigo.text"
+     },
+     "values": {
+      "fr": "Pirogues et activités nautiques à Ganvié, sur le lac Nokoué, à Grand-Popo et Ouidah.",
+      "en": "Pirogues and water activities in Ganvié, on Lake Nokoué, in Grand-Popo and Ouidah."
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Le Bénin se raconte",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.wavigo.cta",
+      "en": "orientation:en.services.wavigo.cta"
+     },
+     "values": {
+      "fr": "Explorer les expériences",
+      "en": "Explore the experiences"
+     }
+    },
+    {
+     "label": "Titre",
+     "group": "Vous êtes une entreprise ?",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.business.title",
+      "en": "orientation:en.services.business.title"
+     },
+     "values": {
+      "fr": "Vous êtes une entreprise ?",
+      "en": "Are you a business?"
+     }
+    },
+    {
+     "label": "Texte",
+     "group": "Vous êtes une entreprise ?",
+     "type": "long",
+     "keys": {
+      "fr": "orientation:fr.services.business.text",
+      "en": "orientation:en.services.business.text"
+     },
+     "values": {
+      "fr": "Entretien des locaux, conciergerie d'entreprise, location longue durée : une offre dédiée.",
+      "en": "Office cleaning, corporate concierge, long-term rental: a dedicated offer."
+     }
+    },
+    {
+     "label": "Bouton",
+     "group": "Vous êtes une entreprise ?",
+     "type": "text",
+     "keys": {
+      "fr": "orientation:fr.services.business.cta",
+      "en": "orientation:en.services.business.cta"
+     },
+     "values": {
+      "fr": "Voir l'offre Entreprises",
+      "en": "See our business offer"
+     }
+    }
+   ]
+  }
+ ]
+}

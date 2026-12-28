@@ -12,6 +12,7 @@ import possotome from "~/assets/images/lieu-possotome.webp";
 import amazone from "~/assets/images/vodun/amazone.webp";
 import egungunBeach from "~/assets/images/vodun/egungun-beach.webp";
 import ganvie from "~/assets/images/vodun/ganvie.webp";
+import { editable } from "~/lib/editable";
 
 /** Lieux : identifiant, photo (null = « Photo à venir »), distance approximative depuis Cotonou (À VALIDER). */
 export const GUIDE_PLACES = [
@@ -249,4 +250,4 @@ const en = {
   dateLocale: "en-GB",
 };
 
-export const guideContent = { fr, en };
+export const guideContent = editable("guide", { fr, en });

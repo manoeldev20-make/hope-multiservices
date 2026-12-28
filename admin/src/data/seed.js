@@ -271,24 +271,6 @@ export function createSeed(now = Date.now()) {
     application(7, "menage", "Ruth Vodounon", "Fidjrossè", "1–2 ans", 340 * D, "contactee", true),
   ];
 
-  /* ---- Contenus du site ---- */
-  const block = (id, label, fr, en) => ({ id, label, fr, en });
-  const pages = [
-    { id: "accueil", name: "Accueil", published: true, updatedAt: at(9 * D), blocks: [block("titre", "Titre", "Nous nous occupons de tout.", "We take care of everything."), block("promesse", "Promesse", "Du quotidien à l'exceptionnel, Hope Multiservices vous accompagne.", "From the everyday to the exceptional, Hope Multiservices is by your side.")] },
-    { id: "care-clean", name: "Care & Clean", published: true, updatedAt: at(12 * D), blocks: [block("titre", "Titre", "Un intérieur impeccable, l'esprit serein.", "A spotless home, peace of mind."), block("intro", "Introduction", "Des professionnels formés et de confiance pour l'entretien de votre maison et de vos locaux professionnels à Cotonou.", "Trained, trusted professionals to look after your home and workplace in Cotonou.")] },
-    { id: "conciergerie", name: "Conciergerie", published: true, updatedAt: at(7 * D), blocks: [block("titre", "Titre", "Logement, voiture, accueil : votre séjour organisé.", "Home, car, welcome: your stay, organised."), block("intro", "Introduction", "Appartements, villas, véhicules avec ou sans chauffeur et accueil à l'aéroport : une seule équipe à Cotonou.", "")] },
-  ];
-  const offers = [
-    { id: "o1", brand: "care-clean", title: { fr: "Formule Sérénité Maison", en: "Peace of Mind Home Plan" }, text: { fr: "Une maison entretenue, sans y penser.", en: "A well-kept home, without giving it a thought." }, from: d(-40), to: d(60), featured: true, vodun: false, active: true },
-    { id: "o2", brand: "conciergerie", title: { fr: "Formule Temps Retrouvé", en: "Time Regained Plan" }, text: { fr: "Vos démarches avancent, votre temps vous appartient.", en: "Your errands get done, your time is your own." }, from: d(-40), to: d(60), featured: false, vodun: false, active: true },
-    { id: "o3", brand: "signature", title: { fr: "Séjour Signature", en: "Signature Stay" }, text: { fr: "Votre séjour, pensé dans les moindres détails.", en: "Your stay, planned down to the last detail." }, from: d(-40), to: d(20), featured: false, vodun: true, active: false },
-  ];
-  const faq = [
-    { id: "f1", brand: "conciergerie", question: { fr: "Quand ma réservation est-elle confirmée ?", en: "When is my booking confirmed?" }, answer: { fr: "Dès que notre équipe a vérifié la disponibilité et que l'acompte est payé.", en: "Once our team has checked availability and the deposit is paid." } },
-    { id: "f2", brand: "conciergerie", question: { fr: "Puis-je annuler ?", en: "Can I cancel?" }, answer: { fr: "Oui. Le remboursement dépend du délai avant votre arrivée.", en: "Yes. The refund depends on how long before arrival you cancel." } },
-    { id: "f3", brand: "care-clean", question: { fr: "Le devis est-il gratuit ?", en: "Is the quote free?" }, answer: { fr: "Oui, et nous répondons sous 2 h ouvrées.", en: "Yes, and we reply within 2 business hours." } },
-  ];
-
   const log = [
     { id: "j1", at: at(4 * H), by: "Awa Démo", action: "Autre proposition envoyée", object: "Réservation HMS-1050", before: "À confirmer", after: "Proposition envoyée" },
     { id: "j2", at: at(5 * H), by: "Awa Démo", action: "Remboursement proposé", object: "Réservation HMS-1055", before: "", after: "À valider" },
@@ -305,7 +287,7 @@ export function createSeed(now = Date.now()) {
     ],
     requests, bookings, links, payments, invoices, refunds, subscriptions,
     payouts: [],
-    jobs, applications, pages, offers, faq, vodunPage: true,
+    jobs, applications,
     terms: [{ number: "1.0", date: d(-30), text: "Version de démonstration. Le texte des CGV est fourni par HOPE Groupe." }],
     log,
   };

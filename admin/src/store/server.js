@@ -1,6 +1,7 @@
 /**
  * Modules déjà reliés au serveur : listes lues à l'ouverture, et actions envoyées au serveur.
- * Tout ce qui n'est pas ici vient encore des données de démonstration (data/seed.js, store/mutations.js).
+ * Les demandes, les logements, les véhicules, les tarifs, le planning, les contenus et l'administration lisent le serveur
+ * directement (hooks/useResource). Le reste vient encore des données de démonstration (data/seed.js, store/mutations.js).
  * Pour relier un module : ajouter ses listes et ses actions ici ; les écrans ne changent pas.
  */
 import { api } from "~/lib/api";
@@ -23,4 +24,4 @@ export const MODULES = [
 ];
 
 /** Écrans encore remplis de données fictives : l'étiquette « Données de démonstration » s'y affiche. */
-export const DEMO_SCREENS = ["/reservations", "/planning", "/paiements", "/remboursements", "/clients", "/abonnements", "/logements", "/vehicules", "/tarifs", "/partenaires", "/contenus"];
+export const DEMO_SCREENS = ["/reservations", "/paiements", "/remboursements", "/clients", "/abonnements", "/partenaires"];

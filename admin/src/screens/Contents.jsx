@@ -1,122 +1,132 @@
-import { ArrowDown, ArrowUp, Plus } from "lucide-react";
+import { ExternalLink, RefreshCw } from "lucide-react";
 import { useState } from "react";
+import { useParams } from "react-router";
+import { FieldRow, PublishBar, SectionedForm } from "~/components/fields";
 import { useConfirm } from "~/components/feedback";
-import { Badge, Button, Cell, Check, DataTable, Empty, Field, FormModal, Input, PageHeader, Panel, Select, Switch, Tabs, Textarea, useForm } from "~/components/ui";
-import { addDays, formatDayShort, formatStamp, toDay } from "~/lib/format";
-import { BRANDS, options } from "~/lib/labels";
-import { useStore } from "~/store/StoreProvider";
+import { Badge, Button, Cell, DataTable, Filters, PageHeader, Panel, Resource } from "~/components/ui";
+import { useAction } from "~/hooks/useAction";
+import { useResource } from "~/hooks/useResource";
+import { api } from "~/lib/api";
+import { hasDraft, same, useDraft } from "~/lib/draft";
+import { fold, formatStamp } from "~/lib/format";
+
+/** Bouton vers le site public, dans un autre onglet. */
+export const SiteLink = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#c5cad4] bg-white px-4 font-semibold whitespace-nowrap text-brand hover:bg-brand-soft">
+    <ExternalLink className="size-4" aria-hidden="true" />{children}
+  </a>
+);
 
 export function Contents() {
-  const { db, act } = useStore();
+  const pages = useResource("/pages");
+  const run = useAction();
   const confirm = useConfirm();
-  const [view, setView] = useState("pages");
-  const [editing, setEditing] = useState(null);
-  const toggleVodun = async (on) => {
-    if (await confirm({ title: on ? "Activer la page Tourisme ?" : "Désactiver la page Tourisme ?", text: on ? "La page et ses liens seront visibles sur le site." : "La page et ses liens ne seront plus visibles sur le site.", action: on ? "Activer" : "Désactiver" })) act("vodunToggle", { on }, on ? "Page activée." : "Page désactivée.");
+  const [search, setSearch] = useState("");
+  const rebuild = async () => {
+    if (await confirm({ title: "Reconstruire le site ?", text: "Les visiteurs voient déjà vos modifications. La reconstruction les transmet aussi à Google et aux aperçus de liens WhatsApp. Elle dure quelques minutes, sans couper le site.", action: "Reconstruire" })) run(() => api("/pages/rebuild", { method: "POST" }), "Reconstruction lancée.");
   };
-  const removeQuestion = async (q) => {
-    if (await confirm({ title: "Supprimer cette question ?", text: q.question.fr, action: "Supprimer", danger: true })) act("faqRemove", { id: q.id }, "Question supprimée.");
-  };
-  const add = { offres: "Ajouter une offre", faq: "Ajouter une question" }[view];
   return (
     <>
-      <PageHeader title="Contenus" text="Textes du site en français et en anglais.">{add && <Button icon={Plus} onClick={() => setEditing({})}>{add}</Button>}</PageHeader>
-      <Tabs label="Contenus affichés" value={view} onChange={setView} items={[{ value: "pages", label: "Pages" }, { value: "offres", label: "Offres du moment", count: db.offers.length }, { value: "faq", label: "Questions fréquentes", count: db.faq.length }, { value: "vodun", label: "Tourisme" }]} />
-      {view === "pages" && (
-        <Panel flush><DataTable rows={db.pages} columns={[
-          { label: "Page", render: (p) => <Cell title={p.name} sub={`${p.blocks.length} textes`} /> },
-          { label: "Modifiée le", render: (p) => formatStamp(p.updatedAt) },
-          { label: "Anglais", render: (p) => <Badge {...(p.blocks.every((b) => b.en) ? { tone: "green", label: "Complet" } : { tone: "gold", label: "À traduire" })} /> },
-          { label: "État", render: (p) => <Badge {...(p.published ? { tone: "green", label: "Publiée" } : { tone: "gold", label: "Brouillon" })} /> },
-          { label: "Actions", actions: true, render: (p) => <Button small variant="secondary" onClick={() => setEditing(p)}>Modifier</Button> },
-        ]} /></Panel>
-      )}
-      {view === "offres" && (
-        <Panel flush><DataTable key="o" rows={db.offers} empty="Aucune offre." columns={[
-          { label: "Offre", render: (o) => <Cell title={o.title.fr} sub={BRANDS[o.brand]} /> },
-          { label: "Dates", render: (o) => `${formatDayShort(o.from)} → ${formatDayShort(o.to)}` },
-          { label: "Repères", render: (o) => <span className="inline-flex flex-wrap gap-1">{o.featured && <Badge tone="blue" label="Mise en avant" />}{o.vodun && <Badge tone="gold" label="Tourisme" />}{!o.featured && !o.vodun && "—"}</span> },
-          { label: "Active", render: (o) => <Switch hideLabel label={`${o.title.fr} : active`} checked={o.active} onChange={(active) => act("offerSave", { ...o, active }, active ? "Offre activée." : "Offre désactivée.")} /> },
-          { label: "Actions", actions: true, render: (o) => <Button small variant="ghost" onClick={() => setEditing(o)}>Modifier</Button> },
-        ]} /></Panel>
-      )}
-      {view === "faq" && (
-        <div className="grid gap-5">
-          {!db.faq.length && <Panel><Empty>Aucune question.</Empty></Panel>}
-          {Object.entries(BRANDS).map(([brand, name]) => {
-            const list = db.faq.filter((q) => q.brand === brand);
-            return list.length > 0 && (
-              <Panel key={brand} title={name} flush><ol className="divide-y divide-line">{list.map((q, i) => (
-                <li key={q.id} className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-5">
-                  <span className="flex">
-                    <button type="button" aria-label={`Monter « ${q.question.fr} »`} disabled={!i} onClick={() => act("faqMove", { id: q.id, step: -1 })} className="grid size-9 place-items-center rounded-lg text-muted hover:bg-surface disabled:opacity-30"><ArrowUp className="size-4" /></button>
-                    <button type="button" aria-label={`Descendre « ${q.question.fr} »`} disabled={i === list.length - 1} onClick={() => act("faqMove", { id: q.id, step: 1 })} className="grid size-9 place-items-center rounded-lg text-muted hover:bg-surface disabled:opacity-30"><ArrowDown className="size-4" /></button>
-                  </span>
-                  <div className="min-w-52 flex-1"><p className="font-semibold">{q.question.fr}</p><p className="text-muted">{q.answer.fr}</p></div>
-                  <Button small variant="ghost" onClick={() => setEditing(q)}>Modifier</Button><Button small variant="quietDanger" onClick={() => removeQuestion(q)}>Supprimer</Button>
-                </li>
-              ))}</ol></Panel>
-            );
-          })}
-        </div>
-      )}
-      {view === "vodun" && <Panel title="Page Tourisme"><Switch label={db.vodunPage ? "Visible sur le site" : "Masquée"} checked={db.vodunPage} onChange={toggleVodun} /><p className="mt-2 max-w-xl text-muted">Désactivée, la page et ses liens disparaissent du site. Les textes sont conservés.</p></Panel>}
-      {editing && view === "pages" && <PageForm page={editing} onClose={() => setEditing(null)} />}
-      {editing && view === "offres" && <OfferForm offer={editing} onClose={() => setEditing(null)} />}
-      {editing && view === "faq" && <FaqForm item={editing} onClose={() => setEditing(null)} />}
+      <PageHeader title="Contenus du site" text="Textes en français et en anglais, photos et questions fréquentes. Une modification publiée est visible tout de suite sur le site. Les logements, les véhicules, les tarifs et les pop-up ont leur propre écran.">
+        {pages.data?.rebuild && <Button variant="secondary" icon={RefreshCw} onClick={rebuild}>Reconstruire le site</Button>}
+        {pages.data && <SiteLink href={pages.data.site}>Voir le site</SiteLink>}
+      </PageHeader>
+      <Panel flush>
+        <Filters search={search} onSearch={setSearch} placeholder="Rechercher une page" />
+        <Resource {...pages}>
+          <DataTable size={30} rows={(pages.data?.data ?? []).filter((p) => fold(p.name).includes(fold(search)))} empty="Aucune page ne correspond." columns={[
+            { label: "Page", render: (p) => <Cell to={`/contenus/${p.id}`} title={p.name} sub={p.hint} /> },
+            { label: "Modifications", render: (p) => (hasDraft(`page:${p.id}`) ? <Badge tone="gold" label="À publier" /> : p.changed ? <Badge tone="blue" label={p.changed === 1 ? "1 élément modifié" : `${p.changed} éléments modifiés`} /> : <span className="whitespace-nowrap text-muted">Contenu d'origine</span>) },
+            { label: "Dernière publication", render: (p) => (p.updatedAt ? `${formatStamp(p.updatedAt)}${p.by ? `, ${p.by}` : ""}` : "—") },
+            { label: "Actions", actions: true, render: (p) => <Button small variant="secondary" to={`/contenus/${p.id}`}>Modifier</Button> },
+          ]} />
+        </Resource>
+      </Panel>
     </>
   );
 }
 
-function PageForm({ page, onClose }) {
-  const { act } = useStore();
-  const [blocks, setBlocks] = useState(page.blocks);
-  const [published, setPublished] = useState(true);
-  const edit = (id, lang) => (e) => setBlocks(blocks.map((b) => (b.id === id ? { ...b, [lang]: e.target.value } : b)));
+export function PageEdit() {
+  const { id } = useParams();
+  const page = useResource(`/pages/${id}`);
   return (
-    <FormModal title={`Page ${page.name}`} size="lg" action={published ? "Publier" : "Enregistrer le brouillon"} onClose={onClose} onSubmit={() => act("pageSave", { id: page.id, blocks, published }, published ? "Page publiée." : "Brouillon enregistré.")}>
-      {blocks.flatMap((b) => [
-        <Field key={`${b.id}-fr`} label={`${b.label}, français`}><Textarea value={b.fr} onChange={edit(b.id, "fr")} /></Field>,
-        <Field key={`${b.id}-en`} label={`${b.label}, anglais`}><Textarea lang="en" value={b.en} onChange={edit(b.id, "en")} /></Field>,
-      ])}
-      <Switch label="Publier tout de suite" checked={published} onChange={setPublished} />
-    </FormModal>
+    <Resource {...page}>
+      {page.data?.data.id === id && <>
+        <PageHeader title={page.data.data.name} text={page.data.data.hint} back={{ to: "/contenus", label: "Contenus du site" }}><SiteLink href={page.data.data.site + page.data.data.path}>Voir la page</SiteLink></PageHeader>
+        <ContentEditor key={id} page={page.data.data} onSaved={page.setData} />
+      </>}
+    </Resource>
   );
 }
 
-/** Champ français et anglais d'un même texte. */
-const both = (f, key) => (lang) => ({ value: f.values[key][lang], onChange: (e) => f.set(key, { ...f.values[key], [lang]: e.target.value }) });
-
-function OfferForm({ offer, onClose }) {
-  const { act } = useStore();
-  const f = useForm({ brand: "care-clean", title: { fr: "", en: "" }, text: { fr: "", en: "" }, from: toDay(), to: addDays(toDay(), 30), featured: false, vodun: false, active: true, ...offer });
-  const title = both(f, "title"), text = both(f, "text");
-  return (
-    <FormModal title={offer.id ? "Modifier l'offre" : "Ajouter une offre"} size="lg" onClose={onClose} onSubmit={() => act("offerSave", f.values, "Offre enregistrée.")}>
-      <Field label="Marque" wide><Select options={options(BRANDS)} {...f.bind("brand")} /></Field>
-      <Field label="Titre en français"><Input {...title("fr")} /></Field>
-      <Field label="Titre en anglais"><Input lang="en" {...title("en")} /></Field>
-      <Field label="Description en français"><Textarea {...text("fr")} /></Field>
-      <Field label="Description en anglais"><Textarea lang="en" {...text("en")} /></Field>
-      <Field label="Du"><Input type="date" {...f.bind("from")} /></Field>
-      <Field label="Au"><Input type="date" min={f.values.from} {...f.bind("to")} /></Field>
-      <Check label="Mettre en avant sur l'accueil" {...f.check("featured")} />
-      <Check label="Afficher sur la page Tourisme" {...f.check("vodun")} />
-    </FormModal>
-  );
+/** Valeurs de départ de la page : { clé: valeur }. */
+function defaultsOf(page) {
+  const fields = page.sections.flatMap((s) => s.fields);
+  return Object.fromEntries([
+    ...page.photos.map((p) => [p.key, `site:${p.file}`]),
+    ...fields.flatMap((f) => (f.keys ? Object.entries(f.keys).map(([lang, key]) => [key, f.values[lang]]) : [[f.key, f.value]])),
+  ]);
 }
 
-function FaqForm({ item, onClose }) {
-  const { act } = useStore();
-  const f = useForm({ brand: "conciergerie", question: { fr: "", en: "" }, answer: { fr: "", en: "" }, ...item });
-  const question = both(f, "question"), answer = both(f, "answer");
+/** Questions et réponses : une liste par langue sur le site, une seule liste bilingue ici. */
+const join = (fr, en, field) => Array.from({ length: Math.max(fr.length, en.length) }, (_, i) => Object.fromEntries(field.fields.map(({ key }) => [key, { fr: fr[i]?.[key] ?? "", en: en[i]?.[key] ?? "" }])));
+const split = (items, lang) => items.map((item) => Object.fromEntries(Object.entries(item).map(([key, value]) => [key, value[lang]])));
+const joined = (field) => ({ ...field, blank: Object.fromEntries(field.fields.map(({ key }) => [key, { fr: "", en: "" }])) });
+
+/** Sections d'une page et bouton Publier. only : sections à montrer (écran Tarifs), toutes par défaut. */
+export function ContentEditor({ page, onSaved, only }) {
+  const run = useAction();
+  const [edits, update, clear] = useDraft(`page:${page.id}`, {});
+  const [busy, setBusy] = useState(false);
+  const defaults = defaultsOf(page);
+  const saved = { ...defaults, ...page.saved };
+  const value = (key) => (key in edits ? edits[key] : saved[key]);
+  const changed = (key) => key in edits && !same(edits[key], saved[key]);
+  const set = (values) => {
+    const next = { ...edits, ...values };
+    for (const key of Object.keys(next)) if (same(next[key], saved[key])) delete next[key];
+    if (Object.keys(next).length) update(next);
+    else clear();
+  };
+
+  const photoRow = (p) => (
+    <FieldRow key={p.key} field={{ type: "image", label: p.label }} value={value(p.key)} onChange={(v) => set({ [p.key]: v })} onReset={same(value(p.key), defaults[p.key]) ? undefined : () => set({ [p.key]: defaults[p.key] })} />
+  );
+  const row = (field) => {
+    const keys = field.keys ? Object.values(field.keys) : [field.key];
+    const onReset = keys.every((key) => same(value(key), defaults[key])) ? undefined : () => set(Object.fromEntries(keys.map((key) => [key, defaults[key]])));
+    if (!field.keys) return <FieldRow key={field.key} field={field} value={value(field.key)} onChange={(v) => set({ [field.key]: v })} onReset={onReset} />;
+    const { fr, en } = field.keys;
+    if (field.type === "list") return <FieldRow key={fr} field={joined(field)} value={join(value(fr), value(en), field)} onChange={(v) => set({ [fr]: split(v, "fr"), [en]: split(v, "en") })} onReset={onReset} />;
+    return <FieldRow key={fr} field={field} value={{ fr: value(fr), en: value(en) }} onChange={(v) => set({ [fr]: v.fr, [en]: v.en })} onReset={onReset} />;
+  };
+  /** Champs d'une section, avec un sous-titre à chaque nouveau groupe. */
+  const rows = (fields) => fields.flatMap((field, i) => [
+    field.group && field.group !== fields[i - 1]?.group && <h3 key={`g-${i}`} className="border-t border-line pt-5 text-sm first:border-0 first:pt-0">{field.group}</h3>,
+    row(field),
+  ]);
+  const keysOf = (fields) => fields.flatMap((f) => (f.keys ? Object.values(f.keys) : [f.key]));
+  const sections = [
+    ...(page.photos.length ? [{ label: "Photos", dirty: page.photos.some((p) => changed(p.key)), content: page.photos.map(photoRow) }] : []),
+    ...page.sections.filter((s) => !only || only.includes(s.label)).map((s) => ({ label: s.label, dirty: keysOf(s.fields).some(changed), content: rows(s.fields) })),
+  ];
+
+  const count = Object.keys(edits).length;
+  const publish = async () => {
+    setBusy(true);
+    const keys = Object.keys(edits);
+    const back = keys.filter((key) => same(edits[key], defaults[key]));
+    const values = Object.fromEntries(keys.filter((key) => !back.includes(key)).map((key) => [key, edits[key]]));
+    const result = await run(() => api(`/pages/${page.id}`, { method: "PUT", body: { values, reset: back } }), "Modifications publiées sur le site.");
+    setBusy(false);
+    if (!result.ok) return;
+    clear({});
+    onSaved(result.data);
+  };
   return (
-    <FormModal title={item.id ? "Modifier la question" : "Ajouter une question"} size="lg" onClose={onClose} onSubmit={() => act("faqSave", f.values, "Question enregistrée.")}>
-      <Field label="Marque" wide><Select options={options(BRANDS)} {...f.bind("brand")} /></Field>
-      <Field label="Question en français"><Input {...question("fr")} /></Field>
-      <Field label="Question en anglais"><Input lang="en" {...question("en")} /></Field>
-      <Field label="Réponse en français"><Textarea {...answer("fr")} /></Field>
-      <Field label="Réponse en anglais"><Textarea lang="en" {...answer("en")} /></Field>
-    </FormModal>
+    <>
+      <SectionedForm label="Sections de la page" sections={sections} />
+      {count > 0 && <PublishBar text={count === 1 ? "1 modification à publier" : `${count} modifications à publier`} busy={busy} onCancel={() => clear({})} onSave={publish} />}
+    </>
   );
 }

@@ -38,8 +38,8 @@ export default [
   ...localized("confidentialite", "routes/legal.jsx"),
   ...localized("mentions-legales", "routes/legal.jsx"),
 
-  // Pages « Bientôt disponible » (contenus à fournir par HOPE Groupe)
-  ...localized("faq", "routes/coming-soon.jsx"),
+  // Questions fréquentes : réunit les réponses de toutes les pages
+  ...localized("faq", "routes/faq.jsx"),
 
   // Page introuvable
   route("*", "routes/not-found.jsx", { id: "not-found" }),
